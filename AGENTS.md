@@ -4637,3 +4637,71 @@ things, and a rejection that discards a good translation costs more than
 the defect it was looking for. Every false rejection found during the
 2026-11-16 re-translation was fixed at the rule, not by letting the
 value through.
+
+### The unit layer held the ENGLISH TIME WORDS, and "12 months" was therefore "language independent"
+
+The th/hi re-translation (2026-11-16 to 2026-11-23, 957 values) left
+four Hindi table labels in English that every other language had
+translated: "12 months", "6 months", "8 weeks", "2 weeks".
+
+The cause was a contradiction inside the gate, not the model. The
+`script_independent()` docstring says:
+
+> every Latin run of the source must be a format, a brand, a unit, a
+> paper size or a vendor domain. A source that carries an ordinary
+> English word is NOT script independent
+
+and the unit layer held `months`, `weeks`, `years`, `days`, `hours`,
+`minutes` - which ARE ordinary English words. So `script_independent("12
+months")` was TRUE, the model was allowed to hand the English back, the
+gate agreed, and the English went into the Hindi dictionary. Eleven
+languages were checked; only Hindi kept it, because only the Hindi model
+read "12 months" as a unit worth keeping.
+
+**The fix is the split the docstring already describes.** The time words
+moved into their own `TIME_WORDS` list. They are still allowed INSIDE a
+sentence - "in 3 hours" inside a German sentence is right - but
+`script_independent()` now refuses a source that carries one, because
+"12 months" is "12 Monate" in German and "12 महीने" in Hindi. It is
+COPY, not a measurement.
+
+**And the negative control has to reproduce the OLD behaviour exactly.**
+Putting the time words back into `UNIT_WORDS` AND emptying `TIME_WORDS`
+is the old behaviour. Emptying `TIME_WORDS` alone is a THIRD behaviour -
+the words are then in neither list, the value is still rejected, and the
+control reports "the rule made no difference" while the rule is in fact
+the only thing rejecting it.
+
+### A name is a name, and a name has to be allowed NEXT TO another name
+
+The same re-translation lost fourteen Thai and Hindi values to names the
+allow list did not know: Apple's HEIC/HEIF container, PAL traditions, a
+large ProRes master, wide-gamut (P3) photos, iMessage, Snapchat,
+Android, HDR, "C-042".
+
+Two separate gaps, and the second one is the pattern:
+
+1. The name was not on any list. `LATIN_KEEP` now holds apple, iphone,
+   iphones, android, snapchat, imessage, wechat, whatsapp, heif, pal,
+   prores, hdr, p3.
+
+2. The name WAS on the list, but only as a WHOLE run. `LATIN_KEEP` is
+   checked against the whole run, so "Apple's HEIC/HEIF" was one run of
+   three words and the rule saw one string it did not recognise. The
+   per-word layer is `RUN_WORD_KEEP`, and it was 17 entries long. It now
+   holds the same names.
+
+**The generalisation**: an allow list has to cover the names the COPY
+quotes, and the layer a name is checked in has to match the way the copy
+uses it. A name that is allowed on its own is not thereby allowed next
+to another name. The same gap cost a correct Japanese paragraph earlier
+("sRGB JPEG"), and it cost two Hindi table labels a second time.
+
+### A single letter is a LABEL CODE when it is inside a longer run
+
+The contact-sheet guide numbers its pages "C-042, C-043". The run is
+"C-042", and the word loop split it into "c" and "042" - and "c" was
+not on any list, because the single-letter allowance was checked on the
+WHOLE run ("A判" is one run; "C-042" is not). The word-level check now
+applies the same rule: a single letter inside a longer run is a label
+code, not an English word.

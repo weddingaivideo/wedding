@@ -675,6 +675,16 @@ LATIN_KEEP = {
     # translation that keeps the name is still a translation - without
     # this, five languages kept the English sentence on 2026-11-16.
     "webassembly",
+    # The camera, phone and video names the photo and video copy quotes.
+    #
+    # Measured 2026-11-23: fourteen Thai and Hindi values were rejected
+    # over these names - "Apple's HEIC/HEIF image container", "PAL
+    # traditions", "a large ProRes master", "wide-gamut (P3) photos" - and
+    # the re-translation wrote the ENGLISH SOURCE into the dictionary
+    # instead. A name is a name: it is spelled the same in every
+    # language, and a translator that keeps it is doing the right thing.
+    "apple", "iphone", "iphones", "android", "snapchat", "imessage",
+    "wechat", "whatsapp", "heif", "pal", "prores", "hdr", "p3",
     # brands and products
     "weddingai.video", "weddingai", "adobe", "lightroom", "lightroom classic",
     "acrobat", "canva", "ilovepdf", "compuserve", "iphone", "webcodecs",
@@ -801,9 +811,32 @@ UNIT_WORDS = {
     "oz", "ml", "fl", "floz", "cl", "dl", "l", "litre", "liter",
     "litres", "liters", "g", "kg", "gram", "grams", "gramme", "grammes",
     "tsp", "tbsp", "cups", "cup", "quarts", "pint", "pints", "gallons",
-    "ozs", "mls", "cc", "min", "mins", "minutes", "hr", "hrs", "hours",
-    "sec", "secs", "seconds", "days", "day", "weeks", "week", "months",
-    "month", "years", "year", "thousand", "k",
+    "ozs", "mls", "cc",
+}
+
+# THE ENGLISH TIME WORDS.
+#
+# They belong to the unit layer INSIDE a sentence - "in 3 hours", "within
+# 6 months" - because a translator who keeps "3 hours" inside a German
+# sentence is doing the RIGHT thing: the unit is the unit in every
+# language.
+#
+# But they are NOT language independent, and that is the difference the
+# gate has to keep. "12 months" is written "12 Monate" in German, "12
+# meses" in Spanish and "12 महीने" in Hindi - it is COPY, not a
+# measurement. Measured 2026-11-23: with the time words in the unit
+# layer, script_independent("12 months") was TRUE, the model was allowed
+# to hand back the English, and the Hindi dictionary kept four English
+# table labels that every other language had translated.
+#
+# So the time words get their own list, and script_independent() refuses
+# a source that carries one.
+TIME_WORDS = {
+    "min", "mins", "minute", "minutes",
+    "hr", "hrs", "hour", "hours",
+    "sec", "secs", "second", "seconds",
+    "day", "days", "week", "weeks", "month", "months", "year", "years",
+    "thousand", "k",
 }
 
 # English words that are unmistakably English in ALL FOUR of es/fr/de/pt.
@@ -891,6 +924,12 @@ RUN_WORD_KEEP = {
     # dictionary. These are names, not copy, and none of them is an
     # ordinary English word.
     "srgb", "rgb", "cmyk", "adobe", "jpeg", "icc",
+    # The camera and video names, next to another name. The same names
+    # are in LATIN_KEEP as WHOLE runs - "Apple's HEIC/HEIF image
+    # container" is one run of three words, and the per-word layer is
+    # what lets it through.
+    "heic", "heif", "apple", "iphone", "iphones", "android", "snapchat",
+    "imessage", "wechat", "whatsapp", "pal", "prores", "hdr", "p3",
 }
 
 LATIN_RUN_RE = re.compile(
@@ -1000,6 +1039,17 @@ def _run_is_allowed(run):
         if re.fullmatch(r"\d+(?:\.\d+)?x\d+(?:\.\d+)?", word):
             continue
         if word in UNIT_WORDS:
+            continue
+        # A TIME WORD inside a sentence is a unit ("in 3 hours") and the
+        # translator may keep it. A time word as the WHOLE value is copy
+        # ("12 months") and script_independent() is what catches that.
+        if word in TIME_WORDS:
+            continue
+        # A SINGLE LETTER inside a longer run is a LABEL CODE, not an
+        # English word: the contact-sheet guide says "number them C-042,
+        # C-043, ...". The single-letter allowance above is checked on the
+        # whole run, so a run of "C-042" never reached it.
+        if single_letter_run_allowed(word):
             continue
         # A number glued to a unit: "750ml", "12oz", "1.5oz". The wedding
         # copy writes its servings that way, and the unit is the unit in
@@ -1127,6 +1177,13 @@ def script_independent(source):
     for run in runs:
         if not _run_is_allowed(run):
             return False
+        # A TIME WORD is an ordinary English word, and the rule above says
+        # a source that carries one is NOT script independent. The unit
+        # layer allows it inside a sentence; here it settles the whole
+        # value. "12 months" is copy, not a measurement.
+        for word in re.findall(r"[A-Za-z0-9.]+", run.strip(" .-/").lower()):
+            if word.rstrip(".") in TIME_WORDS:
+                return False
     return True
 
 

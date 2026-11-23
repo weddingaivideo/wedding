@@ -275,6 +275,27 @@ STORED = [
      "a colour profile name next to another name"),
     ("Colour profiles differ too", "sRGB JPEG と square formats を選ぶ", "ja", None, False,
      "but an English phrase next to it still is"),
+    # --- the two rules added 2026-11-23, after the th/hi re-translation
+    # --- lost fourteen values to them ---------------------------------
+    # A TIME PHRASE is copy, not a measurement. "12 months" is "12 Monate"
+    # in German and "12 महीने" in Hindi, so a value that is only "12
+    # months" is an English label that never got translated.
+    ("12 months", "12 months", "hi", None, False,
+     "an English time phrase is copy, not a measurement"),
+    ("12 months", "12 महीने", "hi", None, True,
+     "the translated form of the same phrase"),
+    # ... while a MEASUREMENT stays in Latin in every language.
+    ("5 x 7 in", "5 x 7 in", "hi", None, True,
+     "a measurement stays in Latin"),
+    # A CAMERA NAME next to a format name. The names are in LATIN_KEEP as
+    # whole runs; the per-word layer is what lets them sit inside a
+    # longer run.
+    ("Apple's HEIC/HEIF image container", "Apple का HEIC/HEIF कंटेनर",
+     "hi", None, True, "a camera name next to a format name"),
+    # A LABEL CODE: "number them C-042, C-043". The single letter inside
+    # a longer run is not an English word.
+    ("Number them C-042, C-043", "उन्हें C-042, C-043 नंबर करें",
+     "hi", None, True, "a label code next to a number"),
 ]
 
 # (source, value, lang, expected_ok, why)
@@ -305,6 +326,17 @@ FRESH = [
      "a colour profile name next to another name"),
     ("Colour profiles differ too", "sRGB JPEG と square formats を選ぶ", "ja", False,
      "but an English phrase next to it still is"),
+    # --- the two rules added 2026-11-23 -------------------------------
+    ("12 months", "12 months", "hi", False,
+     "an English time phrase is copy, not a measurement"),
+    ("12 months", "12 महीने", "hi", True,
+     "the translated form of the same phrase"),
+    ("5 x 7 in", "5 x 7 in", "hi", True,
+     "a measurement stays in Latin"),
+    ("Apple's HEIC/HEIF image container", "Apple का HEIC/HEIF कंटेनर",
+     "hi", True, "a camera name next to a format name"),
+    ("Number them C-042, C-043", "उन्हें C-042, C-043 नंबर करें",
+     "hi", True, "a label code next to a number"),
 ]
 
 
@@ -318,6 +350,8 @@ NEW_RULE_WHYS = {
     "the Spanish verb 'has'",
     "a single Latin letter is not an English span",
     "a colour profile name next to another name",
+    "a camera name next to a format name",
+    "a label code next to a number",
 }
 
 # The good values that the 2026-11-16 rules must NOT fire on. They are
@@ -348,6 +382,7 @@ NEW_RULE_REJECT_WHYS = {
     "a truncated placeholder",
     "a Chinese word inside a Russian sentence",
     "a Chinese sentence in the Japanese dictionary",
+    "an English time phrase is copy, not a measurement",
 }
 
 
@@ -381,6 +416,8 @@ def negative_control_new_rules():
     original_placeholder = T.placeholder_value
     original_foreign = T.foreign_script_spans
     original_single_letter = T.single_letter_run_allowed
+    original_time_words = T.TIME_WORDS
+    original_unit_words = T.UNIT_WORDS
     # Two kinds of new-rule case, and they need OPPOSITE observations.
     #
     # (a) a case that must be ACCEPTED and that the new rules are what make
@@ -404,6 +441,14 @@ def negative_control_new_rules():
     # The single-letter allowance is a rule too: with it off, "A判" has to
     # be REJECTED, or the test cannot see the rule at all.
     T.single_letter_run_allowed = lambda run: False
+    # The time words: putting them BACK into the unit layer and emptying
+    # the time list restores the old behaviour exactly - "12 months" is
+    # script independent again and the value has to be ACCEPTED. Doing
+    # only one of the two leaves the words in NEITHER list, and the value
+    # is then rejected for a different reason, so the control would not
+    # see the rule at all.
+    T.UNIT_WORDS = set(original_unit_words) | set(original_time_words)
+    T.TIME_WORDS = set()
     try:
         still_passing = []
         for s, v, l, z, e, w in accept_depends:
@@ -425,6 +470,8 @@ def negative_control_new_rules():
         T.placeholder_value = original_placeholder
         T.foreign_script_spans = original_foreign
         T.single_letter_run_allowed = original_single_letter
+        T.TIME_WORDS = original_time_words
+        T.UNIT_WORDS = original_unit_words
 
     problems = []
     if still_passing:

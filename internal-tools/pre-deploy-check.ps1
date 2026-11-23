@@ -1184,13 +1184,28 @@ foreach ($line in ($dnsOk + $dnsMissing + $dnsUnreachable)) { Write-Host "  $lin
 # 6/8 for cloudflare.com, so it is the path that fails, not the site).
 # A single failed attempt must therefore never fail the gate; the authoritative
 # DNS verdict above is what decides a real outage.
+#
+# THE PROXY ENV VARIABLE IS A THIRD PATH, AND IT HAS TO BE IN THE LIST.
+#
+# The runtime injects HTTP_PROXY / HTTPS_PROXY = http://127.0.0.1:8080
+# (mitmproxy, whose upstream is the Clash node). curl inherits it, and the
+# interception breaks the TLS handshake: every https host then answers
+# "curl exit 35" - including https://example.com/, which proves nothing
+# about the site.
+#
+# So the probe tries the DIRECT path first (--noproxy '*'), because that is
+# the path a visitor takes, and the proxied path afterwards. A probe that
+# only measures the local interception proxy measures the machine, not the
+# site.
 $curlExe = Get-Command curl.exe -ErrorAction SilentlyContinue
 $httpsCode = ""
 $httpsSeen = @()
 if ($curlExe) {
     $probes = @(
-        @{ Label = "system resolver"; Extra = @("-4") },
-        @{ Label = "DoH";             Extra = @("-4", "--doh-url", "https://dns.google/dns-query") },
+        @{ Label = "direct";         Extra = @("-4", "--noproxy", "*") },
+        @{ Label = "direct+DoH";     Extra = @("-4", "--noproxy", "*", "--doh-url", "https://dns.google/dns-query") },
+        @{ Label = "direct";         Extra = @("-4", "--noproxy", "*") },
+        @{ Label = "direct+DoH";     Extra = @("-4", "--noproxy", "*", "--doh-url", "https://dns.google/dns-query") },
         @{ Label = "system resolver"; Extra = @("-4") },
         @{ Label = "DoH";             Extra = @("-4", "--doh-url", "https://dns.google/dns-query") }
     )
