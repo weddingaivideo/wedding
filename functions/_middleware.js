@@ -2179,6 +2179,22 @@ const MANIFEST_SURFACE_RE = /^\/(manifest\.json|i18n\/[a-z]{2}\.json)$/;
 const MANIFEST_SURFACE_TTL = 3600;
 
 async function serveEdgeCached(context, path) {
+    // Second line of defence, and the one that actually removes the origin
+    // load: the CDN's own cache will not store these paths (see the note
+    // above about extension-based eligibility), but the WORKER-side cache
+    // will. This is the same mechanism the HTML path already uses
+    // (getCachedProcessedBody), so it is a known-good pattern in this
+    // project.
+    //
+    // The cache key uses a synthetic origin (cache.local) for the same
+    // reason: caches.default treats it as a real cacheable object without
+    // colliding with the site's own URLs.
+    const cacheKey = new Request(`https://cache.local/wa-asset${path}`, { method: "GET" });
+    try {
+        const hit = await caches.default.match(cacheKey);
+        if (hit) return hit;
+    } catch (e) { /* fall through to the origin */ }
+
     const res = await context.next();
     if (!res || res.status !== 200) return res;
     const contentType = res.headers.get("content-type") || "";
@@ -2211,7 +2227,13 @@ async function serveEdgeCached(context, path) {
     headers.set("ETag", `W/"${await weakEtag(bytes)}"`);
     // The body was re-read, so the origin's ETag no longer describes it.
     headers.delete("vary");
-    return new Response(bytes, { status: res.status, headers });
+    const out = new Response(bytes, { status: res.status, headers });
+    // Store it in the worker-side cache so the next request for this path
+    // is served without touching the origin at all.
+    try {
+        await caches.default.put(cacheKey, out.clone());
+    } catch (e) { /* cache write failures are non-fatal */ }
+    return out;
 }
 
 // A short, stable digest of the response body, used as a weak ETag.
