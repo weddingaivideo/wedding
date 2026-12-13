@@ -526,7 +526,14 @@ const BOT_UA_RE = /(Googlebot|bingbot|Baiduspider|YandexBot|DuckDuckBot|facebook
 // "HeadlessChrome" is the classic headless marker, but the 2026-12-12
 // crawlers reported a plain "chrome" UA, so the UA alone is not enough —
 // the square viewport below is the reliable half of the signature.
-const BOT_TAG_UA_RE = /(GPTBot|ChatGPT-User|OAI-SearchBot|ClaudeBot|Claude-Web|Claude-User|anthropic-ai|PerplexityBot|Perplexity-User|Google-Extended|Applebot-Extended|Bytespider|CCBot|Amazonbot|meta-externalagent|cohere-ai|Diffbot|YouBot|Timpibot|SemrushBot|AhrefsBot|MJ12bot|DotBot|HeadlessChrome|PhantomJS|Puppeteer|Playwright|Selenium|Scrapy|curl\/|wget\/|python-requests|python-urllib|Go-http-client|okhttp|axios\/|node-fetch|Java\/|libwww-perl|Apache-HttpClient)/i;
+//
+// The list deliberately includes the AI crawlers that are ALLOWED to crawl
+// (OAI-SearchBot, Claude-SearchBot, PerplexityBot, YouBot, Bytespider,
+// ChatGPT-User, Claude-User, Perplexity-User, OAI-AdsBot). Being allowed
+// to read the site does not make a visit human traffic: a citation bot
+// fetching 400 pages in a burst is a crawl, and it must not inflate the
+// visitor numbers. Tagging is what keeps it separable in the dashboard.
+const BOT_TAG_UA_RE = /(GPTBot|ChatGPT-User|ChatGPT-Agent|OAI-SearchBot|OAI-AdsBot|ClaudeBot|Claude-SearchBot|Claude-Web|Claude-User|anthropic-ai|PerplexityBot|Perplexity-User|Google-Extended|Applebot-Extended|Bytespider|CCBot|Amazonbot|meta-externalagent|cohere-ai|Diffbot|YouBot|Timpibot|SemrushBot|AhrefsBot|MJ12bot|DotBot|HeadlessChrome|PhantomJS|Puppeteer|Playwright|Selenium|Scrapy|curl\/|wget\/|python-requests|python-urllib|Go-http-client|okhttp|axios\/|node-fetch|Java\/|libwww-perl|Apache-HttpClient)/i;
 
 function isBot(ua) {
     return BOT_UA_RE.test(ua || "") || BOT_TAG_UA_RE.test(ua || "");
@@ -2090,7 +2097,75 @@ function maybeNormalizePathRedirect(path, url, request) {
 // So the gate refuses only the first group. Refusing the second group
 // would remove us from AI answers — the opposite of what the llms.txt
 // work is for.
-const AI_CRAWLER_UA_RE = /(GPTBot|OAI-SearchBot|ClaudeBot|anthropic-ai|Google-Extended|Applebot-Extended|Bytespider|CCBot|Amazonbot|meta-externalagent|cohere-ai|Diffbot|YouBot|Timpibot)/i;
+//
+// 2026-12-12 CORRECTION — the first version of this list was wrong, and
+// the mistake is recorded here because it is the kind that silently costs
+// citation traffic.
+//
+// I originally put OAI-SearchBot in the blocked group, on the assumption
+// that "AI crawler" is one category. It is not. There are two:
+//
+//   * RETRIEVAL / CITATION crawlers — how an AI engine finds and cites a
+//     site. OpenAI's own crawler documentation is explicit: "OAI-SearchBot
+//     is used to surface websites in search results in ChatGPT's search
+//     features. Sites that are opted out of OAI-SearchBot will not be
+//     shown in ChatGPT search answers." Anthropic is the same:
+//     "Claude-SearchBot ... Disabling Claude-SearchBot on your site
+//     prevents our system from indexing your content for search
+//     optimization, which may reduce your site's visibility and accuracy
+//     in user search results."
+//     Refusing these costs real citation surface and saves almost nothing:
+//     on this site they were pulling single-digit request counts per path
+//     per day. So they are NOT blocked.
+//
+//   * TRAINING / bulk-harvest crawlers — GPTBot, ClaudeBot, anthropic-ai,
+//     Google-Extended, Applebot-Extended, CCBot, Amazonbot,
+//     meta-externalagent, cohere-ai, Diffbot, Timpibot. These
+//     ingest content for model training or resell it. They produce no
+//     citations and no referrals. These MAY be refused the heavy
+//     human-facing surface.
+//
+// Deliberately NOT in that list, because each is a citation surface:
+//   * OAI-SearchBot   — surfaces the site in ChatGPT search answers.
+//   * Claude-SearchBot — indexes the site for Claude search answers.
+//   * PerplexityBot  — builds the index Perplexity answers from.
+//   * YouBot         — builds the index You.com answers from.
+//   * Bytespider     — ByteDance's crawler; Doubao's retrieval crawler
+//     (which is what earns a Doubao citation) uses it as well, and this
+//     site has Chinese traffic and Baidu allowed.
+//   * ChatGPT-User / Claude-User / Claude-Web / Perplexity-User /
+//     OAI-AdsBot — user-triggered fetches, i.e. the referral path.
+//
+// A third correction, from Google's own documentation: Google-Extended
+// "doesn't impact a site's inclusion in Google Search nor is it used as
+// a ranking signal in Google Search". Its effect is limited to Gemini
+// training and Gemini-app grounding. Grounding in Search generative
+// features (AI Overviews, AI Mode) is controlled separately, in Search
+// Console. So refusing it does not affect search ranking — the same
+// reasoning as the other training crawlers.
+//
+// One more correction, to the justification in robots.txt: refusing HTML
+// does NOT hand a training crawler equivalent content. llms.txt and
+// llms-full.txt cover 657 of the 2,034 sitemap URLs (32%), and
+// llms-full.txt still says "Generated 2026-09-24. 652 pages" while the
+// site now has 2,760 HTML files. The machine-readable surface is stale
+// and partial. The robots.txt rationale was corrected to say what is
+// actually true; the surface itself is regenerated separately.
+//
+// WHAT THE GATE IS ACTUALLY WORTH
+// -------------------------------
+// Measured on the CF zone: AI crawler traffic was single digits per path
+// per day (DuckDuckBot 5, Sogou 1-3, Baiduspider-render 1, commoncrawl 1).
+// The site's real traffic problem was NOT AI crawlers — it was
+// /manifest.json: 492,440 of the 502,306 requests on 2026-12-11, and
+// that turned out to be a service worker revalidation loop, fixed
+// separately in sw.js.
+//
+// So this gate is a POLICY statement, not a bandwidth optimisation: it
+// declines training crawlers the expensive human-facing surface (every
+// page, every image, every 3.5-5.7 MB video) while keeping the site
+// fully readable to the crawlers that generate citations and referrals.
+const AI_TRAINING_UA_RE = /(GPTBot|ClaudeBot|anthropic-ai|Google-Extended|Applebot-Extended|CCBot|Amazonbot|meta-externalagent|cohere-ai|Diffbot|Timpibot)/i;
 
 // SEO tool crawlers. robots.txt already says "Disallow: /" for these
 // (AhrefsBot, SemrushBot, MJ12bot, DotBot, BLEXBot) — this enforces it
@@ -2099,11 +2174,11 @@ const AI_CRAWLER_UA_RE = /(GPTBot|OAI-SearchBot|ClaudeBot|anthropic-ai|Google-Ex
 const SEO_TOOL_UA_RE = /(AhrefsBot|SemrushBot|MJ12bot|DotBot|BLEXBot)/i;
 
 // Paths an AI crawler is allowed to fetch: the purpose-built machine
-// surface plus the two files that govern crawling itself.
+// surface plus the files that govern crawling itself.
 const AI_CRAWLER_ALLOWED_RE = /^\/(llms(-full)?\.txt|robots\.txt|sitemap(-[a-z]{2})?\.xml|ads\.txt|manifest\.json)$/i;
 
 function isAiCrawler(ua) {
-    return AI_CRAWLER_UA_RE.test(ua || "") || SEO_TOOL_UA_RE.test(ua || "");
+    return AI_TRAINING_UA_RE.test(ua || "") || SEO_TOOL_UA_RE.test(ua || "");
 }
 
 // --- Edge caching for the machine-readable surface ------------------------

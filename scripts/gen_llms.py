@@ -20,6 +20,17 @@ SITE = "https://weddingai.video"
 EXCLUDE_DIRS = {"admin", "functions", "tmp", "__pycache__", "qa", "i18n",
                 "js", "styles", "scripts", "docs", "search", "internal-docs",
                 "internal-admin", "google-site-verification.html"}
+# The scratch directory in this repo is ".tmp/" (leading dot) — a DIFFERENT
+# path from "tmp/", so the rule above never covered it. It holds ~1,448
+# one-off translation scratch copies of real pages (e.g. .tmp/ar_home_post.html)
+# which are git-ignored and never deployed. Without this exclusion the
+# generator indexed them as real pages under bogus URLs like
+# "https://weddingai.video/.tmp/ar_home_post.html".
+#
+# Verified 2026-12-12: with .tmp/ excluded the generator sees 1,312 real
+# pages; with it included, 2,760 — and 0 of the .tmp URLs collided with a
+# real page, so they would all have been published as duplicates.
+EXCLUDE_DIRS.add(".tmp")
 
 def all_html():
     out = []

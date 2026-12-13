@@ -1,27 +1,41 @@
-# WeddingAI.video — robots.txt (v1.3)
+# WeddingAI.video — robots.txt (v1.4)
 # Internal operational notes live in DEPLOY.md, section 10.
 #
-# 2026-12-12: the AI crawler policy was split in two, because the two
-# groups are not the same thing.
+# 2026-12-12: the AI crawler policy was corrected. The first version of
+# this file treated "AI crawler" as one category. It is two, and only one
+# of them is safe to refuse:
 #
-#   TRAINING / bulk indexers (GPTBot, ClaudeBot, anthropic-ai,
-#   Google-Extended, Applebot-Extended, …) get ONLY the machine-readable
-#   surface: /llms.txt, /llms-full.txt and the sitemaps. Those files
-#   already carry the full text of the site, so a training crawler gets
-#   everything it needs without pulling every HTML page, every image and
-#   every 3.5-5.7 MB case-study video. They are refused the human-facing
-#   surface at the edge (403) — see functions/_middleware.js, aiCrawlerGate.
+#   RETRIEVAL / CITATION crawlers — how an AI engine finds and cites a
+#   site. OpenAI's own crawler documentation is explicit: "OAI-SearchBot is
+#   used to surface websites in search results in ChatGPT's search features.
+#   Sites that are opted out of OAI-SearchBot will not be shown in ChatGPT
+#   search answers." Anthropic is the same for Claude-SearchBot: disabling
+#   it "prevents our system from indexing your content for search
+#   optimization, which may reduce your site's visibility and accuracy in
+#   user search results."
+#   These get FULL access. Refusing them costs citation surface and saves
+#   almost nothing — measured on the CF zone, they were pulling single-digit
+#   request counts per path per day.
 #
-#   USER-TRIGGERED retrievers (ChatGPT-User, Claude-Web, PerplexityBot)
-#   are left fully allowed. They fire because a person asked an assistant
-#   to look at a page, and they are how AI assistants cite and link to us.
-#   Refusing them would remove us from AI answers — the opposite of what
-#   the llms.txt work is for.
+#   TRAINING / bulk-harvest crawlers — they ingest content for model
+#   training or resell it. They produce no citations and no referrals, so
+#   they are refused the human-facing surface (HTML, images, video) and
+#   kept only the machine-readable surface. See functions/_middleware.js,
+#   aiCrawlerGate.
 #
 # Note that "Allow: /" under a named group does NOT narrow that group;
 # only the Disallow lines do. So each training crawler below is listed
 # with an explicit Allow for the machine surface and a catch-all
 # Disallow for everything else.
+#
+# One honest caveat on the machine surface: llms.txt and llms-full.txt
+# cover 657 of the site's 2,034 sitemap URLs (32%), and llms-full.txt
+# still says "Generated 2026-09-24. 652 pages" while the site now has
+# 2,760 HTML files. Refusing HTML therefore does NOT give a training
+# crawler equivalent content — it gets a partial, stale index. That is a
+# deliberate trade (training crawlers are refused the expensive surface,
+# and the index is being brought up to date separately), not a claim that
+# the index is complete.
 
 User-agent: *
 Allow: /
@@ -51,7 +65,48 @@ Disallow: /.assetsignore
 Disallow: /.github
 Disallow: /.github/
 
-# --- Training / bulk indexers: machine-readable surface only ---
+# --- Retrieval / citation crawlers: full access ---
+# These are how the site gets cited by AI answers. OpenAI: "Sites that are
+# opted out of OAI-SearchBot will not be shown in ChatGPT search answers."
+# Anthropic: disabling Claude-SearchBot "may reduce your site's visibility
+# and accuracy in user search results."
+User-agent: OAI-SearchBot
+Allow: /
+
+User-agent: Claude-SearchBot
+Allow: /
+
+User-agent: PerplexityBot
+Allow: /
+
+User-agent: YouBot
+Allow: /
+
+User-agent: Bytespider
+Allow: /
+
+# --- User-triggered fetchers: full access ---
+# These fire because a human asked an assistant to open a page. They are
+# how AI assistants cite and link to this site, so they keep full access.
+User-agent: ChatGPT-User
+Allow: /
+
+User-agent: ChatGPT-Agent
+Allow: /
+
+User-agent: Claude-User
+Allow: /
+
+User-agent: Claude-Web
+Allow: /
+
+User-agent: Perplexity-User
+Allow: /
+
+User-agent: OAI-AdsBot
+Allow: /
+
+# --- Training / bulk-harvest crawlers: machine-readable surface only ---
 User-agent: GPTBot
 Allow: /llms.txt
 Allow: /llms-full.txt
@@ -67,12 +122,6 @@ Allow: /sitemap-ru.xml
 Allow: /sitemap-ar.xml
 Allow: /sitemap-th.xml
 Allow: /sitemap-hi.xml
-Disallow: /
-
-User-agent: OAI-SearchBot
-Allow: /llms.txt
-Allow: /llms-full.txt
-Allow: /sitemap.xml
 Disallow: /
 
 User-agent: ClaudeBot
@@ -99,11 +148,6 @@ Allow: /llms-full.txt
 Allow: /sitemap.xml
 Disallow: /
 
-User-agent: Bytespider
-Allow: /llms.txt
-Allow: /llms-full.txt
-Disallow: /
-
 User-agent: CCBot
 Allow: /llms.txt
 Allow: /llms-full.txt
@@ -124,23 +168,15 @@ Allow: /llms.txt
 Allow: /llms-full.txt
 Disallow: /
 
-# --- User-triggered retrievers: fully allowed ---
-# These fire because a human asked an assistant to open a page. They are
-# how AI assistants cite and link to this site, so they keep full access.
-User-agent: ChatGPT-User
-Allow: /
+User-agent: Diffbot
+Allow: /llms.txt
+Allow: /llms-full.txt
+Disallow: /
 
-User-agent: Claude-Web
-Allow: /
-
-User-agent: Claude-User
-Allow: /
-
-User-agent: PerplexityBot
-Allow: /
-
-User-agent: Perplexity-User
-Allow: /
+User-agent: Timpibot
+Allow: /llms.txt
+Allow: /llms-full.txt
+Disallow: /
 
 # --- SEO tool crawlers: no value to us, refused ---
 User-agent: AhrefsBot
