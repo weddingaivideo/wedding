@@ -108,14 +108,25 @@ self.addEventListener("fetch", (event) => {
 
 async function handleHtml(req) {
     const cache = await caches.open(HTML_CACHE);
+    // Same two defects as handleStatic, fixed the same way:
+    //   - a 304 response has no body and ok===false, so it was never
+    //     stored, leaving the offline fallback permanently empty;
+    //   - the cache key included the request's Vary-relevant headers,
+    //     fragmenting the entry per Accept-Encoding.
+    // HTML is network-first on purpose (content must be fresh), so the
+    // cache is only the offline fallback — but it still has to work.
+    const cacheKey = new Request(req.url, { method: "GET" });
     try {
-        const fresh = await fetch(req);
-        if (fresh && fresh.ok) {
-            cache.put(req, fresh.clone()).catch(() => null);
+        const headers = new Headers(req.headers);
+        headers.delete("if-none-match");
+        headers.delete("if-modified-since");
+        const fresh = await fetch(new Request(req.url, { method: "GET", headers }));
+        if (fresh && fresh.ok && fresh.status !== 304) {
+            cache.put(cacheKey, fresh.clone()).catch(() => null);
         }
         return fresh;
     } catch (_) {
-        const cached = await cache.match(req);
+        const cached = await cache.match(cacheKey);
         if (cached) return cached;
         // Last resort: offline page if we precached one.
         const offline = await cache.match("/offline.html");
