@@ -2337,8 +2337,23 @@ function aiCrawlerGate(path, ua) {
             status: 403,
             headers: {
                 "Content-Type": "text/plain; charset=utf-8",
-                // Do not let a 403 body be cached as if it were the page.
-                "Cache-Control": "public, max-age=3600",
+                // CRITICAL: a 403 must NEVER be publicly cacheable.
+                //
+                // 2026-12-13 incident: this response used to say
+                // "public, max-age=3600". A crawler that hit "/" got the
+                // 403, the edge stored it, and for the next hour EVERY
+                // visitor to the homepage -- humans included -- was served
+                // that cached 403. The site looked broken: GET / returned
+                // 403 with cf-cache-status: HIT and age: 171, while GET
+                // /zh/ worked normally. A cache-busting query (?cb=1)
+                // returned 200, which is what identified it as a stale
+                // edge entry rather than a live block.
+                //
+                // A 403 is a per-request decision about a per-request
+                // agent. Caching it lets one agent's refusal become
+                // everyone's response. no-store keeps the decision where
+                // it belongs.
+                "Cache-Control": "no-store",
                 "X-Robots-Tag": "noindex",
             },
         }
