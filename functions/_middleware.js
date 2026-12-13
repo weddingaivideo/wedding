@@ -2185,18 +2185,40 @@ async function serveEdgeCached(context, path) {
     // Only the text surface; anything else keeps its own caching rules.
     if (!/^(text\/plain|application\/xml|text\/xml|application\/json)/i.test(contentType)) return res;
     const body = await res.text();
+    const bytes = new TextEncoder().encode(body);
     const headers = new Headers(res.headers);
     headers.set("Cache-Control", `public, max-age=${AI_SURFACE_TTL}`);
     headers.set("CDN-Cache-Control", `public, max-age=${AI_SURFACE_TTL}`);
-    // The body was re-read, so the old ETag no longer describes it.
-    headers.delete("etag");
-    headers.delete("content-length");
-    // Vary: accept-encoding fragments the browser cache into one entry
-    // per encoding, which is what turned a revalidation into a loop.
-    // The body is identical for every encoding (Cloudflare compresses on
-    // the way out), so dropping the Vary is safe here.
+    // Content-Length and a matching ETag are what make the edge willing to
+    // store the response. A rebuilt Response has neither (the body was
+    // re-read), and Cloudflare declines to cache a response whose length it
+    // cannot know up front — it answered DYNAMIC for exactly these paths
+    // while /stats/script.js (which has both) was served from the edge.
+    // Measured on the live site after the first attempt at this fix:
+    //   /stats/script.js  cf-cache=EXPIRED  (cached, served from edge)
+    //   /llms.txt         cf-cache=DYNAMIC  (never stored)
+    headers.set("Content-Length", String(bytes.byteLength));
+    // A weak ETag over the body we are actually serving, so a
+    // conditional request still gets a cheap 304 instead of a full body.
+    const etag = `W/"${await weakEtag(bytes)}"`;
+    headers.set("ETag", etag);
+    // The body was re-read, so the origin's ETag no longer describes it.
     headers.delete("vary");
-    return new Response(body, { status: res.status, headers });
+    return new Response(bytes, { status: res.status, headers });
+}
+
+// A short, stable digest of the response body, used as a weak ETag.
+// SHA-1 is plenty here: this is a cache validator, not a security
+// primitive. Falls back to the length if the digest is unavailable.
+async function weakEtag(bytes) {
+    try {
+        const digest = await crypto.subtle.digest("SHA-1", bytes);
+        return Array.from(new Uint8Array(digest))
+            .map((b) => b.toString(16).padStart(2, "0"))
+            .join("");
+    } catch (e) {
+        return String(bytes.byteLength);
+    }
 }
 
 // Returns a 403 Response when the request must be refused, or null to
