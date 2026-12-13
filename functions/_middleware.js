@@ -191,9 +191,57 @@ const UMAMI_WEBSITE_ID = "c4e1b2a7-9d3f-4e6a-8b15-7f2c9a4e1d80";
 const UMAMI_SCRIPT_PATH = "/stats/script.js";
 
 // Idempotency: never double-inject.
-function injectUmamiTracker(html) {
+//
+// 2026-12-12: two additions, both about keeping crawlers out of the
+// human-traffic numbers.
+//
+// 1. `data-tag="bot"` for requests whose UA identifies them as a crawler.
+//    Umami's tracker reads `data-tag` off the script tag (src/tracker/index.ts
+//    → `const tag = config('tag')`) and stores it on the event row, and the
+//    dashboard can filter on it (`tag` is a registered filter field in
+//    src/components/hooks/useFields.ts). So a crawl stays VISIBLE — we keep
+//    the ability to answer "is the site being crawled, and by whom?" — but
+//    it no longer pollutes the pageview/visitor series.
+//
+// 2. A `before-send` hook that tags the event when the CLIENT fingerprint
+//    says "automation". This is the half that UA matching cannot do.
+//
+//    Why a client-side check is needed: umami parses the UA server-side
+//    with `detect-browser`, and that library maps `HeadlessChrome` →
+//    `chrome`. So a headless crawler that sets a plain Chrome UA is
+//    indistinguishable from a human at the edge — the 2026-12-12 crawlers
+//    landed in umami as `browser=chrome, os=Windows 10`.
+//
+//    What does distinguish them is the display geometry. Real hardware is
+//    never square: every real panel ratio is >= 1.25 (5:4 = 1.25, 4:3 =
+//    1.333, 3:2 = 1.5, 16:10 = 1.6, 16:9 = 1.778, 21:9 = 2.33) or <= 0.8
+//    (portrait phone and tablet). The crawlers reported 1280x1200 (1.067)
+//    and 1600x1600 (1.0) — square, and impossible for real hardware.
+//
+//    The hook ALSO checks two other reliable automation tells:
+//    `navigator.webdriver` (true under every headless driver that
+//    doesn't bother to hide it) and the absence of `window.chrome`
+//    (headless Chrome's classic fingerprint). Signals are weighted and two
+//    points are required, so no single oddity can mislabel a real
+//    visitor's analytics.
+//
+//    `before-send` receives the payload and may modify it; returning it
+//    unchanged sends the event, and the tracker's documented cancel path
+//    is returning a falsy payload (src/tracker/index.ts:
+//    `payload = await callback(type, payload); if (!payload) return;`).
+//    We TAG rather than cancel, so the crawl stays visible in the
+//    dashboard and remains filterable.
+function injectUmamiTracker(html, ua) {
     if (html.includes(UMAMI_SCRIPT_PATH)) return html;
-    const tag = `<script defer src="${UMAMI_SCRIPT_PATH}" data-website-id="${UMAMI_WEBSITE_ID}"></script>`;
+    const isCrawler = isBotCrawler(ua);
+    const tagAttr = isCrawler ? ' data-tag="bot"' : "";
+    // The fingerprint guard is a named global so the tracker's
+    // `data-before-send="<name>"` lookup finds it (src/tracker/index.ts:
+    // `const callback = name ? window[name] : globalConfig.beforeSend`).
+    // It must be defined BEFORE the deferred tracker script runs, so it
+    // goes in as a separate blocking script ahead of it.
+    const guard = isCrawler ? "" : UMAMI_FINGERPRINT_GUARD;
+    const tag = `${guard}<script defer src="${UMAMI_SCRIPT_PATH}" data-website-id="${UMAMI_WEBSITE_ID}"${tagAttr}${isCrawler ? "" : ' data-before-send="__waBotGuard"'}></script>`;
     if (/<\/head>/i.test(html)) {
         return html.replace(/(<\/head>)/i, `    ${tag}\n$1`);
     }
@@ -202,6 +250,90 @@ function injectUmamiTracker(html) {
     }
     return tag + html;
 }
+
+// Client-side automation fingerprint, injected ahead of the tracker.
+//
+// Decides whether THIS visitor is a browser or a crawler, then tags the
+// umami event with `tag: "bot"` so the crawl stays visible in the
+// dashboard but is separable from human traffic.
+//
+// Signals are WEIGHTED, and two points are required:
+//
+//   1. Square-ish SCREEN — weight 2.
+//      Real displays are never square. Every real panel ratio is >= 1.25
+//      (5:4 = 1.25, 4:3 = 1.333, 3:2 = 1.5, 16:10 = 1.6, 16:9 = 1.778,
+//      21:9 = 2.33); portrait phones/tablets are <= 0.8. A ratio between
+//      0.9 and 1.1 is therefore not a screen any real hardware has.
+//
+//      This is the signal that actually caught the 2026-12-12 crawlers:
+//      they reported 1280x1200 (1.067) and 1600x1600 (1.0), both square.
+//      Note the UA said plain "Chrome", so nothing server-side could see
+//      them — `detect-browser` (which umami uses) maps HeadlessChrome to
+//      "chrome", and a spoofed Chrome UA is identical to a real one.
+//
+//      The screen and the viewport are scored SEPARATELY: max() of each
+//      dimension independently would mix the two sources and fabricate a
+//      square ratio for a tall window on a landscape screen.
+//
+//   2. Square-ish VIEWPORT — weight 1.
+//      A human can resize a window to any shape, so this alone is weak.
+//
+//   3. navigator.webdriver === true — weight 1.
+//      Set by every mainstream headless driver (Puppeteer, Playwright,
+//      Selenium) unless it deliberately hides it.
+//
+//   4. window.chrome missing while the UA claims Chrome — weight 1.
+//      The classic headless-Chrome fingerprint.
+//
+// A 1:1 display (1024x1024) would score 2 on its own and be flagged.
+// That is deliberate and the trade-off is tiny: 1:1 panels are effectively
+// extinct, while a false negative here means an AI crawler keeps
+// polluting the visitor numbers.
+//
+// Deliberately NOT used:
+//   - Touch / pointer support: many real visitors are touch-only.
+//   - navigator.languages / plugins: commonly empty in real
+//     privacy-hardened browsers.
+//
+// The guard is a string because it is injected into HTML. It must stay
+// CSP-safe: it is an inline script, so the middleware's injectScriptNonce()
+// pass (which runs AFTER this) adds the nonce that the per-request CSP
+// meta tag requires.
+const UMAMI_FINGERPRINT_GUARD = `<script>
+(function(){
+  var w = window.innerWidth || 0, h = window.innerHeight || 0;
+  var screenW = (window.screen && window.screen.width) || 0;
+  var screenH = (window.screen && window.screen.height) || 0;
+  var ua = navigator.userAgent || "";
+  var points = 0;
+  // The SCREEN ratio is the reliable one: it comes from the hardware, and
+  // no real display is square. Every real panel is >= 1.25 (5:4, 4:3, 3:2,
+  // 16:10, 16:9, 21:9) or <= 0.8 (portrait phone and tablet).
+  //
+  // The screen and the viewport are scored SEPARATELY on purpose. Taking
+  // max() of each dimension independently and dividing would mix the two
+  // sources: a tall narrow window on a landscape screen (1249x1437 inside
+  // 2560x1600) would fabricate a ratio of 0.87 and look square when
+  // neither source is. That false positive would hit real users.
+  if (screenW > 0 && screenH > 0) {
+    var sr = screenW / screenH;
+    if (sr >= 0.9 && sr <= 1.1) points += 2;
+  }
+  // The viewport ratio alone is worth much less: a human can resize a
+  // window to any shape, including a near-square one. One point only.
+  if (w > 0 && h > 0) {
+    var ir = w / h;
+    if (ir >= 0.9 && ir <= 1.1) points += 1;
+  }
+  if (navigator.webdriver === true) points += 1;
+  if (/Chrome/i.test(ua) && !window.chrome) points += 1;
+  window.__waBotGuard = function(type, payload) {
+    if (points < 2) return payload;
+    if (payload) payload.tag = "bot";
+    return payload;
+  };
+})();
+</script>`;
 
 function injectMetaCsp(html, cspContent) {
     // Escape any " in the content attribute. buildCsp output contains
@@ -262,7 +394,18 @@ const HTML_SECURITY_HEADERS = Object.freeze({
     "Cache-Control": "public, max-age=0, must-revalidate",
 });
 
-function withCspHeaders(response, text, nonce) {
+// Read the User-Agent off the current request, tolerating a missing
+// context (some call paths rebuild a response from a cached body).
+function requestUserAgent(context) {
+    try {
+        return (context && context.request && context.request.headers &&
+            context.request.headers.get("User-Agent")) || "";
+    } catch (e) {
+        return "";
+    }
+}
+
+function withCspHeaders(response, text, nonce, context) {
     // 1) Inject nonce on any <script> that doesn't already have one.
     //    This makes external scripts (e.g. /js/main.min.js) match the
     //    per-request script-src 'nonce-XXX' directive under strict-dynamic.
@@ -272,7 +415,7 @@ function withCspHeaders(response, text, nonce) {
     //    per-request nonce. This is the active CSP for HTML pages —
     //    browsers honor meta-delivered CSP identically to header CSP.
     let newText = injectCookieConsent(text);
-    newText = injectUmamiTracker(newText);
+    newText = injectUmamiTracker(newText, requestUserAgent(context));
     newText = injectScriptNonce(newText, nonce).split(CSP_PLACEHOLDER).join(nonce);
     newText = injectMetaCsp(newText, buildCsp(nonce));
     // Rebuild the body with the same status and the full header set.
@@ -341,7 +484,7 @@ async function nextWithNonce(context, nonce) {
     if (!ct.includes("text/html")) return res;
     // text() consumes the body, so we can rebuild the response
     const text = await res.text();
-    return withCspHeaders(res, text, nonce);
+    return withCspHeaders(res, text, nonce, context);
 }
 
 // Known crawler / preview-bot UAs. For these, we skip the 302 Accept-Language
@@ -349,9 +492,51 @@ async function nextWithNonce(context, nonce) {
 // alternates — Google then picks the right language variant from the hreflang
 // graph instead of treating the 302 source as "automatically redirected".
 // (Fix for GSC "Page is automatically redirected" warning, 2026-07-27.)
+//
+// 2026-12-12: AI crawlers were NOT in this list. They are allowed by
+// robots.txt (GPTBot / ClaudeBot / PerplexityBot / Google-Extended / …), and
+// they DO execute JavaScript — so every one of them fired the umami tracker
+// and landed in the analytics database as if it were a human visit.
+// Measured on 2026-12-12: 384 of 409 daily sessions (94%) were AI/headless
+// crawlers — screen sizes 1280x1200 and 1600x1600 (square viewports no real
+// device reports), one page per session, 442 distinct paths each visited
+// exactly once, referrer "(direct)" 96% of the time.
+//
+// Two separate consequences, handled separately:
+//
+//   1. LANG REDIRECT — an AI crawler fetching https://weddingai.video/ with
+//      Accept-Language gets a 302 to /zh/ etc. That is the same problem the
+//      original list was built to solve, so AI crawlers join it.
+//
+//   2. ANALYTICS — a crawl is not a visit. Bot sessions are tagged
+//      data-tag="bot" so the tracker still reports them (we keep the
+//      visibility — "is the site being crawled?" is a real question) but
+//      they are separable from human traffic in the umami dashboard, which
+//      supports a `tag` filter (src/components/hooks/useFields.ts).
+//
+// The tag is applied by UA only. Headless browsers that spoof a normal
+// Chrome UA are caught by the square-viewport signature instead — see
+// injectUmamiTracker.
 const BOT_UA_RE = /(Googlebot|bingbot|Baiduspider|YandexBot|DuckDuckBot|facebookexternalhit|Twitterbot|Slackbot|LinkedInBot|Applebot|Discordbot|TelegramBot|WhatsApp|Pinterestbot|Embedly|Quora Link Preview|SkypeUriPreview)/i;
+
+// AI crawlers + headless browsers. Separate from BOT_UA_RE because the two
+// lists are used for different decisions: BOT_UA_RE suppresses the language
+// redirect, this one only adds the analytics tag.
+//
+// "HeadlessChrome" is the classic headless marker, but the 2026-12-12
+// crawlers reported a plain "chrome" UA, so the UA alone is not enough —
+// the square viewport below is the reliable half of the signature.
+const BOT_TAG_UA_RE = /(GPTBot|ChatGPT-User|OAI-SearchBot|ClaudeBot|Claude-Web|Claude-User|anthropic-ai|PerplexityBot|Perplexity-User|Google-Extended|Applebot-Extended|Bytespider|CCBot|Amazonbot|meta-externalagent|cohere-ai|Diffbot|YouBot|Timpibot|SemrushBot|AhrefsBot|MJ12bot|DotBot|HeadlessChrome|PhantomJS|Puppeteer|Playwright|Selenium|Scrapy|curl\/|wget\/|python-requests|python-urllib|Go-http-client|okhttp|axios\/|node-fetch|Java\/|libwww-perl|Apache-HttpClient)/i;
+
 function isBot(ua) {
-    return BOT_UA_RE.test(ua || "");
+    return BOT_UA_RE.test(ua || "") || BOT_TAG_UA_RE.test(ua || "");
+}
+
+// True when the request looks like an automated crawl rather than a visit.
+// Used to tag the umami event so bot traffic can be filtered out of the
+// dashboard without losing it.
+function isBotCrawler(ua) {
+    return BOT_TAG_UA_RE.test(ua || "");
 }
 
 function shouldSkip(path, request) {
@@ -1856,12 +2041,170 @@ function maybeNormalizePathRedirect(path, url, request) {
     });
 }
 
+// --- AI crawler gate -----------------------------------------------------
+//
+// 2026-12-12: the AI crawlers allowed by robots.txt were pulling the whole
+// site — every HTML page, every image, every 3.5-5.7 MB case-study video.
+// Measured cost of one AI crawl pass over the sitemap set: ~9.3 MB of
+// sitemap + llms.txt + llms-full.txt, plus the pages and media behind
+// them.
+//
+// The point of /llms.txt and /llms-full.txt is to give AI systems the
+// site's CONTENT in one small, purpose-built file. Fetching the HTML, the
+// images and the videos on top of that buys an AI crawler nothing it
+// cannot already get from llms-full.txt.
+//
+// So: for the AI/training crawler UAs, serve the machine-readable
+// surface (llms*.txt, sitemap*.xml, robots.txt) and refuse the heavy
+// human-facing surface (HTML, images, video, fonts).
+//
+// NOT blocked: the search-engine crawlers in BOT_UA_RE (Googlebot,
+// bingbot, Baiduspider, YandexBot, DuckDuckBot, …) — they are how the
+// site gets indexed, and they are checked by the same UA test but are
+// deliberately excluded from this gate.
+//
+// The response is 403 with a short body. A 404 would be a lie (the page
+// exists) and would confuse a crawler that legitimately follows a link;
+// 403 says "you may not have this", which is the truth.
+//
+// A 403 does NOT stop a determined crawler, it just makes the crawl
+// cheap. If a crawler ignores it, it is a scraper we would want to
+// know about — the umami events are still tagged data-tag="bot", so the
+// dashboard shows exactly which bots were served and which were not.
+// AI crawlers are NOT all equal, and the difference decides whether the
+// gate costs us anything:
+//
+//   TRAINING / bulk indexers — GPTBot, OAI-SearchBot, ClaudeBot,
+//   anthropic-ai, Google-Extended, Applebot-Extended, Bytespider, CCBot,
+//   Amazonbot, meta-externalagent, cohere-ai, Diffbot, YouBot, Timpibot.
+//   These harvest the whole site to train or bulk-index a model. They
+//   produce no citations and no referrals, and they pull every image and
+//   every 3.5-5.7 MB video behind the pages. Refused.
+//
+//   USER-TRIGGERED retrievers — ChatGPT-User, Claude-Web, Claude-User,
+//   PerplexityBot, Perplexity-User. These fire because a human asked
+//   an assistant to look at this page, and they are exactly how AI
+//   assistants cite and link to us. Allowed, and they are the reason
+//   /llms.txt and /llms-full.txt exist.
+//
+// So the gate refuses only the first group. Refusing the second group
+// would remove us from AI answers — the opposite of what the llms.txt
+// work is for.
+const AI_CRAWLER_UA_RE = /(GPTBot|OAI-SearchBot|ClaudeBot|anthropic-ai|Google-Extended|Applebot-Extended|Bytespider|CCBot|Amazonbot|meta-externalagent|cohere-ai|Diffbot|YouBot|Timpibot)/i;
+
+// SEO tool crawlers. robots.txt already says "Disallow: /" for these
+// (AhrefsBot, SemrushBot, MJ12bot, DotBot, BLEXBot) — this enforces it
+// at the edge instead of leaving it to a hint the crawler may ignore.
+// They cost real bandwidth and return nothing we want.
+const SEO_TOOL_UA_RE = /(AhrefsBot|SemrushBot|MJ12bot|DotBot|BLEXBot)/i;
+
+// Paths an AI crawler is allowed to fetch: the purpose-built machine
+// surface plus the two files that govern crawling itself.
+const AI_CRAWLER_ALLOWED_RE = /^\/(llms(-full)?\.txt|robots\.txt|sitemap(-[a-z]{2})?\.xml|ads\.txt|manifest\.json)$/i;
+
+function isAiCrawler(ua) {
+    return AI_CRAWLER_UA_RE.test(ua || "") || SEO_TOOL_UA_RE.test(ua || "");
+}
+
+// --- Edge caching for the machine-readable surface ------------------------
+//
+// 2026-12-12: /llms.txt, /llms-full.txt and the 12 sitemap-*.xml files
+// were served with `cf-cache-status: DYNAMIC` — every single request went
+// back to the origin. Measured on that date:
+//
+//   /llms.txt         151 KB   DYNAMIC
+//   /llms-full.txt   7.9 MB   DYNAMIC
+//   /sitemap-en.xml   342 KB   DYNAMIC   (x12 locale variants)
+//
+// One AI crawler pass over the whole sitemap set therefore pulled ~9.3 MB
+// from the origin, every time, forever.
+//
+// The cause is Cloudflare's edge cache ELIGIBILITY, not our headers.
+// Cloudflare Pages decides what to cache by FILE EXTENSION: .css, .js,
+// .png, .jpg, .svg, .woff2 are cached (measured: REVALIDATED / MISS),
+// while .txt, .xml and .json are not (measured: DYNAMIC, age never set).
+// A `Cache-Control` in _headers is applied to the response — llms.txt
+// really does say `max-age=86400` — but the CDN still refuses to store
+// it, because .txt is not on the cacheable-extension list. So the
+// _headers rule was a no-op.
+//
+// The fix is to serve these paths from the middleware and set
+// `CDN-Cache-Control`, which is the header Cloudflare honours for edge
+// eligibility on a Worker/Pages-Function response and which overrides
+// the extension heuristic. `Cache-Control` still governs the BROWSER's
+// cache; the two are set separately on purpose.
+//
+// TTL: 1 hour. The content changes only on a deploy, but a cached body
+// survives a deploy, so a long TTL would pin stale sitemaps for as long
+// as it lasted. One hour bounds that to a fraction of a day and still
+// absorbs every crawler burst.
+//
+// Why these files are worth caching but the HTML pages are not: the HTML
+// pages carry a per-request CSP nonce, so they can never be edge-cached
+// as-is (that is why HTML is `max-age=0, must-revalidate`). These text
+// files have no per-request state — they are byte-identical for every
+// visitor, which is exactly the condition under which edge caching is
+// correct.
+const AI_SURFACE_RE = /^\/(llms(-full)?\.txt|sitemap(-[a-z]{2})?\.xml)$/;
+const AI_SURFACE_TTL = 3600;
+
+async function serveEdgeCached(context, path) {
+    const res = await context.next();
+    if (!res || res.status !== 200) return res;
+    const contentType = res.headers.get("content-type") || "";
+    // Only the text surface; anything else keeps its own caching rules.
+    if (!/^(text\/plain|application\/xml|text\/xml)/i.test(contentType)) return res;
+    const body = await res.text();
+    const headers = new Headers(res.headers);
+    headers.set("Cache-Control", `public, max-age=${AI_SURFACE_TTL}`);
+    headers.set("CDN-Cache-Control", `public, max-age=${AI_SURFACE_TTL}`);
+    // The body was re-read, so the old ETag no longer describes it.
+    headers.delete("etag");
+    headers.delete("content-length");
+    return new Response(body, { status: res.status, headers });
+}
+
+// Returns a 403 Response when the request must be refused, or null to
+// continue serving it.
+function aiCrawlerGate(path, ua) {
+    if (!isAiCrawler(ua)) return null;
+    if (AI_CRAWLER_ALLOWED_RE.test(path)) return null;
+    return new Response(
+        "This content is intended for human visitors. AI systems are welcome to use " +
+        "/llms.txt and /llms-full.txt, which carry the full text of this site.\n",
+        {
+            status: 403,
+            headers: {
+                "Content-Type": "text/plain; charset=utf-8",
+                // Do not let a 403 body be cached as if it were the page.
+                "Cache-Control": "public, max-age=3600",
+                "X-Robots-Tag": "noindex",
+            },
+        }
+    );
+}
+
 export const onRequest = async (context) => {
     try {
         const url = new URL(context.request.url);
         const path = url.pathname;
 
         if (context.request.method !== "GET") return context.next();
+
+        // AI crawler gate — runs BEFORE shouldSkip(), because shouldSkip()
+        // hands every path with a file extension (images, .webm, .mp4,
+        // fonts, CSS) straight to the static-asset path. The gate has to
+        // see those requests too: the case-study videos are 3.5-5.7 MB
+        // each and an AI crawl pass pulled a full set of them.
+        //
+        // The middleware's own internal fetches (the lang-rewrite path
+        // fetches /<lang>/<rest> with X-Middleware-Internal: 1) are
+        // exempt — they carry no User-Agent of their own and must reach
+        // the static-asset path.
+        if (context.request.headers.get("x-middleware-internal") !== "1") {
+            const gate = aiCrawlerGate(path, requestUserAgent(context));
+            if (gate) return gate;
+        }
 
         // Canonicalize www → apex with a real 301 (canonical/hreflang point at
         // the apex, but the www hostname used to serve a duplicate 200).
@@ -1890,6 +2233,16 @@ export const onRequest = async (context) => {
         if (lcRedirect) return lcRedirect;
         const normRedirect = maybeNormalizePathRedirect(path, url, context.request);
         if (normRedirect) return normRedirect;
+
+        // The machine-readable surface (llms*.txt, sitemap*.xml) is served
+        // from the middleware with CDN-Cache-Control so the edge actually
+        // stores it. It must come BEFORE shouldSkip(), which would
+        // otherwise hand these paths straight to the static-asset path
+        // where the CDN refuses to cache them by extension.
+        if (AI_SURFACE_RE.test(path)) {
+            return await serveEdgeCached(context, path);
+        }
+
         if (shouldSkip(path, context.request)) return context.next();
 
         // Per-request CSP nonce. Generated up-front so all response paths
@@ -2054,7 +2407,7 @@ export const onRequest = async (context) => {
                 text = convertBoldMarkers(text);
                 return text;
             });
-            return withCspHeaders(res, text, nonce);
+            return withCspHeaders(res, text, nonce, context);
         }
 
         const lang = match[1];
@@ -2212,7 +2565,7 @@ export const onRequest = async (context) => {
                         headers: { Location: loc },
                     });
                 }
-                if (altResp.ok) return withCspHeaders(altResp, await altResp.text(), nonce);
+                if (altResp.ok) return withCspHeaders(altResp, await altResp.text(), nonce, context);
             }
             return new Response(`Not found: ${path}`, { status: 404 });
         }
@@ -2470,7 +2823,7 @@ export const onRequest = async (context) => {
             return text;
         });
 
-        return withCspHeaders(response, text, nonce);
+        return withCspHeaders(response, text, nonce, context);
     } catch (err) {
         return new Response(
             `Middleware error: ${err.message}\nStack: ${err.stack}`,

@@ -87,6 +87,24 @@
 # HTML is short-lived (1 min) so deploys propagate fast; pure static
 # assets (images, fonts) cache 30 days. The CDN still enforces its own
 # max-age=14400 for static — this only adjusts the HTML TTL.
+#
+# 2026-12-12: the /llms.txt, /llms-full.txt and /sitemap.xml rules that
+# used to live here were NO-OPs. Cloudflare Pages decides edge-cache
+# eligibility by FILE EXTENSION: .css/.js/.png/.jpg/.svg/.woff2 are
+# cached, .txt/.xml/.json are not. These rules set a Cache-Control, the
+# response carried it (llms.txt really did say max-age=86400), and the
+# CDN still refused to store it — cf-cache-status stayed DYNAMIC and
+# every request went to the origin. llms-full.txt is 7.9 MB, so an AI
+# crawler pass cost ~9.3 MB of origin bandwidth.
+#
+# The fix is NOT here: it is in functions/_middleware.js, which serves
+# these paths with `CDN-Cache-Control` — the header Cloudflare honours
+# for edge eligibility on a Function response, overriding the extension
+# heuristic. See serveEdgeCached() there.
+#
+# The rules below are kept so that the BROWSER cache (as opposed to the
+# CDN cache) also has a sane lifetime if the request ever bypasses the
+# middleware.
 /*.html
   Cache-Control: public, max-age=60
 /blog/*/*.html
@@ -94,9 +112,9 @@
 /sitemap.xml
   Cache-Control: public, max-age=3600
 /llms.txt
-  Cache-Control: public, max-age=86400
+  Cache-Control: public, max-age=3600
 /llms-full.txt
-  Cache-Control: public, max-age=86400
+  Cache-Control: public, max-age=3600
 
 # Images & fonts: long cache (1 year) since they have hashed filenames
 # or are content-stable.

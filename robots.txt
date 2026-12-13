@@ -1,5 +1,27 @@
-# WeddingAI.video — robots.txt (v1.2)
+# WeddingAI.video — robots.txt (v1.3)
 # Internal operational notes live in DEPLOY.md, section 10.
+#
+# 2026-12-12: the AI crawler policy was split in two, because the two
+# groups are not the same thing.
+#
+#   TRAINING / bulk indexers (GPTBot, ClaudeBot, anthropic-ai,
+#   Google-Extended, Applebot-Extended, …) get ONLY the machine-readable
+#   surface: /llms.txt, /llms-full.txt and the sitemaps. Those files
+#   already carry the full text of the site, so a training crawler gets
+#   everything it needs without pulling every HTML page, every image and
+#   every 3.5-5.7 MB case-study video. They are refused the human-facing
+#   surface at the edge (403) — see functions/_middleware.js, aiCrawlerGate.
+#
+#   USER-TRIGGERED retrievers (ChatGPT-User, Claude-Web, PerplexityBot)
+#   are left fully allowed. They fire because a person asked an assistant
+#   to look at a page, and they are how AI assistants cite and link to us.
+#   Refusing them would remove us from AI answers — the opposite of what
+#   the llms.txt work is for.
+#
+# Note that "Allow: /" under a named group does NOT narrow that group;
+# only the Disallow lines do. So each training crawler below is listed
+# with an explicit Allow for the machine surface and a catch-all
+# Disallow for everything else.
 
 User-agent: *
 Allow: /
@@ -29,30 +51,98 @@ Disallow: /.assetsignore
 Disallow: /.github
 Disallow: /.github/
 
+# --- Training / bulk indexers: machine-readable surface only ---
 User-agent: GPTBot
-Allow: /
+Allow: /llms.txt
+Allow: /llms-full.txt
+Allow: /sitemap.xml
+Allow: /sitemap-en.xml
+Allow: /sitemap-zh.xml
+Allow: /sitemap-es.xml
+Allow: /sitemap-fr.xml
+Allow: /sitemap-de.xml
+Allow: /sitemap-pt.xml
+Allow: /sitemap-ja.xml
+Allow: /sitemap-ru.xml
+Allow: /sitemap-ar.xml
+Allow: /sitemap-th.xml
+Allow: /sitemap-hi.xml
+Disallow: /
 
+User-agent: OAI-SearchBot
+Allow: /llms.txt
+Allow: /llms-full.txt
+Allow: /sitemap.xml
+Disallow: /
+
+User-agent: ClaudeBot
+Allow: /llms.txt
+Allow: /llms-full.txt
+Allow: /sitemap.xml
+Disallow: /
+
+User-agent: anthropic-ai
+Allow: /llms.txt
+Allow: /llms-full.txt
+Allow: /sitemap.xml
+Disallow: /
+
+User-agent: Google-Extended
+Allow: /llms.txt
+Allow: /llms-full.txt
+Allow: /sitemap.xml
+Disallow: /
+
+User-agent: Applebot-Extended
+Allow: /llms.txt
+Allow: /llms-full.txt
+Allow: /sitemap.xml
+Disallow: /
+
+User-agent: Bytespider
+Allow: /llms.txt
+Allow: /llms-full.txt
+Disallow: /
+
+User-agent: CCBot
+Allow: /llms.txt
+Allow: /llms-full.txt
+Disallow: /
+
+User-agent: Amazonbot
+Allow: /llms.txt
+Allow: /llms-full.txt
+Disallow: /
+
+User-agent: meta-externalagent
+Allow: /llms.txt
+Allow: /llms-full.txt
+Disallow: /
+
+User-agent: cohere-ai
+Allow: /llms.txt
+Allow: /llms-full.txt
+Disallow: /
+
+# --- User-triggered retrievers: fully allowed ---
+# These fire because a human asked an assistant to open a page. They are
+# how AI assistants cite and link to this site, so they keep full access.
 User-agent: ChatGPT-User
 Allow: /
 
 User-agent: Claude-Web
 Allow: /
 
-User-agent: ClaudeBot
-Allow: /
-
-User-agent: anthropic-ai
+User-agent: Claude-User
 Allow: /
 
 User-agent: PerplexityBot
 Allow: /
 
-User-agent: Google-Extended
+User-agent: Perplexity-User
 Allow: /
 
-User-agent: Applebot-Extended
-Allow: /
-
+# --- SEO tool crawlers: no value to us, refused ---
 User-agent: AhrefsBot
 Disallow: /
 
