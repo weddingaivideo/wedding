@@ -2187,21 +2187,28 @@ async function serveEdgeCached(context, path) {
     const body = await res.text();
     const bytes = new TextEncoder().encode(body);
     const headers = new Headers(res.headers);
-    headers.set("Cache-Control", `public, max-age=${AI_SURFACE_TTL}`);
-    headers.set("CDN-Cache-Control", `public, max-age=${AI_SURFACE_TTL}`);
+    // Header shape copied from /stats/script.js, the one Function response
+    // on this site that Cloudflare DOES store at the edge (measured:
+    // cf-cache=EXPIRED, i.e. it was cached and served from the edge).
+    //
+    //   Cache-Control: public, max-age=86400, must-revalidate
+    //   ETag: W/"..."
+    //   Content-Length: <bytes>
+    //   (no CDN-Cache-Control)
+    //
+    // The first attempt at this used `CDN-Cache-Control` and no
+    // `must-revalidate`; every response came back cf-cache=DYNAMIC. This
+    // mirrors the working shape exactly.
+    headers.set("Cache-Control", `public, max-age=${AI_SURFACE_TTL}, must-revalidate`);
+    headers.delete("CDN-Cache-Control");
     // Content-Length and a matching ETag are what make the edge willing to
     // store the response. A rebuilt Response has neither (the body was
     // re-read), and Cloudflare declines to cache a response whose length it
-    // cannot know up front — it answered DYNAMIC for exactly these paths
-    // while /stats/script.js (which has both) was served from the edge.
-    // Measured on the live site after the first attempt at this fix:
-    //   /stats/script.js  cf-cache=EXPIRED  (cached, served from edge)
-    //   /llms.txt         cf-cache=DYNAMIC  (never stored)
+    // cannot know up front.
     headers.set("Content-Length", String(bytes.byteLength));
     // A weak ETag over the body we are actually serving, so a
     // conditional request still gets a cheap 304 instead of a full body.
-    const etag = `W/"${await weakEtag(bytes)}"`;
-    headers.set("ETag", etag);
+    headers.set("ETag", `W/"${await weakEtag(bytes)}"`);
     // The body was re-read, so the origin's ETag no longer describes it.
     headers.delete("vary");
     return new Response(bytes, { status: res.status, headers });
