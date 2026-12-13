@@ -2745,7 +2745,13 @@ export const onRequest = async (context) => {
                 }
                 if (altResp.ok) return withCspHeaders(altResp, await altResp.text(), nonce, context);
             }
-            return new Response(`Not found: ${path}`, { status: 404 });
+            // no-store: a 404 must never be cached and replayed to a
+            // visitor. See the 403 incident note in aiCrawlerGate — the
+            // same rule applies to every error response.
+            return new Response(`Not found: ${path}`, {
+                status: 404,
+                headers: { "Content-Type": "text/plain; charset=utf-8", "Cache-Control": "no-store" },
+            });
         }
 
         const contentType = response.headers.get("content-type") || "";
@@ -3003,9 +3009,11 @@ export const onRequest = async (context) => {
 
         return withCspHeaders(response, text, nonce, context);
     } catch (err) {
+        // no-store for the same reason as the 404 above: an error response
+        // must never be cached and replayed as if it were a page.
         return new Response(
             `Middleware error: ${err.message}\nStack: ${err.stack}`,
-            { status: 500 }
+            { status: 500, headers: { "Content-Type": "text/plain; charset=utf-8", "Cache-Control": "no-store" } }
         );
     }
 };

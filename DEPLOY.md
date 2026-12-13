@@ -350,4 +350,13 @@ Cloudflare zone 级 `Crawler Hints → Add Cloudflare's robots.txt template to y
 - `Disallow: /stats`、`/stats/` 屏蔽自托管 umami 代理（`/stats/script.js` 追踪脚本 + `/stats/api/send` 采集端点），避免爬虫浪费回源请求。2026-11-12 加入。
 - 注释里曾列出的 `netlify.toml`（Netlify 遗留，本仓库从未存在）、`AGENTS.md`、`CHANGELOG.md`、`RESEND_SETUP.md`、`TESTING-PLAN.md` 均为「若将来重新加入则补 Disallow」的备忘；这些文件由 `.assetsignore` 排除，`README.md` 是唯一会部署的 `.md`。
 - Sitemap 共 12 条：1 个索引 + 11 个语言子图（en/zh/es/fr/de/pt/ja/ru/ar/th/hi）。旧注释写「10 language sitemaps」是过时数字。
-- AI 爬虫（GPTBot / ChatGPT-User / Claude-Web / ClaudeBot / anthropic-ai / PerplexityBot / Google-Extended / Applebot-Extended）显式 `Allow: /` 是产品策略：希望被 AI 引擎引用。激进 SEO 抓取器（AhrefsBot / SemrushBot / MJ12bot / DotBot / BLEXBot）整站 `Disallow`。
+- **AI 爬虫分两类，2026-12-12 修正**（详见 `robots.txt` 头部注释与 `functions/_middleware.js` 的 `AI_TRAINING_UA_RE`）：
+  - **检索/引用型**（OAI-SearchBot / Claude-SearchBot / PerplexityBot / YouBot / Bytespider / ChatGPT-User / ChatGPT-Agent / Claude-User / Claude-Web / Perplexity-User / OAI-AdsBot）整站 `Allow: /`。产品策略：希望被 AI 引擎引用。OpenAI 官方文档明确「opt out of OAI-SearchBot 的站点不会出现在 ChatGPT 搜索答案里」，Anthropic 对 Claude-SearchBot 同理 —— 封这些等于自断引用面。实测这些爬虫在本站的请求量是每路径每日个位数，封了省不下什么，却赔上引用。
+  - **训练/批量采集型**（GPTBot / ClaudeBot / anthropic-ai / Google-Extended / Applebot-Extended / CCBot / Amazonbot / meta-externalagent / cohere-ai / Diffbot / Timpibot）只给机器可读面（`/llms.txt`、`/llms-full.txt`、各 sitemap），其余 403（`functions/_middleware.js` 的 `aiCrawlerGate`）。这些不产生引用与导流，只消耗带宽与源站算力。
+  - 激进 SEO 抓取器（AhrefsBot / SemrushBot / MJ12bot / DotBot / BLEXBot）整站 `Disallow`，并在边缘 403 强制执行。
+  - **注意**：403 响应必须 `Cache-Control: no-store`。2026-12-13 事故：403 曾带 `public, max-age=3600`，被边缘缓存后，一个爬虫的一次 403 变成所有访客（真人也在内）拿到的首页响应。首页对真人返回 403 长达数小时。任何 403 / 4xx / 5xx 响应都不可公开缓存。
+- **`llms.txt` / `llms-full.txt` 由 `scripts/gen_llms.py` 生成，不是手工维护**。2026-12-12 修掉两个缺陷：
+  - 该脚本从未排除 `.tmp/`（仓库里的临时目录是 `.tmp/`，带点，与脚本排除的 `tmp/` 是两个路径）。`.tmp/` 里有 1,448 份翻译过程中的一次性副本（`.tmp/ar_home_post.html` 等），gitignore、不部署，但脚本会当成真实页面收录，生成 1,448 个形如 `https://weddingai.video/.tmp/ar_home_post.html` 的假 URL。现已排除。
+  - 生成结果从 652 页更新到 **1,314 页**（`llms.txt` 405 KB、`llms-full.txt` 12.2 MB，低于 20 MiB 单文件上限）。此前 `llms-full.txt` 停留在 2026-09-24 的 652 页，只覆盖 2,034 个 sitemap URL 中的 657 个（32%）。
+  - `.gitattributes` 已加 `*.txt text eol=lf`，避免 checkout 时把生成的 LF 文件转成 CRLF（工作副本才是部署构建读取的）。
+  - **重跑方式**：`python scripts/gen_llms.py`（需系统 Python 3.10，仓库根目录下执行）。
