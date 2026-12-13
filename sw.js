@@ -125,12 +125,41 @@ async function handleHtml(req) {
 
 async function handleStatic(req) {
     const cache = await caches.open(CACHE_NAME);
-    const cached = await cache.match(req);
+    // 2026-12-12: the cache lookup used to be `cache.match(req)`, which
+    // keys on the URL AND the request's Vary-relevant headers. The origin
+    // sends `Vary: accept-encoding` on these files, so every distinct
+    // Accept-Encoding is a separate cache entry -> a miss every time.
+    //
+    // Worse, the miss path could never fill the cache: the browser sends
+    // `If-None-Match`, the origin answers 304, and `fresh.ok` is FALSE for
+    // a 304, so the response was never stored. The next request missed
+    // again, revalidated again, and the cycle repeated forever.
+    //
+    // Measured on the CF zone: 492,440 requests to /manifest.json on
+    // 2026-12-11 alone (310 per unique visitor, 1 GB of 304 traffic),
+    // and 210,715 on 2026-12-12. One client in Hong Kong, one path. This
+    // was invisible to umami (a 304 is not a pageview) and was the
+    // single largest source of the traffic the dashboard showed.
+    //
+    // The fix has two parts:
+    //   1. Strip the conditional headers before hitting the network, so
+    //      the origin returns a 200 with a body we CAN cache. The SW is
+    //      the cache authority here; letting the browser revalidate
+    //      defeats the point of a service worker.
+    //   2. Look up the cache by a normalized URL key (no Vary headers),
+    //      so one entry serves every Accept-Encoding variant.
+    const cacheKey = new Request(req.url, { method: "GET" });
+    const cached = await cache.match(cacheKey);
     if (cached) return cached;
     try {
-        const fresh = await fetch(req);
-        if (fresh && fresh.ok) {
-            cache.put(req, fresh.clone()).catch(() => null);
+        const headers = new Headers(req.headers);
+        headers.delete("if-none-match");
+        headers.delete("if-modified-since");
+        headers.delete("if-none-match");
+        const fresh = await fetch(new Request(req.url, { method: "GET", headers }));
+        if (fresh && fresh.ok && fresh.status !== 304) {
+            // Store under the normalized key so every future variant hits.
+            cache.put(cacheKey, fresh.clone()).catch(() => null);
         }
         return fresh;
     } catch (_) {

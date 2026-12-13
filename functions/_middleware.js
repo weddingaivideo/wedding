@@ -2148,12 +2148,42 @@ function isAiCrawler(ua) {
 const AI_SURFACE_RE = /^\/(llms(-full)?\.txt|sitemap(-[a-z]{2})?\.xml)$/;
 const AI_SURFACE_TTL = 3600;
 
+// The web-app manifest and the i18n dictionaries.
+//
+// 2026-12-12: these were served with `Cache-Control: public, max-age=0,
+// must-revalidate` (the Pages default for text assets). That is what fed
+// the revalidation storm measured on the CF zone — 492,440 requests to
+// /manifest.json on 2026-12-11 and 210,715 on 2026-12-12, one client in
+// Hong Kong, 1.3 GB of 304 traffic, and ZERO pageviews (so umami never
+// saw it and the dashboard and the analytics disagreed by 100x).
+//
+// Two independent causes, both addressed here:
+//
+//   1. `max-age=0, must-revalidate` makes every load revalidate. The
+//      file changes only on a deploy, so a bounded TTL is both correct
+//      and sufficient to stop the loop.
+//   2. `Vary: accept-encoding` (set by the origin) makes each
+//      Accept-Encoding a separate cache entry, so the browser's own
+//      cache fragments and re-fetches.
+//
+// The middleware is the right place to fix this rather than _headers
+// alone, because _headers only reaches the static-asset path and the
+// Pages default overrides it for these types (same root cause as the
+// llms/sitemap caching above). Serving them here lets us set a TTL
+// that actually sticks.
+//
+// TTL: 1 hour. The content changes only on a deploy; an hour bounds
+// the staleness for an installed PWA to something unnoticeable, and a
+// request that arrives inside the window is served from the edge.
+const MANIFEST_SURFACE_RE = /^\/(manifest\.json|i18n\/[a-z]{2}\.json)$/;
+const MANIFEST_SURFACE_TTL = 3600;
+
 async function serveEdgeCached(context, path) {
     const res = await context.next();
     if (!res || res.status !== 200) return res;
     const contentType = res.headers.get("content-type") || "";
     // Only the text surface; anything else keeps its own caching rules.
-    if (!/^(text\/plain|application\/xml|text\/xml)/i.test(contentType)) return res;
+    if (!/^(text\/plain|application\/xml|text\/xml|application\/json)/i.test(contentType)) return res;
     const body = await res.text();
     const headers = new Headers(res.headers);
     headers.set("Cache-Control", `public, max-age=${AI_SURFACE_TTL}`);
@@ -2161,6 +2191,11 @@ async function serveEdgeCached(context, path) {
     // The body was re-read, so the old ETag no longer describes it.
     headers.delete("etag");
     headers.delete("content-length");
+    // Vary: accept-encoding fragments the browser cache into one entry
+    // per encoding, which is what turned a revalidation into a loop.
+    // The body is identical for every encoding (Cloudflare compresses on
+    // the way out), so dropping the Vary is safe here.
+    headers.delete("vary");
     return new Response(body, { status: res.status, headers });
 }
 
@@ -2234,12 +2269,14 @@ export const onRequest = async (context) => {
         const normRedirect = maybeNormalizePathRedirect(path, url, context.request);
         if (normRedirect) return normRedirect;
 
-        // The machine-readable surface (llms*.txt, sitemap*.xml) is served
-        // from the middleware with CDN-Cache-Control so the edge actually
-        // stores it. It must come BEFORE shouldSkip(), which would
-        // otherwise hand these paths straight to the static-asset path
-        // where the CDN refuses to cache them by extension.
-        if (AI_SURFACE_RE.test(path)) {
+        // The machine-readable surface (llms*.txt, sitemap*.xml) and the
+        // app manifest / i18n dictionaries are served from the middleware
+        // with CDN-Cache-Control so the edge actually stores them, and
+        // with a real TTL so a client cannot be trapped in a revalidation
+        // loop. Both must come BEFORE shouldSkip(), which would otherwise
+        // hand these paths straight to the static-asset path where the
+        // CDN refuses to cache them by extension.
+        if (AI_SURFACE_RE.test(path) || MANIFEST_SURFACE_RE.test(path)) {
             return await serveEdgeCached(context, path);
         }
 
