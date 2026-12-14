@@ -4871,6 +4871,19 @@ redirect matrix went from **2 of 19 answering** to **19 of 19**. All 106
 newly-live rules were checked against the gate's resolver first: every
 target resolves, so no rule was turned into a "301 -> 404" chain.
 
+Deployed as commit `f3bace239` (Pages deployment `f4291df0`, built
+2026-12-14 15:07 UTC) and re-measured against production, not just locally:
+
+| check | result |
+|---|---|
+| redirect matrix | 19 / 19 answer with a 3xx (was 2 / 19) |
+| newly-live rules followed one hop on production | 106 / 106 land on a live page, 0 broken chains, 0 "no 3xx" |
+| rules lost by the change | 0 |
+| public surface | 32 / 32 still 200 |
+| internal paths | 23 / 23 still 404 |
+| `/zh/robots.txt`, `/de/robots.txt`, `/ja/robots.txt`, `/zh/sitemap.xml`, `/fr/sitemap.xml` | 404 - the i18n globs stayed dead instead of being moved into the live zone |
+| `*.md` paths | 404 - the middleware deny list wins over the `*.md` 301s that are live again |
+
 **THE RULE: a dynamic rule (a source with `*` or `:name`) must always be
 the LAST rule in `_redirects`.** The gate enforces it, and the negative
 control is in `.tmp/gsc-audit/control-capacity.py`: inserting one dynamic
