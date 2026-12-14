@@ -164,6 +164,56 @@ if (-not $redirectsBlocked) {
     Write-PreflightPass "(4) _redirects does NOT block /$keyTxtFileName"
 }
 
+# (4b) functions/_lib/deny-paths.js 不能把 /<key>.txt 拦掉
+#
+# 2026-12-14: 隐藏内部路径的逻辑从 _redirects 搬到了 Pages Function
+# (CF Pages 不支持 404 状态码, 那 35 条规则在生产里全是死规则)。
+# 现在 _redirects 和 deny-paths.js 两处都要检查, 少一处就可能把
+# IndexNow 的公开校验文件拦成 404, Bing 直接拒绝提交 (403)。
+$denyPath = Join-Path $root "functions\_lib\deny-paths.js"
+if (Test-Path $denyPath) {
+    $dd = Get-Content $denyPath -Raw
+
+    function Get-DenyArray([string]$name) {
+        $m = [regex]::Match($dd, "export const $name\s*=\s*\[(.*?)\]",
+                            [System.Text.RegularExpressions.RegexOptions]::Singleline)
+        if (-not $m.Success) { return @() }
+        return @([regex]::Matches($m.Groups[1].Value, '"([^"]+)"') | ForEach-Object { $_.Groups[1].Value })
+    }
+
+    $denyExact  = Get-DenyArray "DENY_EXACT"
+    $denyPrefix = Get-DenyArray "DENY_PREFIX"
+    $denyExt    = Get-DenyArray "DENY_EXTENSIONS"
+
+    $keyPath  = "/$keyTxtFileName"
+    $keyLower = $keyPath.ToLower()
+    $denyHit  = $null
+
+    if ($denyExact -contains $keyLower) {
+        $denyHit = "DENY_EXACT"
+    } else {
+        foreach ($p in $denyPrefix) {
+            $pl = $p.ToLower()
+            if ($keyLower -eq $pl -or $keyLower.StartsWith($pl + "/")) { $denyHit = "DENY_PREFIX ($p)"; break }
+        }
+    }
+    if (-not $denyHit) {
+        foreach ($e in $denyExt) {
+            if ($keyLower.EndsWith($e.ToLower())) { $denyHit = "DENY_EXTENSIONS ($e)"; break }
+        }
+    }
+
+    if ($denyHit) {
+        Write-PreflightFail "(4b) deny-paths.js blocks $keyPath via $denyHit — IndexNow verification would 404"
+        $preflightFailures++
+    } else {
+        Write-PreflightPass "(4b) deny-paths.js does NOT block $keyPath"
+    }
+} else {
+    Write-PreflightFail "(4b) functions/_lib/deny-paths.js is missing — the internal-path deny list cannot be verified"
+    $preflightFailures++
+}
+
 # (5) _headers 包含 /<key>.txt 路径 (cache-control 显式禁用缓存, 推荐)
 # PowerShell -match 默认单行模式, ^/$ 只匹配整个字符串首行, 必须用 (?m) 多行模式
 $headersPath = Join-Path $root "_headers"

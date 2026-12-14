@@ -34,7 +34,40 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parent.parent
 ARTICLES_DIR = ROOT / "articles"
 BLOG_DIR = ROOT / "blog"
+HERO_DIR = ROOT / "images" / "blog" / "hero"
 TODAY = datetime.utcnow().strftime("%Y-%m-%d")
+
+
+def hero_image_for(slug: str) -> str:
+    """Absolute path of the hero image for a blog slug.
+
+    The files on disk carry the old numeric prefix ("73-pet-wedding-video.jpg",
+    "64-cartoon-anime-wedding-video.jpg"), so the slug alone never resolves.
+    The plain slug is accepted as a fallback for a freshly added post whose
+    image has not been numbered yet.
+    """
+    direct = HERO_DIR / f"{slug}.jpg"
+    if direct.exists():
+        return f"/images/blog/hero/{slug}.jpg"
+    for candidate in sorted(HERO_DIR.glob(f"*-{slug}.jpg")):
+        return f"/images/blog/hero/{candidate.name}"
+    # last resort: the hero the published post already uses. Four posts were
+    # renamed in the 2026-07 slug migration and kept their old numbered
+    # image (restore-vhs-wedding-footage -> 01-restore-old-wedding-videos.jpg),
+    # so the file name cannot be derived from the slug.
+    published = BLOG_DIR / slug / "index.html"
+    if published.exists():
+        m = re.search(r'<meta property="og:image" content="https://weddingai\.video([^"]+)"',
+                      published.read_text(encoding="utf-8"))
+        if m:
+            return m.group(1)
+    # any full-size file whose name contains the slug
+    # (the -1280/-720/-360 variants are resized copies, not the original)
+    for candidate in sorted(HERO_DIR.glob(f"*{slug}*.jpg")):
+        if re.search(r"-(1280|720|360)\.jpg$", candidate.name):
+            continue
+        return f"/images/blog/hero/{candidate.name}"
+    return f"/images/blog/hero/{slug}.jpg"
 
 # ----------------------------------------------------------------------------
 # YAML frontmatter parser (avoid external dep; we only need a handful of fields)
@@ -493,7 +526,7 @@ def render_list(articles: list[dict]) -> str:
                 <article class="case-card">
                     <a href="/blog/{slug}/" class="case-img-link" title="Read: {a['title']}">
                         <div class="case-img" role="img" aria-label="{a['title']}">
-                            <img src="/images/blog/hero/{slug}.jpg" alt="{a['title']}" loading="lazy" width="640" height="360" />
+                            <img src="{hero_image_for(slug)}" alt="{a['title']}" loading="lazy" width="640" height="360" />
                         </div>
                     </a>
                     <div class="case-body">

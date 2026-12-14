@@ -17,6 +17,7 @@
 import { LANGS, DEFAULT_LANG, RTL } from "./_lib/langs.js";
 import { convertBoldMarkers } from "./_lib/bold.js";
 import { loadI18nShards } from "./_lib/i18n-shards.js";
+import { isDeniedPath } from "./_lib/deny-paths.js";
 const SITE_ORIGIN = "https://weddingai.video";
 const AUTO_LANG_COOKIE = "wa_lang_auto"; // presence = user has been auto-redirected once
 const USER_LANG_COOKIE = "wa_lang_user"; // explicit user choice (via switcher)
@@ -2365,6 +2366,41 @@ export const onRequest = async (context) => {
         const url = new URL(context.request.url);
         const path = url.pathname;
 
+        // Internal paths (repo scripts, CI config, blog source markdown,
+        // deploy tooling, …) must never be served.
+        //
+        // This replaces 35 `_redirects` rules that ended in the status code
+        // `404`. Cloudflare Pages does not support that status code — the
+        // rules were dropped at build time ("Found N invalid redirect
+        // rules") and the files they were meant to hide were publicly
+        // downloadable: /scripts/generate-blog.py, /qa/deploy.py,
+        // /internal-tools/pre-deploy-check.ps1, /.github/workflows/ci.yml,
+        // /articles/*.md, /.gitignore and more all answered 200.
+        //
+        // The reason is that `.assetsignore` only applies to a
+        // `wrangler pages deploy` upload; this project deploys through the
+        // Pages GIT integration, which publishes every TRACKED file. See
+        // functions/_lib/deny-paths.js for the list and the procedure.
+        //
+        // A real 404 is returned rather than a redirect: it keeps these URLs
+        // out of Search Console's "Page with redirect" bucket, which is one
+        // of the buckets this project is trying to empty.
+        //
+        // Runs BEFORE shouldSkip(), which would otherwise hand every path
+        // with a file extension straight to the static-asset server, and
+        // BEFORE the lowercase/normalizing redirects, so a denied path never
+        // produces a redirect chain either.
+        if (isDeniedPath(path)) {
+            return new Response("Not Found", {
+                status: 404,
+                headers: {
+                    "Content-Type": "text/plain; charset=utf-8",
+                    "Cache-Control": "no-store",
+                    "X-Robots-Tag": "noindex",
+                },
+            });
+        }
+
         if (context.request.method !== "GET") return context.next();
 
         // AI crawler gate — runs BEFORE shouldSkip(), because shouldSkip()
@@ -2751,6 +2787,31 @@ export const onRequest = async (context) => {
             return new Response(`Not found: ${path}`, {
                 status: 404,
                 headers: { "Content-Type": "text/plain; charset=utf-8", "Cache-Control": "no-store" },
+            });
+        }
+
+        // /en/<rest> is a legacy duplicate of the default-language URL.
+        //
+        // The site's canonical English URLs have no prefix (/about/, not
+        // /en/about/), but /en/... still resolved to a 200 that declared a
+        // cross-canonical (buildCanonicalAndAlternates drops the prefix for
+        // DEFAULT_LANG). Every one of those pages was therefore a second 200
+        // of a document that lives elsewhere, and Search Console filed them
+        // under "Duplicate, Google chose different canonical" (305 URLs in
+        // the 2026-12-14 coverage export).
+        //
+        // A 301 is the correct answer for a URL that should not exist: the
+        // link equity is transferred and Google stops comparing the two.
+        // It runs AFTER the 30x forwarding above, so the 52 legacy blog-slug
+        // rules (/en/blog/01-.../ -> /blog/<slug>/) still resolve in ONE hop
+        // instead of two.
+        if (lang === DEFAULT_LANG && context.request.headers.get("x-middleware-internal") !== "1") {
+            return new Response(null, {
+                status: 301,
+                headers: {
+                    Location: `${SITE_ORIGIN}${rest}${url.search}`,
+                    "Cache-Control": "public, max-age=3600",
+                },
             });
         }
 

@@ -1098,6 +1098,41 @@ if ($relativeScriptIssues -gt 0) {
     Pass "All <script src> are absolute (or external)"
 }
 
+# ---------- 9j. SEO link + review-schema integrity ----------
+# Added 2026-12-14 after a GSC export exposed three defect classes that no
+# deploy check could see:
+#   1. malformed sitemap URLs (253 URLs shipped as "https://weddingai.video//de/...")
+#   2. 77 dead internal links across 82 pages and all 11 i18n dictionaries
+#   3. 34 invalid Review/AggregateRating items (itemReviewed type "Service",
+#      an empty ratingValue, a missing itemReviewed)
+# The old internal-tools/check-bad-links.ps1 only LISTS the links -- it never
+# asks whether the target exists -- so the dead links survived every deploy.
+# This step is FATAL: the deploy aborts until the three sections are clean.
+Write-Host "[9j/11] SEO link + review-schema integrity"
+$seoIntegrityScript = "$root\scripts\check-seo-integrity.py"
+if (Test-Path $seoIntegrityScript) {
+    $py = $null
+    foreach ($candidate in @("python", "python3", "py")) {
+        $cmd = Get-Command $candidate -ErrorAction SilentlyContinue
+        if ($cmd) { $py = $candidate; break }
+    }
+    if ($py) {
+        $seoOutput = & $py $seoIntegrityScript --quiet 2>&1
+        $seoExit = $LASTEXITCODE
+        $seoKey = $seoOutput | Select-String -Pattern '^\[|^\s{3}\S|FAILED|^PASS' | Select-Object -First 24
+        foreach ($line in $seoKey) { Write-Host "  $($line -replace '^\s*','')" }
+        if ($seoExit -eq 0) {
+            Pass "Sitemap shape, internal links and review schema are clean"
+        } else {
+            Fail "SEO integrity check failed (sitemap shape / internal links / review schema). See the lines above."
+        }
+    } else {
+        Warn "Python not found in PATH; skipping the SEO integrity check. Run 'python scripts/check-seo-integrity.py' manually."
+    }
+} else {
+    Warn "scripts\check-seo-integrity.py not found; skipping the SEO integrity check"
+}
+
 # ---------- Blog slug 301 retention check ----------
 # 50 back-compat rules in _redirects for the 2026-07-23 blog slug migration.
 # Safe to delete 2027-01-23. < 30 days to expiry escalates to WARN.

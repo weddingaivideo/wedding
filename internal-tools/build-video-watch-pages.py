@@ -726,10 +726,18 @@ for lang in ALL_LANGS:
         continue
     blocks = []
     for c in cases:
-        loc = f"{SITE}/{'' if lang == 'en' else '/' + lang}/gallery/{c['slug']}/"
+        # NOTE (2026-12-14): SITE carries NO trailing slash, so the lang
+        # segment must be glued directly onto it. The old f-string was
+        # f"{SITE}/{'' if lang == 'en' else '/' + lang}/gallery/..." which
+        # emitted "https://weddingai.video//de/gallery/..." -- a malformed URL
+        # with a double slash for EVERY language, including "en". Google read
+        # those 253 URLs (11 sitemaps x 23 cases) as separate URLs that all
+        # 301 to the clean form, which showed up in the coverage report as
+        # "Page with redirect" / "Discovered - currently not indexed".
+        loc = f"{SITE}{'' if lang == 'en' else '/' + lang}/gallery/{c['slug']}/"
         alts = "\n".join(
             f'        <xhtml:link rel="alternate" hreflang="{al}" '
-            f'href="{SITE}/{"" if al == "en" else "/" + al}/gallery/{c["slug"]}/" />'
+            f'href="{SITE}{"" if al == "en" else "/" + al}/gallery/{c["slug"]}/" />'
             for al in ALL_LANGS)
         alts += (f'\n        <xhtml:link rel="alternate" hreflang="x-default" '
                  f'href="{SITE}/gallery/{c["slug"]}/" />')

@@ -62,8 +62,27 @@ Disallow: /_headers.bak
 Disallow: /indexnow-key.txt
 Disallow: /.gitignore
 Disallow: /.assetsignore
+Disallow: /.gitattributes
+Disallow: /.deploy_marker.txt
 Disallow: /.github
 Disallow: /.github/
+Disallow: /articles
+Disallow: /articles/
+Disallow: /internal-tools
+Disallow: /internal-tools/
+Disallow: /internal-docs
+Disallow: /internal-docs/
+Disallow: /internal-admin
+Disallow: /internal-admin/
+Disallow: /research
+Disallow: /research/
+Disallow: /tests
+Disallow: /tests/
+Disallow: /AGENTS.md
+Disallow: /CHANGELOG.md
+Disallow: /DEPLOY.md
+Disallow: /README.md
+Disallow: /netlify.toml
 
 # --- Retrieval / citation crawlers: full access ---
 # These are how the site gets cited by AI answers. OpenAI: "Sites that are

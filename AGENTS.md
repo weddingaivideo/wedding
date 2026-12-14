@@ -4705,3 +4705,138 @@ not on any list, because the single-letter allowance was checked on the
 WHOLE run ("A判" is one run; "C-042" is not). The word-level check now
 applies the same rule: a single letter inside a longer run is a label
 code, not an English word.
+
+## The 35 `_redirects` rules with status 404 were DEAD, and `.assetsignore` never protected the git deploy (2026-12-14)
+
+Two separate beliefs were wrong at the same time, and they cancelled each
+other out: "_redirects hides the internal files" and "`.assetsignore` stops
+them being uploaded". Neither was true, so 476 internal files were
+publicly downloadable for months.
+
+### CF Pages has no 404 status code in `_redirects`
+
+`_redirects` accepts 200 / 301 / 302 / 303 / 307 / 308 only. The file
+carried 35 rules of the form
+
+    /AGENTS.md    /404    404
+
+`wrangler pages dev` reported them as "Found 36 invalid redirect rules"
+and the Pages edge DROPS them at build time. The proof is a rule that was
+supposed to be hidden and was not:
+
+    https://weddingai.video/indexnow-key.txt  ->  200
+    https://weddingai.video/.gitignore        ->  200
+
+Both had a `404` rule. Both answered 200.
+
+### `.assetsignore` does not apply to the Pages GIT integration
+
+`.assetsignore` is honoured by `wrangler pages deploy .`. This project
+deploys through the **Pages GIT integration** (DEPLOY.md: `git push origin
+main`), which publishes every TRACKED file and never reads
+`.assetsignore`. Measured on the live site before the fix:
+
+    /scripts/generate-blog.py                  -> 200
+    /scripts/verify-i18n-shards.py             -> 200
+    /qa/deploy.py                              -> 200
+    /internal-tools/pre-deploy-check.ps1       -> 200
+    /.github/workflows/ci.yml                  -> 200
+    /tools/add_clarity.py                      -> 200
+    /articles/01-restore-old-wedding-videos.md -> 200
+    /.gitignore /.assetsignore /.gitattributes /.deploy_marker.txt -> 200
+
+Two traps inside that:
+
+* **Bare filename globs in `.assetsignore` do not work** - only directory
+  rules do. `*.py` is in the file, and the 17 root-level `.py` files were
+  all public. The file's own comment says this (2026-07-28); it was still
+  being treated as a protection.
+* **The root `*.md` files 404 for a reason unrelated to `.assetsignore`**
+  - Cloudflare does not publish root-level Markdown. `/articles/*.md` IS
+  public, and that is where the blog source files are.
+
+### The fix: the deny list lives in the Pages Function
+
+`functions/_lib/deny-paths.js` holds three lists - exact paths, directory
+prefixes and file extensions - and `functions/_middleware.js` returns a
+**real 404** for anything they cover. The check runs BEFORE `shouldSkip()`
+(which hands every path with a file extension straight to the static-asset
+server) and BEFORE the lowercase/normalizing redirects, so a denied path
+never produces a redirect chain either.
+
+A 404 is deliberately better than a redirect here: it keeps these URLs out
+of Search Console's "Page with redirect" bucket, which is one of the
+buckets the site is trying to empty.
+
+**Procedure when you add an internal path** (all three, or the gate fails):
+
+1. `functions/_lib/deny-paths.js` - the deny list
+2. `robots.txt` - the matching `Disallow:` line
+3. `scripts/check-seo-integrity.py` - section "exposure" fails the deploy
+   when a tracked file is neither public nor covered by the deny list
+
+The gate's zero was re-proven with a negative control (a staged
+`_negative-control.txt` was reported, a staged `_negative-control.py` was
+not, because the extension rule covers it).
+
+**Paths that must stay PUBLIC** - the IndexNow key file
+`/5067b1e4382cb39d55b68727db7c4011.txt` (Bing GETs it to prove site
+ownership), `robots.txt`, `ads.txt`, `llms*.txt`, `sitemap*.xml`,
+`manifest.json`, `i18n/*.json`, `captions/*.vtt` (the gallery video
+tracks) and `/.well-known/security.txt`. `indexnow-key.txt` is the PRIVATE
+copy and must NOT be reachable.
+
+## Cloudflare Pages applies only 100 rules after the first DYNAMIC one (2026-12-14)
+
+`wrangler pages dev` prints, on every start:
+
+    [WARNING] Found 1 invalid redirect rule:
+      Maximum number of dynamic rules supported is 100. Skipping remaining 196 lines of file.
+
+The parser (miniflare, `wrangler/node_modules/miniflare/dist/src/index.js`)
+works like this:
+
+    if (canCreateStaticRule && !from.match(SPLAT) && !from.match(PLACEHOLDER)) {
+        staticRules += 1;                       // limit 2000
+    } else {
+        dynamicRules += 1;
+        canCreateStaticRule = false;            // <-- from here EVERY rule is dynamic
+        if (dynamicRules > maxDynamicRules) {  // limit 100
+            invalid.push({ message: "Maximum number of dynamic rules supported is 100.
+                                    Skipping remaining N lines of file." });
+            break;                              // <-- the rest of the file is DROPPED
+        }
+    }
+
+Two consequences:
+
+* **The first rule with a `*` or `:name` in its SOURCE flips the whole rest
+  of the file into the 100-rule dynamic budget.** In this repo that rule is
+  `/*.html -> /:splat/ 308` (rule #632). Everything after it competes for
+  100 slots, so **731 of the 857 rules are applied and 126 are silently
+  dropped** - including every `/<lang>/...` 301 variant, the `*.md` 301s
+  and the i18n 200-rewrite globs.
+* **The counter is incremented BEFORE the status code is validated**, so a
+  rule with an illegal status still burns a slot. Removing the 35 `404`
+  rules therefore also moved the cut (line 963 -> 967).
+
+Measured on the live site (2026-12-14), 17 of 19 probed redirects answered
+404 although the rule exists in the file:
+
+    /zh/about-us/ -> 404     /hi/about-us/ -> 404
+    /de/services/family-tribute/ -> 404     ... (all 10 languages)
+
+**TRAP: `wrangler pages dev` is not a faithful model of the production edge
+here.** Locally the tail rules DO fire (`/hi/about-us/` answered 301);
+production answered 404 for the same URL. A redirect change must be
+verified with real HTTP against the deployed site, never with the local
+dev server alone.
+
+**TRAP: a 200 rewrite is one-shot.** A `200` rewrite does NOT re-traverse
+`_redirects`, so a rewritten path lands on a static lookup. If the target
+does not exist as a file, the result is 404 - not a second redirect.
+
+`scripts/check-seo-integrity.py` now prints the applied/dropped counts and
+FAILS if the applied count falls below the recorded baseline (731), so a
+future edit that moves the first dynamic rule earlier cannot pass silently.
+

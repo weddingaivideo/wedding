@@ -14,6 +14,34 @@
 #       "$code  $p"
 #   }
 # All should return 404.
+#
+# ---------------------------------------------------------------------------
+# IMPORTANT (2026-12-14): this file does NOT protect the production site.
+# ---------------------------------------------------------------------------
+# .assetsignore only applies to a `wrangler pages deploy .` upload. This
+# project deploys through the Cloudflare Pages GIT integration (DEPLOY.md:
+# "git push origin main"), which publishes every TRACKED file in the repo
+# and never consults .assetsignore. Measured on the live site before the
+# deny list was added:
+#
+#   /scripts/generate-blog.py                  -> 200
+#   /qa/deploy.py                              -> 200
+#   /internal-tools/pre-deploy-check.ps1       -> 200
+#   /.github/workflows/ci.yml                  -> 200
+#   /.gitignore                                -> 200
+#
+# Two further traps, both confirmed by measurement:
+#   1. Bare filename globs (`*.md`, `*.py`) are NOT applied even by a
+#      wrangler upload — only directory rules work.
+#   2. The root *.md files happened to 404 only because Cloudflare does not
+#      publish root-level Markdown, not because of anything in this file.
+#
+# The effective control is functions/_lib/deny-paths.js, which the Pages
+# Function uses to return a real 404 for every internal path. Keep this
+# file for wrangler uploads, but do not treat it as the security boundary —
+# and when adding an internal path, update the deny list AND robots.txt.
+# scripts/check-seo-integrity.py fails the deploy when a tracked file is
+# neither public nor covered by the deny list.
 
 # Internal documentation / notes (not part of the public site)
 # Wrangler 4.114 .assetsignore ONLY reliably excludes by directory name.

@@ -669,12 +669,17 @@
 /ar/services/absence-compensation/celebrity-message/  /ar/services/absence-compensation/  301
 /th/services/absence-compensation/celebrity-message/  /th/services/absence-compensation/  301
 
-# Belt-and-suspenders 404 for the legacy GSC verification HTML template
-# (production uses bca20c476d04af209950cbf5921e821d.txt instead; the
-# .html template was never filled and was deleted 2026-07-28 but the
-# catch-all `/*.html -> /:splat/ 308` rule below would otherwise 308-redirect
-# to a nonexistent target). MUST be above the `/*.html` rule.
-/google-site-verification.html    /404                            404
+# The legacy GSC verification HTML template (production uses
+# bca20c476d04af209950cbf5921e821d.txt instead). The file was deleted in
+# 2026-07, but the catch-all `/*.html -> /:splat/ 308` rule below would
+# 308-redirect the URL to a nonexistent target.
+#
+# There is deliberately NO rule here. Cloudflare Pages does not support the
+# `404` status code in _redirects (only 200 / 301 / 302 / 303 / 307 / 308),
+# so the old `/google-site-verification.html /404 404` rule was dropped at
+# build time and the `/*.html` 308 fired instead. The path is now denied by
+# functions/_lib/deny-paths.js, which returns a real 404 from the Pages
+# Function — before the `/*.html` 308 can fire.
 
 # Per-language homepage .html → 301 to canonical /<lang>/.
 # Cloudflare Pages has a built-in 308 for .html paths that fires before
@@ -747,91 +752,85 @@
 # the no-trailing-slash form needs an explicit rule.
 /blog                           /blog/                   308
 
-# Belt-and-suspenders 404 for any leftover internal file that should
-# never have made it into the deploy. .assetsignore is the primary
-# defense; these _redirects rules are a second layer in case a future
-# deploy path bypasses .assetsignore (e.g. manual wrangler upload).
-# (Added 2026-07-28 after AGENTS.md / CHANGELOG.md were found publicly
-# readable at weddingai.video/AGENTS.md and contained Resend API key.)
-/AGENTS.md                       /404                            404
-/CHANGELOG.md                    /404                            404
-/README.md                       /404                            404
-/RESEND_SETUP.md                 /404                            404
-/TESTING-PLAN.md                 /404                            404
-/_redirects                      /404                            404
-/_headers.bak                     /404                            404
-/scripts                         /404                            404
-/scripts/*                       /404                            404
-
-# PowerShell scripts were moved to internal-tools/ on 2026-07-28 so
-# .assetsignore (line 35) excludes them. The rules below use the
-# `404!` (force) flag so they OVERRIDE any matching static file — CF
-# Pages normally serves static files ahead of _redirects, which means
-# an old or stale .ps1 at the root could still leak via the CDN cache
-# (observed 2026-07-28: pre-deploy-check.ps1 still 200-OK at
-# weddingai.video/pre-deploy-check.ps1 even after the file was
-# removed from the deploy root). The `!` forces the rule to win.
-/*.ps1                            /404                            404!
-/*.psm1                           /404                            404!
-/*.psd1                           /404                            404!
-/internal-tools                   /404                            404!
-/internal-tools/*                 /404                            404!
-/qa                              /404                            404
-/qa/*                            /404                            404
-/tmp                             /404                            404
-/tmp/*                           /404                            404
-/indexnow-key.txt                /404                            404
-/.github                         /404                            404
-/.github/*                       /404                            404
-/netlify.toml                    /404                            404
+# --- Internal files: hidden by the Pages Function, NOT by _redirects -------
+#
+# This block used to hold 34 rules of the form
+#
+#     /AGENTS.md      /404    404
+#     /scripts/*      /404    404
+#
+# Cloudflare Pages does NOT support the `404` status code in _redirects — it
+# accepts 200 / 301 / 302 / 303 / 307 / 308 only. `wrangler pages dev`
+# reported "Found 36 invalid redirect rules" and the Pages edge dropped them
+# at build time, so every one of them was DEAD in production. Measured on
+# the live site (2026-12-14), the files they were meant to hide were
+# publicly downloadable:
+#
+#     /scripts/generate-blog.py                  -> 200
+#     /scripts/verify-i18n-shards.py             -> 200
+#     /qa/deploy.py                              -> 200
+#     /internal-tools/pre-deploy-check.ps1       -> 200
+#     /.github/workflows/ci.yml                  -> 200
+#     /tools/add_clarity.py                      -> 200
+#     /articles/01-restore-old-wedding-videos.md -> 200
+#     /.gitignore  /.assetsignore  /.gitattributes  /.deploy_marker.txt -> 200
+#     /indexnow-key.txt                          -> 200
+#
+# Root cause of that leak: `.assetsignore` only applies to a `wrangler pages
+# deploy` upload. This project deploys through the Cloudflare Pages GIT
+# integration (DEPLOY.md), which publishes every TRACKED file in the repo no
+# matter what .assetsignore says — so the "belt-and-suspenders" second layer
+# was the only line of defence, and it was the one layer that did not work.
+#
+# The hide-internal-paths behaviour now lives where it actually runs:
+# functions/_lib/deny-paths.js holds the list and functions/_middleware.js
+# returns a real 404 for every denied path. A 404 (not a redirect) keeps
+# these URLs out of Search Console's "Page with redirect" bucket.
+#
+# When you add an internal path:
+#   1. functions/_lib/deny-paths.js  — the deny list (exact / prefix / ext)
+#   2. robots.txt                    — the matching Disallow line
+#   3. scripts/check-seo-integrity.py FAILS the deploy if a tracked file is
+#      neither public nor covered by the deny list, so nothing can leak
+#      silently again.
+#
+# Paths that must stay PUBLIC and are therefore NOT denied:
+#   /5067b1e4382cb39d55b68727db7c4011.txt  IndexNow public verification file
+#   /robots.txt  /ads.txt  /llms.txt  /llms-full.txt  /.well-known/security.txt
+#   /sitemap*.xml  /manifest.json  /i18n/*.json  /captions/*.vtt
+#   /indexnow-key.txt is PRIVATE — the public one is named after the key.
 
 # (Removed 2026-08-05: the /admin/leads/ DLQ viewer page was deleted. Lead
 #  records are still queryable via the /api/dead-letters JSON API — token
 #  gated by env.DLQ_TOKEN — and a daily cron in functions/scheduled.js
 #  auto-retries any failed Resend sends. No HTML UI needed.)
+#
+# /admin, /admin/, /admin/leads, /admin/leads/, /admin/leads/* and /admin/*
+# used to be 404 rules here for the same reason as the block above: the edge
+# cache could still serve the old admin/leads/index.html for a few minutes
+# after the file was removed. The deny list in functions/_lib/deny-paths.js
+# now covers the whole /admin tree with a real 404, independent of cache
+# state.
+#
+# /internal-docs, /internal-docs/*, /internal-admin and /internal-admin/*:
+# same mechanism — the deny list covers both trees.
 
-# Belt-and-suspenders: even if Cloudflare's edge cache still has the old
-# admin/leads/index.html (the new deployment removed the file but custom
-# domain cache can lag), these 404 rules make sure /admin/leads/* always
-# returns 404 regardless of cache state.
-# (Added 2026-08-05 after the first deploy's edge cache kept serving the
-# broken page for several minutes on the custom domain while the *.pages.dev
-# preview URL correctly showed 404.)
-/admin                           /404                            404
-/admin/                          /404                            404
-/admin/leads                     /404                            404
-/admin/leads/                    /404                            404
-/admin/leads/*                   /404                            404
-/admin/*                         /404                            404
-
-# Internal-only files (renamed from public paths 2026-07-28). The directory
-# .assetsignore rule for internal-docs/ doesn't recursively exclude subfiles
-# in wrangler 4.114, so .assetsignore-only protection leaves a 1-edge-rev
-# window where /internal-docs/<file> can return 200. Belt-and-suspenders
-# _redirects 404 for the full subtree.
-/internal-docs                    /404                            404
-/internal-docs/*                  /404                            404
-/internal-admin                   /404                            404
-/internal-admin/*                 /404                            404
-
-# Bare filename globs in .assetsignore don't work in wrangler 4.114
-# (caught 2026-07-28: /.gitignore and /.assetsignore were 200-OK despite
-# the directory-level .assetsignore). The actual files are not deployable
-# via the user-edited .assetsignore, so the only protection is _redirects
-# 404 rules here.
-# (These are deployment-config files, not user content. Kept in the repo
+# Bare filename globs in .assetsignore don't work (caught 2026-07-28:
+# /.gitignore and /.assetsignore were 200-OK despite the directory-level
+# .assetsignore), and in the Pages GIT integration .assetsignore is not
+# consulted at all. Both files are therefore in the deny list now.
+# (They are deployment-config files, not user content. Kept in the repo
 # because they affect local dev; the .git/ in the production path would
 # be the same effect if we had a build step that uploaded it.)
 # Note: /internal-docs/ and /internal-admin/ were 2026-07-28 moved out of
 # the deploy root (to ../weddingai-private/), so wrangler no longer
 # uploads them. Old cloud-side copies are still there but
 # /internal-docs/ and /internal-admin/ already 404 because nothing
-# matches them. No _redirects rules needed.
-/.gitignore                       /404                            404
-/.assetsignore                    /404                            404
+# matches them.
 
-# Note: /google-site-verification.html already 404s via the rule near the
-# top of this file (line 22, placed above `/*.html` to take precedence).
+# Note: /google-site-verification.html is denied by the deny list
+# (functions/_lib/deny-paths.js), which runs before the `/*.html` 308 above
+# can turn it into a redirect chain.
 
 # 2026-08-04 Screaming Frog 4xx cleanup — 30 belt-and-suspenders 301s.
 # Every rule below corresponds to a URL the crawl reported as 4xx. The
