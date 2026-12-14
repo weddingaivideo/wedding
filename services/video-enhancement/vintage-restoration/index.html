@@ -125,6 +125,12 @@ if ('serviceWorker' in navigator) {
         y=l.getElementsByTagName(r)[0];y.parentNode.insertBefore(t,y);
     })(window, document, "clarity", "script", "ywxiu97hg8");
     </script>
+<style>
+        .wa-video-link { display: block; position: relative; line-height: 0; }
+        .wa-video-link video { width: 100%; height: auto; display: block; }
+        .wa-video-link::after { content: "\25B6"; position: absolute; left: 50%; top: 50%; transform: translate(-50%, -50%); width: 48px; height: 48px; border-radius: 50%; background: rgba(0,0,0,0.55); color: #fff; display: flex; align-items: center; justify-content: center; font-size: 1rem; padding-left: 4px; }
+        .wa-video-link:hover::after { background: rgba(0,0,0,0.75); }
+    </style>
 </head>
 <body>
 
@@ -271,10 +277,7 @@ if ('serviceWorker' in navigator) {
                     <cite style="color: var(--color-text-light); font-size: 0.875rem; font-style: normal;" data-i18n="services.video-enhancement.vintage-restoration.cite_text.williams.e5f6a7b8">&mdash; The Williams Family, Ohio, USA</cite>
                 </div>
                 <div style="flex:1 1 320px;min-width:0;order:1;">
-                    <video controls autoplay muted loop playsinline preload="none" width="1280" height="720" style="width:100%;height:auto;display:block;aspect-ratio:16/9;object-fit:cover;border-radius:var(--radius-md);" poster="/images/case-1987-vhs-restoration-poster.webp" aria-label="1987 wedding — VHS to 4K restoration, before and after" data-lazy-video>
-                        <source src="/images/case-1987-vhs-restoration.webm" type="video/webm">
-                        <source src="/images/case-1987-vhs-restoration.mp4" type="video/mp4">
-                    </video>
+                    <a class="wa-video-link" href="/gallery/daniel-hannah-vhs-restoration/" aria-label="1987 wedding — VHS to 4K restoration, before and after"><video poster="/images/case-1987-vhs-restoration-poster.webp" preload="none" playsinline width="1280" height="720" aria-label="1987 wedding — VHS to 4K restoration, before and after"></video></a>
                 </div>
             </div>
         </div>
@@ -471,28 +474,19 @@ if ('serviceWorker' in navigator) {
                 </header>
                 <div class="service-sub-list" style="display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:var(--spacing-md);">
                     <a href="/services/video-enhancement/slow-motion/" class="service-sub-card" style="display:block;background:var(--color-white);border:1px solid var(--color-border);border-radius:var(--radius-lg);padding:var(--spacing-lg);text-decoration:none;color:inherit;transition:var(--transition);">
-                        <video controls autoplay muted loop playsinline preload="none" width="1376" height="768" poster="/images/case-slow-motion-dance-poster.webp" aria-label="Mike & Rachel — first dance at 120fps slow motion" data-lazy-video>
-                            <source src="/images/case-slow-motion-dance.webm?v=4.29" type="video/webm">
-                            <source src="/images/case-slow-motion-dance.mp4?v=4.29" type="video/mp4">
-                        </video>
+                        <a class="wa-video-link" href="/gallery/maria-david-first-dance-slow-motion/" aria-label="Mike &amp; Rachel — first dance at 120fps slow motion"><video poster="/images/case-slow-motion-dance-poster.webp" preload="none" playsinline width="1376" height="768" aria-label="Mike &amp; Rachel — first dance at 120fps slow motion"></video></a>
                         <h3 style="margin-top:var(--spacing-sm);" data-i18n="services.vintage_restoration.h4_text.card1_title.e8f9a0b1">Slow Motion</h3>
                         <p data-i18n="services.vintage_restoration.p_text.card1_desc.e8f9a0b1">After restoration, add cinematic slow-mo to your parents' first dance.</p>
                         <span class="price-hint" data-i18n="services.span_text.from_99.96638139">From $99</span>
                     </a>
                     <a href="/services/personalization/ai-video-generator/" class="service-sub-card" style="display:block;background:var(--color-white);border:1px solid var(--color-border);border-radius:var(--radius-lg);padding:var(--spacing-lg);text-decoration:none;color:inherit;transition:var(--transition);">
-                        <video controls autoplay muted loop playsinline preload="none" width="1376" height="768" poster="/images/case-sarah-james-super8-poster.webp" aria-label="Sarah & James — 47 hero photos animated into a 4-minute cinematic film" data-lazy-video>
-                            <source src="/images/case-sarah-james-super8.webm?v=4.29" type="video/webm">
-                            <source src="/images/case-sarah-james-super8.mp4?v=4.29" type="video/mp4">
-                        </video>
+                        <a class="wa-video-link" href="/gallery/sarah-james-super8-wedding-film/" aria-label="Sarah &amp; James — 47 hero photos animated into a 4-minute cinematic film"><video poster="/images/case-sarah-james-super8-poster.webp" preload="none" playsinline width="1376" height="768" aria-label="Sarah &amp; James — 47 hero photos animated into a 4-minute cinematic film"></video></a>
                         <h3 style="margin-top:var(--spacing-sm);" data-i18n="services.vintage_restoration.h4_text.card2_title.e8f9a0b1">AI Wedding Video Generator</h3>
                         <p data-i18n="services.vintage_restoration.p_text.card2_desc.e8f9a0b1">Build new B-roll in matching style to splice in alongside your restored footage.</p>
                         <span class="price-hint" data-i18n="services.span_text.from_199.94483485">From $199</span>
                     </a>
                     <a href="/services/absence-compensation/family-tribute/" class="service-sub-card" style="display:block;background:var(--color-white);border:1px solid var(--color-border);border-radius:var(--radius-lg);padding:var(--spacing-lg);text-decoration:none;color:inherit;transition:var(--transition);">
-                        <video controls autoplay muted loop playsinline preload="none" width="1280" height="720" poster="/images/case-johnson-grandpa-voice-poster.webp" aria-label="The Johnson Family — bride listening to grandfather's reconstructed voice message" data-lazy-video>
-                            <source src="/images/case-johnson-grandpa-voice.webm?v=4.29" type="video/webm">
-                            <source src="/images/case-johnson-grandpa-voice.mp4?v=4.29" type="video/mp4">
-                        </video>
+                        <a class="wa-video-link" href="/gallery/johnson-family-grandpa-voice-message/" aria-label="The Johnson Family — bride listening to grandfather's reconstructed voice message"><video poster="/images/case-johnson-grandpa-voice-poster.webp" preload="none" playsinline width="1280" height="720" aria-label="The Johnson Family — bride listening to grandfather's reconstructed voice message"></video></a>
                         <h3 style="margin-top:var(--spacing-sm);" data-i18n="services.vintage-restoration.h4_text.related_family_tribute_title.2642cb53">Family Tribute</h3>
                         <p data-i18n="services.vintage-restoration.p_text.related_family_tribute_desc.3f149339">Restored footage pairs beautifully with a tribute for a 30th/40th/50th anniversary video.</p>
                         <span class="price-hint" data-i18n="services.span_text.from_149.82399004">From $149</span>

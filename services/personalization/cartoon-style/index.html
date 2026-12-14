@@ -134,6 +134,12 @@ if ('serviceWorker' in navigator) {
         y=l.getElementsByTagName(r)[0];y.parentNode.insertBefore(t,y);
     })(window, document, "clarity", "script", "ywxiu97hg8");
     </script>
+<style>
+        .wa-video-link { display: block; position: relative; line-height: 0; }
+        .wa-video-link video { width: 100%; height: auto; display: block; }
+        .wa-video-link::after { content: "\25B6"; position: absolute; left: 50%; top: 50%; transform: translate(-50%, -50%); width: 48px; height: 48px; border-radius: 50%; background: rgba(0,0,0,0.55); color: #fff; display: flex; align-items: center; justify-content: center; font-size: 1rem; padding-left: 4px; }
+        .wa-video-link:hover::after { background: rgba(0,0,0,0.75); }
+    </style>
 </head>
 <body>
 
@@ -253,10 +259,7 @@ if ('serviceWorker' in navigator) {
             <div class="container" style="max-width: 1080px;">
                 <div class="real-story-card" style="display:flex;flex-wrap:wrap;gap:var(--spacing-lg);align-items:center;background:var(--color-white);border-radius:var(--radius-lg);padding:var(--spacing-lg);border-left:4px solid var(--color-primary);">
                     <div style="flex:1 1 320px;min-width:0;">
-                        <video controls autoplay muted loop playsinline preload="none" width="1376" height="768" style="width:100%;height:auto;display:block;aspect-ratio:16/9;object-fit:cover;border-radius:var(--radius-md);" poster="/images/case-liu-wang-ghibli-wedding-film-poster.webp" aria-label="Liu & Wang — Studio Ghibli style watercolor animation of a wedding under cherry blossoms at sunset" data-lazy-video>
-                            <source src="/images/case-liu-wang-ghibli-wedding-film.webm?v=4.29" type="video/webm">
-                            <source src="/images/case-liu-wang-ghibli-wedding-film.mp4?v=4.29" type="video/mp4">
-                        </video>
+                        <a class="wa-video-link" href="/gallery/liu-wang-ghibli-style-wedding-film/" aria-label="Liu &amp; Wang — Studio Ghibli style watercolor animation of a wedding under cherry blossoms at sunset"><video poster="/images/case-liu-wang-ghibli-wedding-film-poster.webp" preload="none" playsinline width="1376" height="768" aria-label="Liu &amp; Wang — Studio Ghibli style watercolor animation of a wedding under cherry blossoms at sunset"></video></a>
                     </div>
                     <div style="flex:1 1 320px;min-width:0;">
                         <span style="font-size: 0.75rem; color: var(--color-primary); font-weight: 700; letter-spacing: 0.05em; text-transform: uppercase;" data-i18n="services.personalization.cartoon-style.span_text.a_real_story.d4e5f6a7">A real story</span>
@@ -465,28 +468,19 @@ if ('serviceWorker' in navigator) {
                 </header>
                 <div class="service-sub-list" style="display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:var(--spacing-md);">
                     <a href="/services/personalization/ai-video-generator/" class="service-sub-card" style="display:block;background:var(--color-white);border:1px solid var(--color-border);border-radius:var(--radius-lg);padding:var(--spacing-lg);text-decoration:none;color:inherit;transition:var(--transition);">
-                        <video controls autoplay muted loop playsinline preload="none" width="1376" height="768" poster="/images/case-sarah-james-super8-poster.webp" aria-label="Sarah & James — 47 hero photos animated into a 4-minute cinematic film" data-lazy-video>
-                            <source src="/images/case-sarah-james-super8.webm?v=4.29" type="video/webm">
-                            <source src="/images/case-sarah-james-super8.mp4?v=4.29" type="video/mp4">
-                        </video>
+                        <a class="wa-video-link" href="/gallery/sarah-james-super8-wedding-film/" aria-label="Sarah &amp; James — 47 hero photos animated into a 4-minute cinematic film"><video poster="/images/case-sarah-james-super8-poster.webp" preload="none" playsinline width="1376" height="768" aria-label="Sarah &amp; James — 47 hero photos animated into a 4-minute cinematic film"></video></a>
                         <h3 style="margin-top:var(--spacing-sm);" data-i18n="services.personalization.cartoon-style.h4_text.card1_title.d4e5f6a7">AI Wedding Video Generator</h3>
                         <p data-i18n="services.personalization.cartoon-style.p_text.card1_desc.d4e5f6a7">Build the realistic main film first, then create a cartoon-style version as a keepsake.</p>
                         <span class="price-hint" data-i18n="services.span_text.from_199.94483485">From $199</span>
                     </a>
                     <a href="/services/personalization/wedding-trailer/" class="service-sub-card" style="display:block;background:var(--color-white);border:1px solid var(--color-border);border-radius:var(--radius-lg);padding:var(--spacing-lg);text-decoration:none;color:inherit;transition:var(--transition);">
-                        <video controls autoplay muted loop playsinline preload="none" width="1376" height="768" poster="/images/case-isabella-marcus-tuscan-4k-trailer-poster.webp" aria-label="Isabella & Marcus — Tuscan countryside 4K cinematic wedding trailer" data-lazy-video>
-                            <source src="/images/case-isabella-marcus-tuscan-4k-trailer.webm?v=4.29" type="video/webm">
-                            <source src="/images/case-isabella-marcus-tuscan-4k-trailer.mp4?v=4.29" type="video/mp4">
-                        </video>
+                        <a class="wa-video-link" href="/gallery/isabella-marcus-tuscan-4k-trailer/" aria-label="Isabella &amp; Marcus — Tuscan countryside 4K cinematic wedding trailer"><video poster="/images/case-isabella-marcus-tuscan-4k-trailer-poster.webp" preload="none" playsinline width="1376" height="768" aria-label="Isabella &amp; Marcus — Tuscan countryside 4K cinematic wedding trailer"></video></a>
                         <h3 style="margin-top:var(--spacing-sm);" data-i18n="services.cartoon-style.h4_text.related_wedding_trailer_title.ad0ff169">Wedding Trailer</h3>
                         <p data-i18n="services.cartoon-style.p_text.related_wedding_trailer_desc.5984cf3f">Release a 60-second animated trailer as your save-the-date — guests will actually open it.</p>
                         <span class="price-hint" data-i18n="services.span_text.from_399.31596268">From $399</span>
                     </a>
                     <a href="/services/personalization/pet-wedding/" class="service-sub-card" style="display:block;background:var(--color-white);border:1px solid var(--color-border);border-radius:var(--radius-lg);padding:var(--spacing-lg);text-decoration:none;color:inherit;transition:var(--transition);">
-                        <video controls autoplay muted loop playsinline preload="none" width="1280" height="720" poster="/images/case-pet-wedding-poster-640.webp" aria-label="Bella and Max — golden retriever pet wedding ceremony" data-lazy-video>
-                            <source src="/images/case-pet-wedding.webm" type="video/webm">
-                            <source src="/images/case-pet-wedding.mp4" type="video/mp4">
-                        </video>
+                        <a class="wa-video-link" href="/gallery/bella-max-pet-wedding-film/" aria-label="Bella and Max — golden retriever pet wedding ceremony"><video poster="/images/case-pet-wedding-poster-640.webp" preload="none" playsinline width="1280" height="720" aria-label="Bella and Max — golden retriever pet wedding ceremony"></video></a>
                         <h3 style="margin-top:var(--spacing-sm);" data-i18n="services.cartoon-style.h4_text.related_pet_wedding_title.83319e86">Pet Wedding</h3>
                         <p data-i18n="services.cartoon-style.p_text.related_pet_wedding_desc.9f7f4110">Animate your pet in a wedding scene — guaranteed tear + laugh reaction.</p>
                         <span class="price-hint" data-i18n="services.span_text.from_149.82399004">From $149</span>

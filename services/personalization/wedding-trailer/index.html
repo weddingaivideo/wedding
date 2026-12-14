@@ -145,6 +145,12 @@ if ('serviceWorker' in navigator) {
         y=l.getElementsByTagName(r)[0];y.parentNode.insertBefore(t,y);
     })(window, document, "clarity", "script", "ywxiu97hg8");
     </script>
+<style>
+        .wa-video-link { display: block; position: relative; line-height: 0; }
+        .wa-video-link video { width: 100%; height: auto; display: block; }
+        .wa-video-link::after { content: "\25B6"; position: absolute; left: 50%; top: 50%; transform: translate(-50%, -50%); width: 48px; height: 48px; border-radius: 50%; background: rgba(0,0,0,0.55); color: #fff; display: flex; align-items: center; justify-content: center; font-size: 1rem; padding-left: 4px; }
+        .wa-video-link:hover::after { background: rgba(0,0,0,0.75); }
+    </style>
 </head>
 <body>
 
@@ -271,10 +277,7 @@ if ('serviceWorker' in navigator) {
                         <cite style="color: var(--color-text-light); font-size: 0.875rem; font-style: normal;" data-i18n="services.personalization.wedding-trailer.cite_text.kim_family.4d5e6f70">— The Kim Family, Seoul, South Korea</cite>
                     </div>
                     <div style="flex:1 1 320px;min-width:0;order:1;">
-                        <video controls autoplay muted loop playsinline preload="none" width="1280" height="720" style="width:100%;height:auto;display:block;aspect-ratio:16/9;object-fit:cover;border-radius:var(--radius-md);" poster="/images/case-kim-family-5-format-social-poster.webp" aria-label="The Kim Family, Seoul — one wedding video cut into 5 platform formats, vertical TikTok hit 2M views" data-lazy-video>
-                            <source src="/images/case-kim-family-5-format-social.webm?v=4.29" type="video/webm">
-                            <source src="/images/case-kim-family-5-format-social.mp4?v=4.29" type="video/mp4">
-                        </video>
+                        <a class="wa-video-link" href="/gallery/kim-family-social-media-pack/" aria-label="The Kim Family, Seoul — one wedding video cut into 5 platform formats, vertical TikTok hit 2M views"><video poster="/images/case-kim-family-5-format-social-poster.webp" preload="none" playsinline width="1280" height="720" aria-label="The Kim Family, Seoul — one wedding video cut into 5 platform formats, vertical TikTok hit 2M views"></video></a>
                     </div>
                 </div>
             </div>
@@ -525,28 +528,19 @@ if ('serviceWorker' in navigator) {
                 </header>
                 <div class="service-sub-list" style="display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:var(--spacing-md);">
                     <a href="/services/personalization/ai-video-generator/" class="service-sub-card" style="display:block;background:var(--color-white);border:1px solid var(--color-border);border-radius:var(--radius-lg);padding:var(--spacing-lg);text-decoration:none;color:inherit;transition:var(--transition);">
-                        <video controls autoplay muted loop playsinline preload="none" width="1376" height="768" poster="/images/case-sarah-james-super8-poster.webp" aria-label="Sarah & James — 47 hero photos animated into a 4-minute cinematic film" data-lazy-video>
-                            <source src="/images/case-sarah-james-super8.webm?v=4.29" type="video/webm">
-                            <source src="/images/case-sarah-james-super8.mp4?v=4.29" type="video/mp4">
-                        </video>
+                        <a class="wa-video-link" href="/gallery/sarah-james-super8-wedding-film/" aria-label="Sarah &amp; James — 47 hero photos animated into a 4-minute cinematic film"><video poster="/images/case-sarah-james-super8-poster.webp" preload="none" playsinline width="1376" height="768" aria-label="Sarah &amp; James — 47 hero photos animated into a 4-minute cinematic film"></video></a>
                         <h3 style="margin-top:var(--spacing-sm);" data-i18n="services.wedding-trailer.h4_text.related_ai_video_generator_title.7c8d9e0f">AI Wedding Video Generator</h3>
                         <p data-i18n="services.wedding-trailer.p_text.related_ai_video_generator_desc.8d9e0f1a">Build the main film from photos, then cut a 60-second trailer for social.</p>
                         <span class="price-hint" data-i18n="services.span_text.from_199.94483485">From $199</span>
                     </a>
                     <a href="/services/video-enhancement/slow-motion/" class="service-sub-card" style="display:block;background:var(--color-white);border:1px solid var(--color-border);border-radius:var(--radius-lg);padding:var(--spacing-lg);text-decoration:none;color:inherit;transition:var(--transition);">
-                        <video controls autoplay muted loop playsinline preload="none" width="1280" height="720" poster="/images/case-slow-motion-dance-poster.webp" aria-label="Maria & David — first dance dip in cinematic 120fps slow motion" data-lazy-video>
-                            <source src="/images/case-slow-motion-dance.webm?v=4.29" type="video/webm">
-                            <source src="/images/case-slow-motion-dance.mp4?v=4.29" type="video/mp4">
-                        </video>
+                        <a class="wa-video-link" href="/gallery/maria-david-first-dance-slow-motion/" aria-label="Maria &amp; David — first dance dip in cinematic 120fps slow motion"><video poster="/images/case-slow-motion-dance-poster.webp" preload="none" playsinline width="1280" height="720" aria-label="Maria &amp; David — first dance dip in cinematic 120fps slow motion"></video></a>
                         <h3 style="margin-top:var(--spacing-sm);" data-i18n="services.wedding-trailer.h4_text.related_slow_motion_title.c0b7fba0">Slow Motion</h3>
                         <p data-i18n="services.wedding-trailer.p_text.related_slow_motion_desc.6227a9cc">Drop in 2–3 slow-mo accents to give your trailer that cinematic final beat.</p>
                         <span class="price-hint" data-i18n="services.span_text.from_99.96638139">From $99</span>
                     </a>
                     <a href="/services/personalization/cartoon-style/" class="service-sub-card" style="display:block;background:var(--color-white);border:1px solid var(--color-border);border-radius:var(--radius-lg);padding:var(--spacing-lg);text-decoration:none;color:inherit;transition:var(--transition);">
-                        <video controls autoplay muted loop playsinline preload="none" width="1376" height="768" poster="/images/case-liu-wang-ghibli-wedding-film-poster.webp" aria-label="Liu & Wang — Studio Ghibli style watercolor animation of a wedding" data-lazy-video>
-                            <source src="/images/case-liu-wang-ghibli-wedding-film.webm?v=4.29" type="video/webm">
-                            <source src="/images/case-liu-wang-ghibli-wedding-film.mp4?v=4.29" type="video/mp4">
-                        </video>
+                        <a class="wa-video-link" href="/gallery/liu-wang-ghibli-style-wedding-film/" aria-label="Liu &amp; Wang — Studio Ghibli style watercolor animation of a wedding"><video poster="/images/case-liu-wang-ghibli-wedding-film-poster.webp" preload="none" playsinline width="1376" height="768" aria-label="Liu &amp; Wang — Studio Ghibli style watercolor animation of a wedding"></video></a>
                         <h3 style="margin-top:var(--spacing-sm);" data-i18n="services.wedding-trailer.h4_text.related_cartoon_style_title.7499619d">Cartoon Style</h3>
                         <p data-i18n="services.wedding-trailer.p_text.related_cartoon_style_desc.812d7241">Render an alternate animated version of your trailer — great for rehearsal dinner or save-the-date.</p>
                         <span class="price-hint" data-i18n="services.span_text.from_149.82399004">From $149</span>

@@ -195,6 +195,7 @@ User-agent: BLEXBot
 Disallow: /
 
 Sitemap: https://weddingai.video/sitemap.xml
+Sitemap: https://weddingai.video/sitemap-video.xml
 Sitemap: https://weddingai.video/sitemap-en.xml
 Sitemap: https://weddingai.video/sitemap-zh.xml
 Sitemap: https://weddingai.video/sitemap-es.xml

@@ -131,6 +131,12 @@ if ('serviceWorker' in navigator) {
         y=l.getElementsByTagName(r)[0];y.parentNode.insertBefore(t,y);
     })(window, document, "clarity", "script", "ywxiu97hg8");
     </script>
+<style>
+        .wa-video-link { display: block; position: relative; line-height: 0; }
+        .wa-video-link video { width: 100%; height: auto; display: block; }
+        .wa-video-link::after { content: "\25B6"; position: absolute; left: 50%; top: 50%; transform: translate(-50%, -50%); width: 48px; height: 48px; border-radius: 50%; background: rgba(0,0,0,0.55); color: #fff; display: flex; align-items: center; justify-content: center; font-size: 1rem; padding-left: 4px; }
+        .wa-video-link:hover::after { background: rgba(0,0,0,0.75); }
+    </style>
 </head>
 <body>
 
@@ -251,10 +257,7 @@ if ('serviceWorker' in navigator) {
             <div class="container" style="max-width: 1080px;">
                 <div class="real-story-card" style="display:flex;flex-wrap:wrap;gap:var(--spacing-lg);align-items:center;background:var(--color-white);border-radius:var(--radius-lg);padding:var(--spacing-lg);border-left:4px solid var(--color-primary);">
                     <div style="flex:1 1 320px;min-width:0;">
-                        <video controls autoplay muted loop playsinline preload="none" width="1280" height="720" style="width:100%;height:auto;display:block;aspect-ratio:16/9;object-fit:cover;border-radius:var(--radius-md);" poster="/images/case-pet-wedding-poster-640.webp" aria-label="Bella and Max — golden retriever pet wedding ceremony" data-lazy-video>
-                            <source src="/images/case-pet-wedding.webm" type="video/webm">
-                            <source src="/images/case-pet-wedding.mp4" type="video/mp4">
-                        </video>
+                        <a class="wa-video-link" href="/gallery/bella-max-pet-wedding-film/" aria-label="Bella and Max — golden retriever pet wedding ceremony"><video poster="/images/case-pet-wedding-poster-640.webp" preload="none" playsinline width="1280" height="720" aria-label="Bella and Max — golden retriever pet wedding ceremony"></video></a>
                     </div>
                     <div style="flex:1 1 320px;min-width:0;">
                         <span style="font-size: 0.75rem; color: var(--color-primary); font-weight: 700; letter-spacing: 0.05em; text-transform: uppercase;" data-i18n="services.personalization.pet-wedding.span_text.a_real_story.b2c3d4e5">A real story</span>
@@ -482,28 +485,19 @@ if ('serviceWorker' in navigator) {
                 </header>
                 <div class="service-sub-list" style="display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:var(--spacing-md);">
                     <a href="/services/personalization/meme-generator/" class="service-sub-card" style="display:block;background:var(--color-white);border:1px solid var(--color-border);border-radius:var(--radius-lg);padding:var(--spacing-lg);text-decoration:none;color:inherit;transition:var(--transition);">
-                        <video controls autoplay muted loop playsinline preload="none" width="1376" height="768" poster="/images/case-williams-family-30-gifs-aunt-linda-poster.webp" aria-label="The Williams Family — Aunt Linda's shocked cake-cutting face became the family's universal response GIF" data-lazy-video>
-                            <source src="/images/case-williams-family-30-gifs-aunt-linda.webm?v=4.29" type="video/webm">
-                            <source src="/images/case-williams-family-30-gifs-aunt-linda.mp4?v=4.29" type="video/mp4">
-                        </video>
+                        <a class="wa-video-link" href="/gallery/williams-family-wedding-gif-pack/" aria-label="The Williams Family — Aunt Linda's shocked cake-cutting face became the family's universal response GIF"><video poster="/images/case-williams-family-30-gifs-aunt-linda-poster.webp" preload="none" playsinline width="1376" height="768" aria-label="The Williams Family — Aunt Linda's shocked cake-cutting face became the family's universal response GIF"></video></a>
                         <h3 style="margin-top:var(--spacing-sm);" data-i18n="services.personalization.pet-wedding.h4_text.card1_title.b2c3d4e5">Wedding GIFs &amp; Memes</h3>
                         <p data-i18n="services.personalization.pet-wedding.p_text.card1_desc.b2c3d4e5">Pull shareable pet-reaction clips from the same footage for the family group chat.</p>
                         <span class="price-hint" data-i18n="services.span_text.from_79.00659996">From $79</span>
                     </a>
                     <a href="/services/personalization/wedding-trailer/" class="service-sub-card" style="display:block;background:var(--color-white);border:1px solid var(--color-border);border-radius:var(--radius-lg);padding:var(--spacing-lg);text-decoration:none;color:inherit;transition:var(--transition);">
-                        <video controls autoplay muted loop playsinline preload="none" width="1376" height="768" poster="/images/case-isabella-marcus-tuscan-4k-trailer-poster.webp" aria-label="Isabella & Marcus — Tuscan countryside 4K cinematic wedding trailer" data-lazy-video>
-                            <source src="/images/case-isabella-marcus-tuscan-4k-trailer.webm?v=4.29" type="video/webm">
-                            <source src="/images/case-isabella-marcus-tuscan-4k-trailer.mp4?v=4.29" type="video/mp4">
-                        </video>
+                        <a class="wa-video-link" href="/gallery/isabella-marcus-tuscan-4k-trailer/" aria-label="Isabella &amp; Marcus — Tuscan countryside 4K cinematic wedding trailer"><video poster="/images/case-isabella-marcus-tuscan-4k-trailer-poster.webp" preload="none" playsinline width="1376" height="768" aria-label="Isabella &amp; Marcus — Tuscan countryside 4K cinematic wedding trailer"></video></a>
                         <h3 style="margin-top:var(--spacing-sm);" data-i18n="services.pet-wedding.h4_text.related_wedding_trailer_title.0b2445ca">Wedding Trailer</h3>
                         <p data-i18n="services.pet-wedding.p_text.related_wedding_trailer_desc.50d07851">Open your real trailer with a 5-second pet cameo — the best hook on social.</p>
                         <span class="price-hint" data-i18n="services.span_text.from_399.31596268">From $399</span>
                     </a>
                     <a href="/services/personalization/cartoon-style/" class="service-sub-card" style="display:block;background:var(--color-white);border:1px solid var(--color-border);border-radius:var(--radius-lg);padding:var(--spacing-lg);text-decoration:none;color:inherit;transition:var(--transition);">
-                        <video controls autoplay muted loop playsinline preload="none" width="1376" height="768" poster="/images/case-liu-wang-ghibli-wedding-film-poster.webp" aria-label="Liu & Wang — Studio Ghibli style watercolor animation of a wedding" data-lazy-video>
-                            <source src="/images/case-liu-wang-ghibli-wedding-film.webm?v=4.29" type="video/webm">
-                            <source src="/images/case-liu-wang-ghibli-wedding-film.mp4?v=4.29" type="video/mp4">
-                        </video>
+                        <a class="wa-video-link" href="/gallery/liu-wang-ghibli-style-wedding-film/" aria-label="Liu &amp; Wang — Studio Ghibli style watercolor animation of a wedding"><video poster="/images/case-liu-wang-ghibli-wedding-film-poster.webp" preload="none" playsinline width="1376" height="768" aria-label="Liu &amp; Wang — Studio Ghibli style watercolor animation of a wedding"></video></a>
                         <h3 style="margin-top:var(--spacing-sm);" data-i18n="services.pet-wedding.h4_text.related_cartoon_style_title.bcbaeb08">Cartoon Style</h3>
                         <p data-i18n="services.pet-wedding.p_text.related_cartoon_style_desc.61e02410">Animate your pet wedding into a 30-second Pixar-style short — perfect for the couple's thank-you video.</p>
                         <span class="price-hint" data-i18n="services.span_text.from_149.82399004">From $149</span>

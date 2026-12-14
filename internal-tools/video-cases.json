@@ -1,0 +1,1911 @@
+[
+ {
+  "file": "case-slow-motion-dance",
+  "slug": "maria-david-first-dance-slow-motion",
+  "category": "slow-motion",
+  "poster": "/images/case-slow-motion-dance-poster.webp",
+  "mp4": "/images/case-slow-motion-dance.mp4?v=4.29",
+  "webm": "/images/case-slow-motion-dance.webm?v=4.29",
+  "aria": "Maria & David — first dance dip in cinematic 120fps slow motion",
+  "width": "1376",
+  "height": "768",
+  "meta_key": "404.a_text.slow_motion.30129340",
+  "meta_text": "Slow Motion",
+  "h3_key": "gallery.h3_text.maria_david_first_dance_30fps_to_120fps.57635198",
+  "h3_text": "Maria & David — First Dance, 30fps to 120fps",
+  "loc_key": "gallery.p_text.napa_valley_ca_june_2024.93977119",
+  "loc_text": "Napa Valley, CA · June 2024",
+  "desc_key": "gallery.p_text.their_videographer_delivered_the_first_d.96039677",
+  "desc_text": "Their videographer delivered the first dance at standard 30fps. We AI-interpolated every frame to 120fps smooth slow motion — the dip at the end now looks like a Hollywood film.",
+  "bq_key": "gallery.blockquote_text.the_dip_moment_in_slow_motion_made_ever.61992629",
+  "bq_text": "“The dip moment in slow motion made everyone gasp. It felt like we were in a movie.”",
+  "cw": {
+   "@type": "CreativeWork",
+   "@id": "https://weddingai.video/gallery/#case-1",
+   "name": "Maria & David — First Dance, 30fps to 120fps",
+   "description": "Their videographer delivered the first dance at standard 30fps. We AI-interpolated every frame to 120fps smooth slow motion — the dip at the end now looks like a Hollywood film.",
+   "url": "https://weddingai.video/gallery/#case-1",
+   "dateCreated": "2024-06-01",
+   "inLanguage": "en",
+   "isPartOf": {
+    "@type": "CollectionPage",
+    "@id": "https://weddingai.video/gallery/",
+    "name": "WeddingAI.video Gallery"
+   },
+   "about": {
+    "@type": "Service",
+    "@id": "https://weddingai.video/#service-video-enhancement-slow-motion",
+    "name": "AI Slow Motion Enhancement",
+    "url": "https://weddingai.video/services/video-enhancement/slow-motion/",
+    "provider": {
+     "@id": "https://weddingai.video/#organization"
+    }
+   },
+   "contentLocation": {
+    "@type": "Place",
+    "name": "Napa Valley, CA"
+   },
+   "creator": {
+    "@id": "https://weddingai.video/#organization"
+   },
+   "provider": {
+    "@id": "https://weddingai.video/#organization"
+   },
+   "thumbnail": {
+    "@type": "ImageObject",
+    "url": "https://weddingai.video/images/case-slow-motion-dance-poster.webp",
+    "width": 1376,
+    "height": 768,
+    "contentUrl": "https://weddingai.video/images/case-slow-motion-dance-poster.webp"
+   },
+   "video": {
+    "@type": "VideoObject",
+    "name": "Maria & David — First Dance, 30fps to 120fps",
+    "description": "Their videographer delivered the first dance at standard 30fps. We AI-interpolated every frame to 120fps smooth slow motion — the dip at the end now looks like a Hollywood film.",
+    "thumbnailUrl": "https://weddingai.video/images/case-slow-motion-dance-poster.webp",
+    "contentUrl": "https://weddingai.video/images/case-slow-motion-dance.mp4?v=4.29",
+    "encodingFormat": "video/mp4",
+    "width": 1376,
+    "height": 768,
+    "uploadDate": "2024-06-01",
+    "inLanguage": "en",
+    "isAccessibleForFree": true
+   }
+  },
+  "name": "Maria & David — First Dance, 30fps to 120fps",
+  "description": "Their videographer delivered the first dance at standard 30fps. We AI-interpolated every frame to 120fps smooth slow motion — the dip at the end now looks like a Hollywood film.",
+  "place": "Napa Valley, CA",
+  "service_name": "AI Slow Motion Enhancement",
+  "service_url": "https://weddingai.video/services/video-enhancement/slow-motion/",
+  "service_id": "https://weddingai.video/#service-video-enhancement-slow-motion",
+  "upload_date": "2024-06-01",
+  "duration_seconds": 5.875,
+  "duration": "PT6S"
+ },
+ {
+  "file": "case-slow-motion-sangeet",
+  "slug": "patel-family-sangeet-slow-motion",
+  "category": "slow-motion",
+  "poster": "/images/case-slow-motion-sangeet-poster.webp",
+  "mp4": "/images/case-slow-motion-sangeet.mp4?v=4.29",
+  "webm": "/images/case-slow-motion-sangeet.webm?v=4.29",
+  "aria": "Patel family Sangeet dance in slow motion with gulal color throw",
+  "width": "1280",
+  "height": "720",
+  "meta_key": "404.a_text.slow_motion.30129340",
+  "meta_text": "Slow Motion",
+  "h3_key": "gallery.h3_text.the_patel_family_reception_sangeet_highl.30929717",
+  "h3_text": "The Patel Family — Reception Sangeet Highlights",
+  "loc_key": "gallery.p_text.chicago_il_september_2024.87132352",
+  "loc_text": "Chicago, IL · September 2024",
+  "desc_key": "gallery.p_text.hours_of_sangeet_dance_footage_condensed.59446527",
+  "desc_text": "Hours of Sangeet dance footage condensed into a 90-second slow-motion highlight reel. Each twirl, each color throw, captured at 240fps.",
+  "bq_key": "gallery.blockquote_text.every_auntie_cried_watching_it_the_colo.69720156",
+  "bq_text": "“Every auntie cried watching it. The colors looked more vibrant than real life.”",
+  "cw": {
+   "@type": "CreativeWork",
+   "@id": "https://weddingai.video/gallery/#case-2",
+   "name": "The Patel Family — Reception Sangeet Highlights",
+   "description": "Hours of Sangeet dance footage condensed into a 90-second slow-motion highlight reel. Each twirl, each color throw, captured at 240fps.",
+   "url": "https://weddingai.video/gallery/#case-2",
+   "dateCreated": "2024-09-01",
+   "inLanguage": "en",
+   "isPartOf": {
+    "@type": "CollectionPage",
+    "@id": "https://weddingai.video/gallery/",
+    "name": "WeddingAI.video Gallery"
+   },
+   "about": {
+    "@type": "Service",
+    "@id": "https://weddingai.video/#service-video-enhancement-slow-motion",
+    "name": "AI Slow Motion Enhancement",
+    "url": "https://weddingai.video/services/video-enhancement/slow-motion/",
+    "provider": {
+     "@id": "https://weddingai.video/#organization"
+    }
+   },
+   "contentLocation": {
+    "@type": "Place",
+    "name": "Chicago, IL"
+   },
+   "creator": {
+    "@id": "https://weddingai.video/#organization"
+   },
+   "provider": {
+    "@id": "https://weddingai.video/#organization"
+   },
+   "thumbnail": {
+    "@type": "ImageObject",
+    "url": "https://weddingai.video/images/case-slow-motion-sangeet-poster.webp",
+    "width": 1280,
+    "height": 720,
+    "contentUrl": "https://weddingai.video/images/case-slow-motion-sangeet-poster.webp"
+   },
+   "video": {
+    "@type": "VideoObject",
+    "name": "The Patel Family — Reception Sangeet Highlights",
+    "description": "Hours of Sangeet dance footage condensed into a 90-second slow-motion highlight reel. Each twirl, each color throw, captured at 240fps.",
+    "thumbnailUrl": "https://weddingai.video/images/case-slow-motion-sangeet-poster.webp",
+    "contentUrl": "https://weddingai.video/images/case-slow-motion-sangeet.mp4?v=4.29",
+    "encodingFormat": "video/mp4",
+    "width": 1280,
+    "height": 720,
+    "uploadDate": "2024-09-01",
+    "inLanguage": "en",
+    "isAccessibleForFree": true
+   }
+  },
+  "name": "The Patel Family — Reception Sangeet Highlights",
+  "description": "Hours of Sangeet dance footage condensed into a 90-second slow-motion highlight reel. Each twirl, each color throw, captured at 240fps.",
+  "place": "Chicago, IL",
+  "service_name": "AI Slow Motion Enhancement",
+  "service_url": "https://weddingai.video/services/video-enhancement/slow-motion/",
+  "service_id": "https://weddingai.video/#service-video-enhancement-slow-motion",
+  "upload_date": "2024-09-01",
+  "duration_seconds": 5.875,
+  "duration": "PT6S"
+ },
+ {
+  "file": "case-slow-motion-tea",
+  "slug": "yuki-hiroshi-tea-ceremony-slow-motion",
+  "category": "slow-motion",
+  "poster": "/images/case-slow-motion-tea-poster.webp",
+  "mp4": "/images/case-slow-motion-tea.mp4?v=4.29",
+  "webm": "/images/case-slow-motion-tea.webm?v=4.29",
+  "aria": "Yuki & Hiroshi — Japanese tea ceremony in 60fps slow motion",
+  "width": "1280",
+  "height": "720",
+  "meta_key": "404.a_text.slow_motion.30129340",
+  "meta_text": "Slow Motion",
+  "h3_key": "gallery.h3_text.yuki_hiroshi_tea_ceremony_in_slow_motion.77987477",
+  "h3_text": "Yuki & Hiroshi — Tea Ceremony in Slow Motion",
+  "loc_key": "gallery.p_text.kyoto_japan_april_2024.25065229",
+  "loc_text": "Kyoto, Japan · April 2024",
+  "desc_key": "gallery.p_text.traditional_tea_ceremony_movements_trans.65183248",
+  "desc_text": "Traditional tea ceremony movements transformed into 60fps slow motion. The pouring of the tea, the bow — every gesture now feels eternal.",
+  "bq_key": "gallery.blockquote_text.my_grandmother_said_it_looked_like_a_sa.32833734",
+  "bq_text": "“My grandmother said it looked like a samurai film. That's the highest praise in our family.”",
+  "cw": {
+   "@type": "CreativeWork",
+   "@id": "https://weddingai.video/gallery/#case-3",
+   "name": "Yuki & Hiroshi — Tea Ceremony in Slow Motion",
+   "description": "Traditional tea ceremony movements transformed into 60fps slow motion. The pouring of the tea, the bow — every gesture now feels eternal.",
+   "url": "https://weddingai.video/gallery/#case-3",
+   "dateCreated": "2024-04-01",
+   "inLanguage": "en",
+   "isPartOf": {
+    "@type": "CollectionPage",
+    "@id": "https://weddingai.video/gallery/",
+    "name": "WeddingAI.video Gallery"
+   },
+   "about": {
+    "@type": "Service",
+    "@id": "https://weddingai.video/#service-video-enhancement-slow-motion",
+    "name": "AI Slow Motion Enhancement",
+    "url": "https://weddingai.video/services/video-enhancement/slow-motion/",
+    "provider": {
+     "@id": "https://weddingai.video/#organization"
+    }
+   },
+   "contentLocation": {
+    "@type": "Place",
+    "name": "Kyoto, Japan"
+   },
+   "creator": {
+    "@id": "https://weddingai.video/#organization"
+   },
+   "provider": {
+    "@id": "https://weddingai.video/#organization"
+   },
+   "thumbnail": {
+    "@type": "ImageObject",
+    "url": "https://weddingai.video/images/case-slow-motion-tea-poster.webp",
+    "width": 1280,
+    "height": 720,
+    "contentUrl": "https://weddingai.video/images/case-slow-motion-tea-poster.webp"
+   },
+   "video": {
+    "@type": "VideoObject",
+    "name": "Yuki & Hiroshi — Tea Ceremony in Slow Motion",
+    "description": "Traditional tea ceremony movements transformed into 60fps slow motion. The pouring of the tea, the bow — every gesture now feels eternal.",
+    "thumbnailUrl": "https://weddingai.video/images/case-slow-motion-tea-poster.webp",
+    "contentUrl": "https://weddingai.video/images/case-slow-motion-tea.mp4?v=4.29",
+    "encodingFormat": "video/mp4",
+    "width": 1280,
+    "height": 720,
+    "uploadDate": "2024-04-01",
+    "inLanguage": "en",
+    "isAccessibleForFree": true
+   }
+  },
+  "name": "Yuki & Hiroshi — Tea Ceremony in Slow Motion",
+  "description": "Traditional tea ceremony movements transformed into 60fps slow motion. The pouring of the tea, the bow — every gesture now feels eternal.",
+  "place": "Kyoto, Japan",
+  "service_name": "AI Slow Motion Enhancement",
+  "service_url": "https://weddingai.video/services/video-enhancement/slow-motion/",
+  "service_id": "https://weddingai.video/#service-video-enhancement-slow-motion",
+  "upload_date": "2024-04-01",
+  "duration_seconds": 5.875,
+  "duration": "PT6S"
+ },
+ {
+  "file": "case-carolina-r-photo-activated-1985",
+  "slug": "carolina-1985-wedding-photo-animation",
+  "category": "family-tribute",
+  "poster": "/images/case-carolina-r-photo-activated-1985-poster.webp",
+  "mp4": "/images/case-carolina-r-photo-activated-1985.mp4",
+  "webm": "/images/case-carolina-r-photo-activated-1985.webm",
+  "aria": "Carolina R. — 1985 wedding photo AI-activated to blink, smile, and look toward the camera, played at the reception during a quiet moment",
+  "width": "1280",
+  "height": "720",
+  "meta_key": "404.a_text.family_tribute.39408322",
+  "meta_text": "Family Tribute",
+  "h3_key": "gallery.h3_text.carolina_r_photo_activated_1985_wedding.69569209",
+  "h3_text": "Carolina R. — Photo Activated 1985 Wedding Photo",
+  "loc_key": "gallery.p_text.austin_tx_march_2024.60472644",
+  "loc_text": "Austin, TX · March 2024",
+  "desc_key": "gallery.p_text.mom_passed_two_months_before_the_wedding.13031597",
+  "desc_text": "Mom passed two months before the wedding. Her 1985 wedding photo was AI-activated to blink, smile, and look toward the camera. Played at the reception during a quiet moment.",
+  "bq_key": "gallery.blockquote_text.my_whole_table_burst_into_tears_she_was.76708293",
+  "bq_text": "“My whole table burst into tears. She was there, in the most beautiful way.”",
+  "cw": {
+   "@type": "CreativeWork",
+   "@id": "https://weddingai.video/gallery/#case-4",
+   "name": "Carolina R. — Photo Activated 1985 Wedding Photo",
+   "description": "Mom passed two months before the wedding. Her 1985 wedding photo was AI-activated to blink, smile, and look toward the camera. Played at the reception during a quiet moment.",
+   "url": "https://weddingai.video/gallery/#case-4",
+   "dateCreated": "2024-03-01",
+   "inLanguage": "en",
+   "isPartOf": {
+    "@type": "CollectionPage",
+    "@id": "https://weddingai.video/gallery/",
+    "name": "WeddingAI.video Gallery"
+   },
+   "about": {
+    "@type": "Service",
+    "@id": "https://weddingai.video/#service-absence-compensation-family-tribute",
+    "name": "Family Tribute",
+    "url": "https://weddingai.video/services/absence-compensation/family-tribute/",
+    "provider": {
+     "@id": "https://weddingai.video/#organization"
+    }
+   },
+   "contentLocation": {
+    "@type": "Place",
+    "name": "Austin, TX"
+   },
+   "creator": {
+    "@id": "https://weddingai.video/#organization"
+   },
+   "provider": {
+    "@id": "https://weddingai.video/#organization"
+   },
+   "thumbnail": {
+    "@type": "ImageObject",
+    "url": "https://weddingai.video/images/case-carolina-r-photo-activated-1985-poster.webp",
+    "width": 1280,
+    "height": 720,
+    "contentUrl": "https://weddingai.video/images/case-carolina-r-photo-activated-1985-poster.webp"
+   },
+   "video": {
+    "@type": "VideoObject",
+    "name": "Carolina R. — Photo Activated 1985 Wedding Photo",
+    "description": "Mom passed two months before the wedding. Her 1985 wedding photo was AI-activated to blink, smile, and look toward the camera. Played at the reception during a quiet moment.",
+    "thumbnailUrl": "https://weddingai.video/images/case-carolina-r-photo-activated-1985-poster.webp",
+    "contentUrl": "https://weddingai.video/images/case-carolina-r-photo-activated-1985.mp4",
+    "encodingFormat": "video/mp4",
+    "width": 1280,
+    "height": 720,
+    "uploadDate": "2024-03-01",
+    "inLanguage": "en",
+    "isAccessibleForFree": true
+   }
+  },
+  "name": "Carolina R. — Photo Activated 1985 Wedding Photo",
+  "description": "Mom passed two months before the wedding. Her 1985 wedding photo was AI-activated to blink, smile, and look toward the camera. Played at the reception during a quiet moment.",
+  "place": "Austin, TX",
+  "service_name": "Family Tribute",
+  "service_url": "https://weddingai.video/services/absence-compensation/family-tribute/",
+  "service_id": "https://weddingai.video/#service-absence-compensation-family-tribute",
+  "upload_date": "2024-03-01",
+  "duration_seconds": 10.048,
+  "duration": "PT10S"
+ },
+ {
+  "file": "case-johnson-grandpa-voice",
+  "slug": "johnson-family-grandpa-voice-message",
+  "category": "family-tribute",
+  "poster": "/images/case-johnson-grandpa-voice-poster.webp",
+  "mp4": "/images/case-johnson-grandpa-voice.mp4?v=4.29",
+  "webm": "/images/case-johnson-grandpa-voice.webm?v=4.29",
+  "aria": "The Johnson Family — bride listening to grandfather's reconstructed voice message during father-daughter dance, tears of joy",
+  "width": "1280",
+  "height": "720",
+  "meta_key": "404.a_text.family_tribute.39408322",
+  "meta_text": "Family Tribute",
+  "h3_key": "gallery.h3_text.the_johnson_family_grandpa_s_voice_30_se.38098575",
+  "h3_text": "The Johnson Family — Grandpa's Voice, 30 Seconds",
+  "loc_key": "gallery.p_text.boston_ma_july_2024.78097636",
+  "loc_text": "Boston, MA · July 2024",
+  "desc_key": "gallery.p_text.extracted_vocal_patterns_from_8_voicemai.06566441",
+  "desc_text": "Extracted vocal patterns from 8 voicemails Grandpa left over 2 years. AI reconstructed a 30-second 'I love you, kiddo' message that played during the father-daughter dance.",
+  "bq_key": "gallery.blockquote_text.my_dad_cried_for_the_first_time_since_t.56055312",
+  "bq_text": "“My dad cried for the first time since the funeral. He said he could hear grandpa again.”",
+  "cw": {
+   "@type": "CreativeWork",
+   "@id": "https://weddingai.video/gallery/#case-5",
+   "name": "The Johnson Family — Grandpa's Voice, 30 Seconds",
+   "description": "Extracted vocal patterns from 8 voicemails Grandpa left over 2 years. AI reconstructed a 30-second 'I love you, kiddo' message that played during the father-daughter dance.",
+   "url": "https://weddingai.video/gallery/#case-5",
+   "dateCreated": "2024-07-01",
+   "inLanguage": "en",
+   "isPartOf": {
+    "@type": "CollectionPage",
+    "@id": "https://weddingai.video/gallery/",
+    "name": "WeddingAI.video Gallery"
+   },
+   "about": {
+    "@type": "Service",
+    "@id": "https://weddingai.video/#service-absence-compensation-family-tribute",
+    "name": "Family Tribute",
+    "url": "https://weddingai.video/services/absence-compensation/family-tribute/",
+    "provider": {
+     "@id": "https://weddingai.video/#organization"
+    }
+   },
+   "contentLocation": {
+    "@type": "Place",
+    "name": "Boston, MA"
+   },
+   "creator": {
+    "@id": "https://weddingai.video/#organization"
+   },
+   "provider": {
+    "@id": "https://weddingai.video/#organization"
+   },
+   "thumbnail": {
+    "@type": "ImageObject",
+    "url": "https://weddingai.video/images/case-johnson-grandpa-voice-poster.webp",
+    "width": 1280,
+    "height": 720,
+    "contentUrl": "https://weddingai.video/images/case-johnson-grandpa-voice-poster.webp"
+   },
+   "video": {
+    "@type": "VideoObject",
+    "name": "The Johnson Family — Grandpa's Voice, 30 Seconds",
+    "description": "Extracted vocal patterns from 8 voicemails Grandpa left over 2 years. AI reconstructed a 30-second 'I love you, kiddo' message that played during the father-daughter dance.",
+    "thumbnailUrl": "https://weddingai.video/images/case-johnson-grandpa-voice-poster.webp",
+    "contentUrl": "https://weddingai.video/images/case-johnson-grandpa-voice.mp4?v=4.29",
+    "encodingFormat": "video/mp4",
+    "width": 1280,
+    "height": 720,
+    "uploadDate": "2024-07-01",
+    "inLanguage": "en",
+    "isAccessibleForFree": true
+   }
+  },
+  "name": "The Johnson Family — Grandpa's Voice, 30 Seconds",
+  "description": "Extracted vocal patterns from 8 voicemails Grandpa left over 2 years. AI reconstructed a 30-second 'I love you, kiddo' message that played during the father-daughter dance.",
+  "place": "Boston, MA",
+  "service_name": "Family Tribute",
+  "service_url": "https://weddingai.video/services/absence-compensation/family-tribute/",
+  "service_id": "https://weddingai.video/#service-absence-compensation-family-tribute",
+  "upload_date": "2024-07-01",
+  "duration_seconds": 10.08,
+  "duration": "PT10S"
+ },
+ {
+  "file": "case-chen-memorial-montage",
+  "slug": "chen-family-memorial-montage",
+  "category": "family-tribute",
+  "poster": "/images/case-chen-memorial-montage-poster.webp",
+  "mp4": "/images/case-chen-memorial-montage.mp4?v=4.29",
+  "webm": "/images/case-chen-memorial-montage.webm?v=4.29",
+  "aria": "The Chen Family — memorial table with vintage gold-framed family photographs and a softly flickering candle",
+  "width": "1280",
+  "height": "720",
+  "meta_key": "404.a_text.family_tribute.39408322",
+  "meta_text": "Family Tribute",
+  "h3_key": "gallery.h3_text.the_chen_family_3_minute_memorial_montag.01172206",
+  "h3_text": "The Chen Family — 3-Minute Memorial Montage",
+  "loc_key": "gallery.p_text.san_francisco_ca_october_2024.32605069",
+  "loc_text": "San Francisco, CA · October 2024",
+  "desc_key": "gallery.p_text.grandma_passed_in_2019_but_her_photos_fi.72558802",
+  "desc_text": "Grandma passed in 2019 but her photos filled three albums. We crafted a 3-minute montage set to her favorite song (Fly Me to the Moon), played before the couple's first dance.",
+  "bq_key": "gallery.blockquote_text.my_friends_who_never_met_grandma_said_t.54432127",
+  "bq_text": "“My friends who never met grandma said they felt like they knew her after watching it.”",
+  "cw": {
+   "@type": "CreativeWork",
+   "@id": "https://weddingai.video/gallery/#case-6",
+   "name": "The Chen Family — 3-Minute Memorial Montage",
+   "description": "Grandma passed in 2019 but her photos filled three albums. We crafted a 3-minute montage set to her favorite song (Fly Me to the Moon), played before the couple's first dance.",
+   "url": "https://weddingai.video/gallery/#case-6",
+   "dateCreated": "2024-10-01",
+   "inLanguage": "en",
+   "isPartOf": {
+    "@type": "CollectionPage",
+    "@id": "https://weddingai.video/gallery/",
+    "name": "WeddingAI.video Gallery"
+   },
+   "about": {
+    "@type": "Service",
+    "@id": "https://weddingai.video/#service-absence-compensation-family-tribute",
+    "name": "Family Tribute",
+    "url": "https://weddingai.video/services/absence-compensation/family-tribute/",
+    "provider": {
+     "@id": "https://weddingai.video/#organization"
+    }
+   },
+   "contentLocation": {
+    "@type": "Place",
+    "name": "San Francisco, CA"
+   },
+   "creator": {
+    "@id": "https://weddingai.video/#organization"
+   },
+   "provider": {
+    "@id": "https://weddingai.video/#organization"
+   },
+   "thumbnail": {
+    "@type": "ImageObject",
+    "url": "https://weddingai.video/images/case-chen-memorial-montage-poster.webp",
+    "width": 1280,
+    "height": 720,
+    "contentUrl": "https://weddingai.video/images/case-chen-memorial-montage-poster.webp"
+   },
+   "video": {
+    "@type": "VideoObject",
+    "name": "The Chen Family — 3-Minute Memorial Montage",
+    "description": "Grandma passed in 2019 but her photos filled three albums. We crafted a 3-minute montage set to her favorite song (Fly Me to the Moon), played before the couple's first dance.",
+    "thumbnailUrl": "https://weddingai.video/images/case-chen-memorial-montage-poster.webp",
+    "contentUrl": "https://weddingai.video/images/case-chen-memorial-montage.mp4?v=4.29",
+    "encodingFormat": "video/mp4",
+    "width": 1280,
+    "height": 720,
+    "uploadDate": "2024-10-01",
+    "inLanguage": "en",
+    "isAccessibleForFree": true
+   }
+  },
+  "name": "The Chen Family — 3-Minute Memorial Montage",
+  "description": "Grandma passed in 2019 but her photos filled three albums. We crafted a 3-minute montage set to her favorite song (Fly Me to the Moon), played before the couple's first dance.",
+  "place": "San Francisco, CA",
+  "service_name": "Family Tribute",
+  "service_url": "https://weddingai.video/services/absence-compensation/family-tribute/",
+  "service_id": "https://weddingai.video/#service-absence-compensation-family-tribute",
+  "upload_date": "2024-10-01",
+  "duration_seconds": 10.048,
+  "duration": "PT10S"
+ },
+ {
+  "file": "case-sophie-david-family-messages",
+  "slug": "sophie-david-family-messages",
+  "category": "family-message",
+  "poster": "/images/case-sophie-david-family-messages-poster.webp",
+  "mp4": "/images/case-sophie-david-family-messages.mp4?v=4.29",
+  "webm": "/images/case-sophie-david-family-messages.webm?v=4.29",
+  "aria": "Sophie & David — wedding couple watching a screen with four family video call tiles from around the world",
+  "width": "1280",
+  "height": "720",
+  "meta_key": "404.a_text.family_message.27013166",
+  "meta_text": "Family Message",
+  "h3_key": "gallery.h3_text.sophie_david_4_family_messages_3_contine.80221722",
+  "h3_text": "Sophie & David — 4 Family Messages, 3 Continents",
+  "loc_key": "gallery.p_text.toronto_canada_june_2024.73040378",
+  "loc_text": "Toronto, Canada · June 2024",
+  "desc_key": "gallery.p_text.family_couldn_t_travel_brazil_japan_and.39792430",
+  "desc_text": "Family couldn't travel: Brazil, Japan, and France. Each recorded a 30-second message; we color-matched, audio-leveled, and seamlessly edited them into the ceremony. The bride's grandmother in São Paulo cried in Portuguese.",
+  "bq_key": "gallery.blockquote_text.it_felt_like_the_whole_world_was_at_our.48939860",
+  "bq_text": "“It felt like the whole world was at our wedding. Nana was THERE, somehow.”",
+  "cw": {
+   "@type": "CreativeWork",
+   "@id": "https://weddingai.video/gallery/#case-7",
+   "name": "Sophie & David — 4 Family Messages, 3 Continents",
+   "description": "Family couldn't travel: Brazil, Japan, and France. Each recorded a 30-second message; we color-matched, audio-leveled, and seamlessly edited them into the ceremony. The bride's grandmother in São Paulo cried in Portuguese.",
+   "url": "https://weddingai.video/gallery/#case-7",
+   "dateCreated": "2024-06-01",
+   "inLanguage": "en",
+   "isPartOf": {
+    "@type": "CollectionPage",
+    "@id": "https://weddingai.video/gallery/",
+    "name": "WeddingAI.video Gallery"
+   },
+   "about": {
+    "@type": "Service",
+    "@id": "https://weddingai.video/#service-absence-compensation-family-message",
+    "name": "Family Message",
+    "url": "https://weddingai.video/services/absence-compensation/family-message/",
+    "provider": {
+     "@id": "https://weddingai.video/#organization"
+    }
+   },
+   "contentLocation": {
+    "@type": "Place",
+    "name": "Toronto, Canada"
+   },
+   "creator": {
+    "@id": "https://weddingai.video/#organization"
+   },
+   "provider": {
+    "@id": "https://weddingai.video/#organization"
+   },
+   "thumbnail": {
+    "@type": "ImageObject",
+    "url": "https://weddingai.video/images/case-sophie-david-family-messages-poster.webp",
+    "width": 1280,
+    "height": 720,
+    "contentUrl": "https://weddingai.video/images/case-sophie-david-family-messages-poster.webp"
+   },
+   "video": {
+    "@type": "VideoObject",
+    "name": "Sophie & David — 4 Family Messages, 3 Continents",
+    "description": "Family couldn't travel: Brazil, Japan, and France. Each recorded a 30-second message; we color-matched, audio-leveled, and seamlessly edited them into the ceremony. The bride's grandmother in São Paulo cried in Portuguese.",
+    "thumbnailUrl": "https://weddingai.video/images/case-sophie-david-family-messages-poster.webp",
+    "contentUrl": "https://weddingai.video/images/case-sophie-david-family-messages.mp4?v=4.29",
+    "encodingFormat": "video/mp4",
+    "width": 1280,
+    "height": 720,
+    "uploadDate": "2024-06-01",
+    "inLanguage": "en",
+    "isAccessibleForFree": true
+   }
+  },
+  "name": "Sophie & David — 4 Family Messages, 3 Continents",
+  "description": "Family couldn't travel: Brazil, Japan, and France. Each recorded a 30-second message; we color-matched, audio-leveled, and seamlessly edited them into the ceremony. The bride's grandmother in São Paulo cried in Portuguese.",
+  "place": "Toronto, Canada",
+  "service_name": "Family Message",
+  "service_url": "https://weddingai.video/services/absence-compensation/family-message/",
+  "service_id": "https://weddingai.video/#service-absence-compensation-family-message",
+  "upload_date": "2024-06-01",
+  "duration_seconds": 5.875,
+  "duration": "PT6S"
+ },
+ {
+  "file": "case-ahmed-layla-broadcast",
+  "slug": "ahmed-layla-multisource-ceremony",
+  "category": "family-message",
+  "poster": "/images/case-ahmed-layla-broadcast-poster.webp",
+  "mp4": "/images/case-ahmed-layla-broadcast.mp4?v=4.29",
+  "webm": "/images/case-ahmed-layla-broadcast.webm?v=4.29",
+  "aria": "Ahmed &amp; Layla — full ceremony broadcast with picture-in-picture video blessings from family in Pakistan, London, and Egypt",
+  "width": "1280",
+  "height": "720",
+  "meta_key": "404.a_text.family_message.27013166",
+  "meta_text": "Family Message",
+  "h3_key": "gallery.h3_text.ahmed_layla_full_ceremony_broadcast_inte.14282768",
+  "h3_text": "Ahmed & Layla — Full Ceremony Broadcast Integration",
+  "loc_key": "gallery.p_text.dubai_uae_february_2024.92465286",
+  "loc_text": "Dubai, UAE · February 2024",
+  "desc_key": "gallery.p_text.aunt_in_pakistan_uncle_in_london_and_cou.62995420",
+  "desc_text": "Aunt in Pakistan, uncle in London, and cousins in Egypt all sent video blessings. We integrated all 4 into the full ceremony video with subtle picture-in-picture framing during the recessional.",
+  "bq_key": "gallery.blockquote_text.family_from_three_continents_felt_prese.42670173",
+  "bq_text": "“Family from three continents felt present. Worth every dirham.”",
+  "cw": {
+   "@type": "CreativeWork",
+   "@id": "https://weddingai.video/gallery/#case-8",
+   "name": "Ahmed & Layla — Full Ceremony Broadcast Integration",
+   "description": "Aunt in Pakistan, uncle in London, and cousins in Egypt all sent video blessings. We integrated all 4 into the full ceremony video with subtle picture-in-picture framing during the recessional.",
+   "url": "https://weddingai.video/gallery/#case-8",
+   "dateCreated": "2024-02-01",
+   "inLanguage": "en",
+   "isPartOf": {
+    "@type": "CollectionPage",
+    "@id": "https://weddingai.video/gallery/",
+    "name": "WeddingAI.video Gallery"
+   },
+   "about": {
+    "@type": "Service",
+    "@id": "https://weddingai.video/#service-absence-compensation-family-message",
+    "name": "Family Message",
+    "url": "https://weddingai.video/services/absence-compensation/family-message/",
+    "provider": {
+     "@id": "https://weddingai.video/#organization"
+    }
+   },
+   "contentLocation": {
+    "@type": "Place",
+    "name": "Dubai, UAE"
+   },
+   "creator": {
+    "@id": "https://weddingai.video/#organization"
+   },
+   "provider": {
+    "@id": "https://weddingai.video/#organization"
+   },
+   "thumbnail": {
+    "@type": "ImageObject",
+    "url": "https://weddingai.video/images/case-ahmed-layla-broadcast-poster.webp",
+    "width": 1280,
+    "height": 720,
+    "contentUrl": "https://weddingai.video/images/case-ahmed-layla-broadcast-poster.webp"
+   },
+   "video": {
+    "@type": "VideoObject",
+    "name": "Ahmed & Layla — Full Ceremony Broadcast Integration",
+    "description": "Aunt in Pakistan, uncle in London, and cousins in Egypt all sent video blessings. We integrated all 4 into the full ceremony video with subtle picture-in-picture framing during the recessional.",
+    "thumbnailUrl": "https://weddingai.video/images/case-ahmed-layla-broadcast-poster.webp",
+    "contentUrl": "https://weddingai.video/images/case-ahmed-layla-broadcast.mp4?v=4.29",
+    "encodingFormat": "video/mp4",
+    "width": 1280,
+    "height": 720,
+    "uploadDate": "2024-02-01",
+    "inLanguage": "en",
+    "isAccessibleForFree": true
+   }
+  },
+  "name": "Ahmed & Layla — Full Ceremony Broadcast Integration",
+  "description": "Aunt in Pakistan, uncle in London, and cousins in Egypt all sent video blessings. We integrated all 4 into the full ceremony video with subtle picture-in-picture framing during the recessional.",
+  "place": "Dubai, UAE",
+  "service_name": "Family Message",
+  "service_url": "https://weddingai.video/services/absence-compensation/family-message/",
+  "service_id": "https://weddingai.video/#service-absence-compensation-family-message",
+  "upload_date": "2024-02-01",
+  "duration_seconds": 5.875,
+  "duration": "PT6S"
+ },
+ {
+  "file": "case-sarah-james-super8",
+  "slug": "sarah-james-super8-wedding-film",
+  "category": "ai-video-generator",
+  "poster": "/images/case-sarah-james-super8-poster.webp",
+  "mp4": "/images/case-sarah-james-super8.mp4?v=4.29",
+  "webm": "/images/case-sarah-james-super8.webm?v=4.29",
+  "aria": "Sarah &amp; James — 47 hero photos animated into a 4-minute Super 8mm-style cinematic film, Brooklyn rooftop at golden hour",
+  "width": "1376",
+  "height": "768",
+  "meta_key": "gallery.span_text.ai_film.33171967",
+  "meta_text": "AI Film",
+  "h3_key": "gallery.h3_text.sarah_james_47_photos_4_minute_cinematic.42957816",
+  "h3_text": "Sarah & James — 47 Photos, 4-Minute Cinematic Film",
+  "loc_key": "gallery.p_text.new_york_ny_may_2024.09787748",
+  "loc_text": "New York, NY · May 2024",
+  "desc_key": "gallery.p_text.couple_s_photographer_delivered_47_hero.87436606",
+  "desc_text": "Couple's photographer delivered 47 hero shots but no video. Our AI video generator transformed the stills into a 4-minute cinematic film that feels like it was shot on Super 8mm.",
+  "bq_key": "gallery.blockquote_text.i_forgot_we_didn_t_have_a_videographer.00087882",
+  "bq_text": "“I forgot we didn't have a videographer. The film felt REAL.”",
+  "cw": {
+   "@type": "CreativeWork",
+   "@id": "https://weddingai.video/gallery/#case-9",
+   "name": "Sarah & James — 47 Photos, 4-Minute Cinematic Film",
+   "description": "Couple's photographer delivered 47 hero shots but no video. Our AI video generator transformed the stills into a 4-minute cinematic film that feels like it was shot on Super 8mm.",
+   "url": "https://weddingai.video/gallery/#case-9",
+   "dateCreated": "2024-05-01",
+   "inLanguage": "en",
+   "isPartOf": {
+    "@type": "CollectionPage",
+    "@id": "https://weddingai.video/gallery/",
+    "name": "WeddingAI.video Gallery"
+   },
+   "about": {
+    "@type": "Service",
+    "@id": "https://weddingai.video/#service-personalization-ai-video-generator",
+    "name": "AI Wedding Video Generator",
+    "url": "https://weddingai.video/services/personalization/ai-video-generator/",
+    "provider": {
+     "@id": "https://weddingai.video/#organization"
+    }
+   },
+   "contentLocation": {
+    "@type": "Place",
+    "name": "New York, NY"
+   },
+   "creator": {
+    "@id": "https://weddingai.video/#organization"
+   },
+   "provider": {
+    "@id": "https://weddingai.video/#organization"
+   },
+   "thumbnail": {
+    "@type": "ImageObject",
+    "url": "https://weddingai.video/images/case-sarah-james-super8-poster.webp",
+    "width": 1376,
+    "height": 768,
+    "contentUrl": "https://weddingai.video/images/case-sarah-james-super8-poster.webp"
+   },
+   "video": {
+    "@type": "VideoObject",
+    "name": "Sarah & James — 47 Photos, 4-Minute Cinematic Film",
+    "description": "Couple's photographer delivered 47 hero shots but no video. Our AI video generator transformed the stills into a 4-minute cinematic film that feels like it was shot on Super 8mm.",
+    "thumbnailUrl": "https://weddingai.video/images/case-sarah-james-super8-poster.webp",
+    "contentUrl": "https://weddingai.video/images/case-sarah-james-super8.mp4?v=4.29",
+    "encodingFormat": "video/mp4",
+    "width": 1376,
+    "height": 768,
+    "uploadDate": "2024-05-01",
+    "inLanguage": "en",
+    "isAccessibleForFree": true
+   }
+  },
+  "name": "Sarah & James — 47 Photos, 4-Minute Cinematic Film",
+  "description": "Couple's photographer delivered 47 hero shots but no video. Our AI video generator transformed the stills into a 4-minute cinematic film that feels like it was shot on Super 8mm.",
+  "place": "New York, NY",
+  "service_name": "AI Wedding Video Generator",
+  "service_url": "https://weddingai.video/services/personalization/ai-video-generator/",
+  "service_id": "https://weddingai.video/#service-personalization-ai-video-generator",
+  "upload_date": "2024-05-01",
+  "duration_seconds": 5.875,
+  "duration": "PT6S"
+ },
+ {
+  "file": "case-anika-dev-save-the-date",
+  "slug": "anika-dev-save-the-date-film",
+  "category": "ai-video-generator",
+  "poster": "/images/case-anika-dev-save-the-date-poster.webp",
+  "mp4": "/images/case-anika-dev-save-the-date.mp4?v=4.29",
+  "webm": "/images/case-anika-dev-save-the-date.webm?v=4.29",
+  "aria": "Anika &amp; Dev — pre-wedding AI engagement save-the-date film, South Asian couple in blush pink lehenga and cream sherwani on a flower-decorated swing in a Mumbai garden",
+  "width": "1376",
+  "height": "768",
+  "meta_key": "gallery.span_text.ai_film.33171967",
+  "meta_text": "AI Film",
+  "h3_key": "gallery.h3_text.anika_dev_pre_wedding_ai_engagement_film.13106713",
+  "h3_text": "Anika & Dev — Pre-Wedding AI Engagement Film",
+  "loc_key": "gallery.p_text.mumbai_india_march_2024.38149702",
+  "loc_text": "Mumbai, India · March 2024",
+  "desc_key": "gallery.p_text.20_phone_photos_from_their_engagement_ce.12028230",
+  "desc_text": "20 phone photos from their engagement ceremony, plus 15 family wedding photos, became a 2-minute pre-wedding film. Used as the save-the-date video sent to 300 guests.",
+  "bq_key": "gallery.blockquote_text.guests_thought_we_hired_a_bollywood_stu.79515002",
+  "bq_text": "“Guests thought we hired a Bollywood studio. The film was that good.”",
+  "cw": {
+   "@type": "CreativeWork",
+   "@id": "https://weddingai.video/gallery/#case-10",
+   "name": "Anika & Dev — Pre-Wedding AI Engagement Film",
+   "description": "20 phone photos from their engagement ceremony, plus 15 family wedding photos, became a 2-minute pre-wedding film. Used as the save-the-date video sent to 300 guests.",
+   "url": "https://weddingai.video/gallery/#case-10",
+   "dateCreated": "2024-03-01",
+   "inLanguage": "en",
+   "isPartOf": {
+    "@type": "CollectionPage",
+    "@id": "https://weddingai.video/gallery/",
+    "name": "WeddingAI.video Gallery"
+   },
+   "about": {
+    "@type": "Service",
+    "@id": "https://weddingai.video/#service-personalization-ai-video-generator",
+    "name": "AI Wedding Video Generator",
+    "url": "https://weddingai.video/services/personalization/ai-video-generator/",
+    "provider": {
+     "@id": "https://weddingai.video/#organization"
+    }
+   },
+   "contentLocation": {
+    "@type": "Place",
+    "name": "Mumbai, India"
+   },
+   "creator": {
+    "@id": "https://weddingai.video/#organization"
+   },
+   "provider": {
+    "@id": "https://weddingai.video/#organization"
+   },
+   "thumbnail": {
+    "@type": "ImageObject",
+    "url": "https://weddingai.video/images/case-anika-dev-save-the-date-poster.webp",
+    "width": 1376,
+    "height": 768,
+    "contentUrl": "https://weddingai.video/images/case-anika-dev-save-the-date-poster.webp"
+   },
+   "video": {
+    "@type": "VideoObject",
+    "name": "Anika & Dev — Pre-Wedding AI Engagement Film",
+    "description": "20 phone photos from their engagement ceremony, plus 15 family wedding photos, became a 2-minute pre-wedding film. Used as the save-the-date video sent to 300 guests.",
+    "thumbnailUrl": "https://weddingai.video/images/case-anika-dev-save-the-date-poster.webp",
+    "contentUrl": "https://weddingai.video/images/case-anika-dev-save-the-date.mp4?v=4.29",
+    "encodingFormat": "video/mp4",
+    "width": 1376,
+    "height": 768,
+    "uploadDate": "2024-03-01",
+    "inLanguage": "en",
+    "isAccessibleForFree": true
+   }
+  },
+  "name": "Anika & Dev — Pre-Wedding AI Engagement Film",
+  "description": "20 phone photos from their engagement ceremony, plus 15 family wedding photos, became a 2-minute pre-wedding film. Used as the save-the-date video sent to 300 guests.",
+  "place": "Mumbai, India",
+  "service_name": "AI Wedding Video Generator",
+  "service_url": "https://weddingai.video/services/personalization/ai-video-generator/",
+  "service_id": "https://weddingai.video/#service-personalization-ai-video-generator",
+  "upload_date": "2024-03-01",
+  "duration_seconds": 5.875,
+  "duration": "PT6S"
+ },
+ {
+  "file": "case-1987-vhs-restoration",
+  "slug": "daniel-hannah-vhs-restoration",
+  "category": "ai-video-generator",
+  "poster": "/images/case-1987-vhs-restoration-poster.webp",
+  "mp4": "/images/case-1987-vhs-restoration.mp4",
+  "webm": "/images/case-1987-vhs-restoration.webm",
+  "aria": "1987 wedding video — VHS to 4K restoration, before and after",
+  "width": "1280",
+  "height": "720",
+  "meta_key": "gallery.span_text.ai_film.33171967",
+  "meta_text": "AI Film",
+  "h3_key": "gallery.h3_text.tom_hannah_100_family_photos_5_minute_an.85663996",
+  "h3_text": "Daniel & Hannah — 100 Family Photos, 5-Minute Anniversary Film",
+  "loc_key": "gallery.p_text.london_uk_june_2024.78059467",
+  "loc_text": "London, UK · June 2024",
+  "desc_key": "gallery.p_text.for_their_50th_wedding_anniversary_we_co.88058452",
+  "desc_text": "For their 50th wedding anniversary, we compiled 100 family photos spanning 5 decades into a 5-minute AI-generated film. Three generations watched together.",
+  "bq_key": "gallery.blockquote_text.our_grandchildren_saw_their_great_grand.60683175",
+  "bq_text": "“Our grandchildren saw their great-grandparents for the first time. It was magic.”",
+  "cw": {
+   "@type": "CreativeWork",
+   "@id": "https://weddingai.video/gallery/#case-11",
+   "name": "Daniel & Hannah — 100 Family Photos, 5-Minute Anniversary Film",
+   "description": "For their 50th wedding anniversary, we compiled 100 family photos spanning 5 decades into a 5-minute AI-generated film. Three generations watched together.",
+   "url": "https://weddingai.video/gallery/#case-11",
+   "dateCreated": "2024-06-01",
+   "inLanguage": "en",
+   "isPartOf": {
+    "@type": "CollectionPage",
+    "@id": "https://weddingai.video/gallery/",
+    "name": "WeddingAI.video Gallery"
+   },
+   "about": {
+    "@type": "Service",
+    "@id": "https://weddingai.video/#service-personalization-ai-video-generator",
+    "name": "AI Wedding Video Generator",
+    "url": "https://weddingai.video/services/personalization/ai-video-generator/",
+    "provider": {
+     "@id": "https://weddingai.video/#organization"
+    }
+   },
+   "contentLocation": {
+    "@type": "Place",
+    "name": "London, UK"
+   },
+   "creator": {
+    "@id": "https://weddingai.video/#organization"
+   },
+   "provider": {
+    "@id": "https://weddingai.video/#organization"
+   },
+   "thumbnail": {
+    "@type": "ImageObject",
+    "url": "https://weddingai.video/images/case-1987-vhs-restoration-poster.webp",
+    "width": 1280,
+    "height": 720,
+    "contentUrl": "https://weddingai.video/images/case-1987-vhs-restoration-poster.webp"
+   },
+   "video": {
+    "@type": "VideoObject",
+    "name": "Daniel & Hannah — 100 Family Photos, 5-Minute Anniversary Film",
+    "description": "For their 50th wedding anniversary, we compiled 100 family photos spanning 5 decades into a 5-minute AI-generated film. Three generations watched together.",
+    "thumbnailUrl": "https://weddingai.video/images/case-1987-vhs-restoration-poster.webp",
+    "contentUrl": "https://weddingai.video/images/case-1987-vhs-restoration.mp4",
+    "encodingFormat": "video/mp4",
+    "width": 1280,
+    "height": 720,
+    "uploadDate": "2024-06-01",
+    "inLanguage": "en",
+    "isAccessibleForFree": true
+   }
+  },
+  "name": "Daniel & Hannah — 100 Family Photos, 5-Minute Anniversary Film",
+  "description": "For their 50th wedding anniversary, we compiled 100 family photos spanning 5 decades into a 5-minute AI-generated film. Three generations watched together.",
+  "place": "London, UK",
+  "service_name": "AI Wedding Video Generator",
+  "service_url": "https://weddingai.video/services/personalization/ai-video-generator/",
+  "service_id": "https://weddingai.video/#service-personalization-ai-video-generator",
+  "upload_date": "2024-06-01",
+  "duration_seconds": 5.875,
+  "duration": "PT6S"
+ },
+ {
+  "file": "case-maria-david-sunset-trailer",
+  "slug": "maria-david-sunset-wedding-trailer",
+  "category": "wedding-trailer",
+  "poster": "/images/case-maria-david-sunset-trailer-poster.webp",
+  "mp4": "/images/case-maria-david-sunset-trailer.mp4?v=4.29",
+  "webm": "/images/case-maria-david-sunset-trailer.webm?v=4.29",
+  "aria": "Maria &amp; David — 3-minute cinematic wedding trailer at golden hour sunset, Napa Valley vineyards, Hollywood-style color grading and slow motion",
+  "width": "1376",
+  "height": "768",
+  "meta_key": "404.a_text.wedding_trailer.04692297",
+  "meta_text": "Wedding Trailer",
+  "h3_key": "gallery.h3_text.maria_david_3_minute_sunset_trailer_50k.99458196",
+  "h3_text": "Maria & David — 3-Minute Sunset Trailer, 50K Views",
+  "loc_key": "gallery.p_text.napa_valley_ca_june_2024.93977119",
+  "loc_text": "Napa Valley, CA · June 2024",
+  "desc_key": "gallery.p_text.3_minute_cinematic_trailer_with_hollywoo.18710783",
+  "desc_text": "3-minute cinematic trailer with Hollywood-style color grading, slow motion, and licensed music. Shared on Instagram, hit 50K views in a week.",
+  "bq_key": "gallery.blockquote_text.strangers_dm_d_us_saying_they_cried_wat.09677323",
+  "bq_text": "“Strangers DM'd us saying they cried watching our trailer. We did too.”",
+  "cw": {
+   "@type": "CreativeWork",
+   "@id": "https://weddingai.video/gallery/#case-12",
+   "name": "Maria & David — 3-Minute Sunset Trailer, 50K Views",
+   "description": "3-minute cinematic trailer with Hollywood-style color grading, slow motion, and licensed music. Shared on Instagram, hit 50K views in a week.",
+   "url": "https://weddingai.video/gallery/#case-12",
+   "dateCreated": "2024-06-01",
+   "inLanguage": "en",
+   "isPartOf": {
+    "@type": "CollectionPage",
+    "@id": "https://weddingai.video/gallery/",
+    "name": "WeddingAI.video Gallery"
+   },
+   "about": {
+    "@type": "Service",
+    "@id": "https://weddingai.video/#service-personalization-wedding-trailer",
+    "name": "Cinematic Wedding Trailer",
+    "url": "https://weddingai.video/services/personalization/wedding-trailer/",
+    "provider": {
+     "@id": "https://weddingai.video/#organization"
+    }
+   },
+   "contentLocation": {
+    "@type": "Place",
+    "name": "Napa Valley, CA"
+   },
+   "creator": {
+    "@id": "https://weddingai.video/#organization"
+   },
+   "provider": {
+    "@id": "https://weddingai.video/#organization"
+   },
+   "thumbnail": {
+    "@type": "ImageObject",
+    "url": "https://weddingai.video/images/case-maria-david-sunset-trailer-poster.webp",
+    "width": 1376,
+    "height": 768,
+    "contentUrl": "https://weddingai.video/images/case-maria-david-sunset-trailer-poster.webp"
+   },
+   "video": {
+    "@type": "VideoObject",
+    "name": "Maria & David — 3-Minute Sunset Trailer, 50K Views",
+    "description": "3-minute cinematic trailer with Hollywood-style color grading, slow motion, and licensed music. Shared on Instagram, hit 50K views in a week.",
+    "thumbnailUrl": "https://weddingai.video/images/case-maria-david-sunset-trailer-poster.webp",
+    "contentUrl": "https://weddingai.video/images/case-maria-david-sunset-trailer.mp4?v=4.29",
+    "encodingFormat": "video/mp4",
+    "width": 1376,
+    "height": 768,
+    "uploadDate": "2024-06-01",
+    "inLanguage": "en",
+    "isAccessibleForFree": true
+   }
+  },
+  "name": "Maria & David — 3-Minute Sunset Trailer, 50K Views",
+  "description": "3-minute cinematic trailer with Hollywood-style color grading, slow motion, and licensed music. Shared on Instagram, hit 50K views in a week.",
+  "place": "Napa Valley, CA",
+  "service_name": "Cinematic Wedding Trailer",
+  "service_url": "https://weddingai.video/services/personalization/wedding-trailer/",
+  "service_id": "https://weddingai.video/#service-personalization-wedding-trailer",
+  "upload_date": "2024-06-01",
+  "duration_seconds": 5.875,
+  "duration": "PT6S"
+ },
+ {
+  "file": "case-kim-family-5-format-social",
+  "slug": "kim-family-social-media-pack",
+  "category": "wedding-trailer",
+  "poster": "/images/case-kim-family-5-format-social-poster.webp",
+  "mp4": "/images/case-kim-family-5-format-social.mp4?v=4.29",
+  "webm": "/images/case-kim-family-5-format-social.webm?v=4.29",
+  "aria": "The Kim Family — Seoul wedding trailer that was reformatted into 5 social media cuts (16:9 YouTube, 9:16 TikTok, 1:1 Instagram, 9:16 Stories, 4:5 Feed)",
+  "width": "1376",
+  "height": "768",
+  "meta_key": "404.a_text.wedding_trailer.04692297",
+  "meta_text": "Wedding Trailer",
+  "h3_key": "gallery.h3_text.the_kim_family_5_format_social_media_pac.82007991",
+  "h3_text": "The Kim Family — 5-Format Social Media Pack",
+  "loc_key": "gallery.p_text.seoul_south_korea_october_2024.71464147",
+  "loc_text": "Seoul, South Korea · October 2024",
+  "desc_key": "gallery.p_text.one_source_video_five_formats_16_9_youtu.11424460",
+  "desc_text": "One source video, five formats: 16:9 YouTube, 9:16 TikTok, 1:1 Instagram, 9:16 Stories, 4:5 Feed. All in 48 hours, all hit 100K+ views across platforms.",
+  "bq_key": "gallery.blockquote_text.the_vertical_tiktok_version_got_picked.64293838",
+  "bq_text": "“The vertical TikTok version got picked up by a wedding influencer. 2M views.”",
+  "cw": {
+   "@type": "CreativeWork",
+   "@id": "https://weddingai.video/gallery/#case-13",
+   "name": "The Kim Family — 5-Format Social Media Pack",
+   "description": "One source video, five formats: 16:9 YouTube, 9:16 TikTok, 1:1 Instagram, 9:16 Stories, 4:5 Feed. All in 48 hours, all hit 100K+ views across platforms.",
+   "url": "https://weddingai.video/gallery/#case-13",
+   "dateCreated": "2024-10-01",
+   "inLanguage": "en",
+   "isPartOf": {
+    "@type": "CollectionPage",
+    "@id": "https://weddingai.video/gallery/",
+    "name": "WeddingAI.video Gallery"
+   },
+   "about": {
+    "@type": "Service",
+    "@id": "https://weddingai.video/#service-personalization-wedding-trailer",
+    "name": "Cinematic Wedding Trailer",
+    "url": "https://weddingai.video/services/personalization/wedding-trailer/",
+    "provider": {
+     "@id": "https://weddingai.video/#organization"
+    }
+   },
+   "contentLocation": {
+    "@type": "Place",
+    "name": "Seoul, South Korea"
+   },
+   "creator": {
+    "@id": "https://weddingai.video/#organization"
+   },
+   "provider": {
+    "@id": "https://weddingai.video/#organization"
+   },
+   "thumbnail": {
+    "@type": "ImageObject",
+    "url": "https://weddingai.video/images/case-kim-family-5-format-social-poster.webp",
+    "width": 1376,
+    "height": 768,
+    "contentUrl": "https://weddingai.video/images/case-kim-family-5-format-social-poster.webp"
+   },
+   "video": {
+    "@type": "VideoObject",
+    "name": "The Kim Family — 5-Format Social Media Pack",
+    "description": "One source video, five formats: 16:9 YouTube, 9:16 TikTok, 1:1 Instagram, 9:16 Stories, 4:5 Feed. All in 48 hours, all hit 100K+ views across platforms.",
+    "thumbnailUrl": "https://weddingai.video/images/case-kim-family-5-format-social-poster.webp",
+    "contentUrl": "https://weddingai.video/images/case-kim-family-5-format-social.mp4?v=4.29",
+    "encodingFormat": "video/mp4",
+    "width": 1376,
+    "height": 768,
+    "uploadDate": "2024-10-01",
+    "inLanguage": "en",
+    "isAccessibleForFree": true
+   }
+  },
+  "name": "The Kim Family — 5-Format Social Media Pack",
+  "description": "One source video, five formats: 16:9 YouTube, 9:16 TikTok, 1:1 Instagram, 9:16 Stories, 4:5 Feed. All in 48 hours, all hit 100K+ views across platforms.",
+  "place": "Seoul, South Korea",
+  "service_name": "Cinematic Wedding Trailer",
+  "service_url": "https://weddingai.video/services/personalization/wedding-trailer/",
+  "service_id": "https://weddingai.video/#service-personalization-wedding-trailer",
+  "upload_date": "2024-10-01",
+  "duration_seconds": 7.072,
+  "duration": "PT7S"
+ },
+ {
+  "file": "case-isabella-marcus-tuscan-4k-trailer",
+  "slug": "isabella-marcus-tuscan-4k-trailer",
+  "category": "wedding-trailer",
+  "poster": "/images/case-isabella-marcus-tuscan-4k-trailer-poster.webp",
+  "mp4": "/images/case-isabella-marcus-tuscan-4k-trailer.mp4?v=4.29",
+  "webm": "/images/case-isabella-marcus-tuscan-4k-trailer.webm?v=4.29",
+  "aria": "Isabella &amp; Marcus — Tuscan countryside 4K anamorphic wedding trailer with drone shots of the villa, golden-hour couple portraits, and an emotional first-look moment",
+  "width": "1376",
+  "height": "768",
+  "meta_key": "404.a_text.wedding_trailer.04692297",
+  "meta_text": "Wedding Trailer",
+  "h3_key": "gallery.h3_text.isabella_marcus_tuscan_countryside_4k_tr.07593649",
+  "h3_text": "Isabella & Marcus — Tuscan Countryside 4K Trailer",
+  "loc_key": "gallery.p_text.tuscany_italy_september_2024.64111581",
+  "loc_text": "Tuscany, Italy · September 2024",
+  "desc_key": "gallery.p_text.drone_shots_of_the_villa_golden_hour_cou.96656160",
+  "desc_text": "Drone shots of the villa, golden-hour couple portraits, and an emotional first-look moment — all in a 4-minute anamorphic-style 4K trailer. Played at the rehearsal dinner.",
+  "bq_key": "gallery.blockquote_text.felt_like_a_hollywood_premiere_in_the_m.05758818",
+  "bq_text": "“Felt like a Hollywood premiere in the middle of vineyards. Magical.”",
+  "cw": {
+   "@type": "CreativeWork",
+   "@id": "https://weddingai.video/gallery/#case-14",
+   "name": "Isabella & Marcus — Tuscan Countryside 4K Trailer",
+   "description": "Drone shots of the villa, golden-hour couple portraits, and an emotional first-look moment — all in a 4-minute anamorphic-style 4K trailer. Played at the rehearsal dinner.",
+   "url": "https://weddingai.video/gallery/#case-14",
+   "dateCreated": "2024-09-01",
+   "inLanguage": "en",
+   "isPartOf": {
+    "@type": "CollectionPage",
+    "@id": "https://weddingai.video/gallery/",
+    "name": "WeddingAI.video Gallery"
+   },
+   "about": {
+    "@type": "Service",
+    "@id": "https://weddingai.video/#service-personalization-wedding-trailer",
+    "name": "Cinematic Wedding Trailer",
+    "url": "https://weddingai.video/services/personalization/wedding-trailer/",
+    "provider": {
+     "@id": "https://weddingai.video/#organization"
+    }
+   },
+   "contentLocation": {
+    "@type": "Place",
+    "name": "Tuscany, Italy"
+   },
+   "creator": {
+    "@id": "https://weddingai.video/#organization"
+   },
+   "provider": {
+    "@id": "https://weddingai.video/#organization"
+   },
+   "thumbnail": {
+    "@type": "ImageObject",
+    "url": "https://weddingai.video/images/case-isabella-marcus-tuscan-4k-trailer-poster.webp",
+    "width": 1376,
+    "height": 768,
+    "contentUrl": "https://weddingai.video/images/case-isabella-marcus-tuscan-4k-trailer-poster.webp"
+   },
+   "video": {
+    "@type": "VideoObject",
+    "name": "Isabella & Marcus — Tuscan Countryside 4K Trailer",
+    "description": "Drone shots of the villa, golden-hour couple portraits, and an emotional first-look moment — all in a 4-minute anamorphic-style 4K trailer. Played at the rehearsal dinner.",
+    "thumbnailUrl": "https://weddingai.video/images/case-isabella-marcus-tuscan-4k-trailer-poster.webp",
+    "contentUrl": "https://weddingai.video/images/case-isabella-marcus-tuscan-4k-trailer.mp4?v=4.29",
+    "encodingFormat": "video/mp4",
+    "width": 1376,
+    "height": 768,
+    "uploadDate": "2024-09-01",
+    "inLanguage": "en",
+    "isAccessibleForFree": true
+   }
+  },
+  "name": "Isabella & Marcus — Tuscan Countryside 4K Trailer",
+  "description": "Drone shots of the villa, golden-hour couple portraits, and an emotional first-look moment — all in a 4-minute anamorphic-style 4K trailer. Played at the rehearsal dinner.",
+  "place": "Tuscany, Italy",
+  "service_name": "Cinematic Wedding Trailer",
+  "service_url": "https://weddingai.video/services/personalization/wedding-trailer/",
+  "service_id": "https://weddingai.video/#service-personalization-wedding-trailer",
+  "upload_date": "2024-09-01",
+  "duration_seconds": 8.064,
+  "duration": "PT8S"
+ },
+ {
+  "file": "case-pet-wedding",
+  "slug": "bella-max-pet-wedding-film",
+  "category": "pet-wedding",
+  "poster": "/images/case-pet-wedding-poster-640.webp",
+  "mp4": "/images/case-pet-wedding.mp4",
+  "webm": "/images/case-pet-wedding.webm",
+  "aria": "Bella and Max — golden retriever pet wedding ceremony",
+  "width": "1280",
+  "height": "720",
+  "meta_key": "404.a_text.pet_wedding.23911820",
+  "meta_text": "Pet Wedding",
+  "h3_key": "gallery.h3_text.bella_max_golden_retriever_anniversary_f.52684728",
+  "h3_text": "Bella & Max — Golden Retriever Anniversary Film",
+  "loc_key": "gallery.p_text.seattle_wa_june_2024.83826316",
+  "loc_text": "Seattle, WA · June 2024",
+  "desc_key": "gallery.p_text.two_golden_retrievers_married_in_an_anni.63191668",
+  "desc_text": "Two golden retrievers 'married' in an anniversary special video. The family watched it 100+ times, sent it to every relative, and made it their Christmas card.",
+  "bq_key": "gallery.blockquote_text.we_ve_watched_it_more_than_our_actual_w.55709805",
+  "bq_text": "“We've watched it more than our actual wedding video. And we loved that one.”",
+  "cw": {
+   "@type": "CreativeWork",
+   "@id": "https://weddingai.video/gallery/#case-15",
+   "name": "Bella & Max — Golden Retriever Anniversary Film",
+   "description": "Two golden retrievers 'married' in an anniversary special video. The family watched it 100+ times, sent it to every relative, and made it their Christmas card.",
+   "url": "https://weddingai.video/gallery/#case-15",
+   "dateCreated": "2024-06-01",
+   "inLanguage": "en",
+   "isPartOf": {
+    "@type": "CollectionPage",
+    "@id": "https://weddingai.video/gallery/",
+    "name": "WeddingAI.video Gallery"
+   },
+   "about": {
+    "@type": "Service",
+    "@id": "https://weddingai.video/#service-personalization-pet-wedding",
+    "name": "Pet Wedding Video",
+    "url": "https://weddingai.video/services/personalization/pet-wedding/",
+    "provider": {
+     "@id": "https://weddingai.video/#organization"
+    }
+   },
+   "contentLocation": {
+    "@type": "Place",
+    "name": "Seattle, WA"
+   },
+   "creator": {
+    "@id": "https://weddingai.video/#organization"
+   },
+   "provider": {
+    "@id": "https://weddingai.video/#organization"
+   },
+   "thumbnail": {
+    "@type": "ImageObject",
+    "url": "https://weddingai.video/images/case-pet-wedding-poster-640.webp",
+    "width": 1280,
+    "height": 720,
+    "contentUrl": "https://weddingai.video/images/case-pet-wedding-poster-640.webp"
+   },
+   "video": {
+    "@type": "VideoObject",
+    "name": "Bella & Max — Golden Retriever Anniversary Film",
+    "description": "Two golden retrievers 'married' in an anniversary special video. The family watched it 100+ times, sent it to every relative, and made it their Christmas card.",
+    "thumbnailUrl": "https://weddingai.video/images/case-pet-wedding-poster-640.webp",
+    "contentUrl": "https://weddingai.video/images/case-pet-wedding.mp4",
+    "encodingFormat": "video/mp4",
+    "width": 1280,
+    "height": 720,
+    "uploadDate": "2024-06-01",
+    "inLanguage": "en",
+    "isAccessibleForFree": true
+   }
+  },
+  "name": "Bella & Max — Golden Retriever Anniversary Film",
+  "description": "Two golden retrievers 'married' in an anniversary special video. The family watched it 100+ times, sent it to every relative, and made it their Christmas card.",
+  "place": "Seattle, WA",
+  "service_name": "Pet Wedding Video",
+  "service_url": "https://weddingai.video/services/personalization/pet-wedding/",
+  "service_id": "https://weddingai.video/#service-personalization-pet-wedding",
+  "upload_date": "2024-06-01",
+  "duration_seconds": 5.875,
+  "duration": "PT6S"
+ },
+ {
+  "file": "case-park-family-cat-save-date",
+  "slug": "park-family-cat-save-the-date",
+  "category": "pet-wedding",
+  "poster": "/images/case-park-family-cat-save-date-poster.webp",
+  "mp4": "/images/case-park-family-cat-save-date.mp4?v=4.29",
+  "webm": "/images/case-park-family-cat-save-date.webm?v=4.29",
+  "aria": "The Park Family — Seattle cat 'Save the Date' video made from 12 cat photos, starring their cat in a charming 30-second announcement",
+  "width": "1376",
+  "height": "768",
+  "meta_key": "404.a_text.pet_wedding.23911820",
+  "meta_text": "Pet Wedding",
+  "h3_key": "gallery.h3_text.the_park_family_cat_save_the_date.54848535",
+  "h3_text": "The Park Family — Cat Save-the-Date",
+  "loc_key": "gallery.p_text.seattle_wa_april_2024.14579978",
+  "loc_text": "Seattle, WA · April 2024",
+  "desc_key": "gallery.p_text.sent_us_12_cat_photos_got_back_a_30_seco.25141991",
+  "desc_text": "Sent us 12 cat photos. Got back a 30-second 'Save the Date' video starring their cat in a tuxedo. The save-the-date mailers went out with QR codes to the video.",
+  "bq_key": "gallery.blockquote_text.our_guests_actually_scanned_the_qr_code.69890148",
+  "bq_text": "“Our guests actually scanned the QR code. The cat got more RSVPs than us.”",
+  "cw": {
+   "@type": "CreativeWork",
+   "@id": "https://weddingai.video/gallery/#case-16",
+   "name": "The Park Family — Cat Save-the-Date",
+   "description": "Sent us 12 cat photos. Got back a 30-second 'Save the Date' video starring their cat in a tuxedo. The save-the-date mailers went out with QR codes to the video.",
+   "url": "https://weddingai.video/gallery/#case-16",
+   "dateCreated": "2024-04-01",
+   "inLanguage": "en",
+   "isPartOf": {
+    "@type": "CollectionPage",
+    "@id": "https://weddingai.video/gallery/",
+    "name": "WeddingAI.video Gallery"
+   },
+   "about": {
+    "@type": "Service",
+    "@id": "https://weddingai.video/#service-personalization-pet-wedding",
+    "name": "Pet Wedding Video",
+    "url": "https://weddingai.video/services/personalization/pet-wedding/",
+    "provider": {
+     "@id": "https://weddingai.video/#organization"
+    }
+   },
+   "contentLocation": {
+    "@type": "Place",
+    "name": "Seattle, WA"
+   },
+   "creator": {
+    "@id": "https://weddingai.video/#organization"
+   },
+   "provider": {
+    "@id": "https://weddingai.video/#organization"
+   },
+   "thumbnail": {
+    "@type": "ImageObject",
+    "url": "https://weddingai.video/images/case-park-family-cat-save-date-poster.webp",
+    "width": 1376,
+    "height": 768,
+    "contentUrl": "https://weddingai.video/images/case-park-family-cat-save-date-poster.webp"
+   },
+   "video": {
+    "@type": "VideoObject",
+    "name": "The Park Family — Cat Save-the-Date",
+    "description": "Sent us 12 cat photos. Got back a 30-second 'Save the Date' video starring their cat in a tuxedo. The save-the-date mailers went out with QR codes to the video.",
+    "thumbnailUrl": "https://weddingai.video/images/case-park-family-cat-save-date-poster.webp",
+    "contentUrl": "https://weddingai.video/images/case-park-family-cat-save-date.mp4?v=4.29",
+    "encodingFormat": "video/mp4",
+    "width": 1376,
+    "height": 768,
+    "uploadDate": "2024-04-01",
+    "inLanguage": "en",
+    "isAccessibleForFree": true
+   }
+  },
+  "name": "The Park Family — Cat Save-the-Date",
+  "description": "Sent us 12 cat photos. Got back a 30-second 'Save the Date' video starring their cat in a tuxedo. The save-the-date mailers went out with QR codes to the video.",
+  "place": "Seattle, WA",
+  "service_name": "Pet Wedding Video",
+  "service_url": "https://weddingai.video/services/personalization/pet-wedding/",
+  "service_id": "https://weddingai.video/#service-personalization-pet-wedding",
+  "upload_date": "2024-04-01",
+  "duration_seconds": 5.056,
+  "duration": "PT5S"
+ },
+ {
+  "file": "case-whiskers-mittens-proposal",
+  "slug": "whiskers-mittens-cat-proposal",
+  "category": "pet-wedding",
+  "poster": "/images/case-whiskers-mittens-proposal-poster.webp",
+  "mp4": "/images/case-whiskers-mittens-proposal.mp4?v=4.29",
+  "webm": "/images/case-whiskers-mittens-proposal.webm?v=4.29",
+  "aria": "Whiskers & Mittens — two cats as ring bearer and witness in a charming engagement story, the human couple announced their real engagement with this video",
+  "width": "1376",
+  "height": "768",
+  "meta_key": "404.a_text.pet_wedding.23911820",
+  "meta_text": "Pet Wedding",
+  "h3_key": "gallery.h3_text.whiskers_mittens_two_cats_proposal_story.64810425",
+  "h3_text": "Whiskers & Mittens — Two Cats Proposal Story",
+  "loc_key": "gallery.p_text.london_uk_november_2024.05118000",
+  "loc_text": "London, UK · November 2024",
+  "desc_key": "gallery.p_text.engagement_video_starring_two_cats_as_th.69678219",
+  "desc_text": "Engagement video starring two cats as the ring bearer and witness. The human couple used it to announce their real engagement on Instagram.",
+  "bq_key": "gallery.blockquote_text.our_cats_got_engaged_before_we_did_we_r.16132904",
+  "bq_text": "“Our cats got engaged before we did. We're still catching up.”",
+  "cw": {
+   "@type": "CreativeWork",
+   "@id": "https://weddingai.video/gallery/#case-17",
+   "name": "Whiskers & Mittens — Two Cats Proposal Story",
+   "description": "Engagement video starring two cats as the ring bearer and witness. The human couple used it to announce their real engagement on Instagram.",
+   "url": "https://weddingai.video/gallery/#case-17",
+   "dateCreated": "2024-11-01",
+   "inLanguage": "en",
+   "isPartOf": {
+    "@type": "CollectionPage",
+    "@id": "https://weddingai.video/gallery/",
+    "name": "WeddingAI.video Gallery"
+   },
+   "about": {
+    "@type": "Service",
+    "@id": "https://weddingai.video/#service-personalization-pet-wedding",
+    "name": "Pet Wedding Video",
+    "url": "https://weddingai.video/services/personalization/pet-wedding/",
+    "provider": {
+     "@id": "https://weddingai.video/#organization"
+    }
+   },
+   "contentLocation": {
+    "@type": "Place",
+    "name": "London, UK"
+   },
+   "creator": {
+    "@id": "https://weddingai.video/#organization"
+   },
+   "provider": {
+    "@id": "https://weddingai.video/#organization"
+   },
+   "thumbnail": {
+    "@type": "ImageObject",
+    "url": "https://weddingai.video/images/case-whiskers-mittens-proposal-poster.webp",
+    "width": 1376,
+    "height": 768,
+    "contentUrl": "https://weddingai.video/images/case-whiskers-mittens-proposal-poster.webp"
+   },
+   "video": {
+    "@type": "VideoObject",
+    "name": "Whiskers & Mittens — Two Cats Proposal Story",
+    "description": "Engagement video starring two cats as the ring bearer and witness. The human couple used it to announce their real engagement on Instagram.",
+    "thumbnailUrl": "https://weddingai.video/images/case-whiskers-mittens-proposal-poster.webp",
+    "contentUrl": "https://weddingai.video/images/case-whiskers-mittens-proposal.mp4?v=4.29",
+    "encodingFormat": "video/mp4",
+    "width": 1376,
+    "height": 768,
+    "uploadDate": "2024-11-01",
+    "inLanguage": "en",
+    "isAccessibleForFree": true
+   }
+  },
+  "name": "Whiskers & Mittens — Two Cats Proposal Story",
+  "description": "Engagement video starring two cats as the ring bearer and witness. The human couple used it to announce their real engagement on Instagram.",
+  "place": "London, UK",
+  "service_name": "Pet Wedding Video",
+  "service_url": "https://weddingai.video/services/personalization/pet-wedding/",
+  "service_id": "https://weddingai.video/#service-personalization-pet-wedding",
+  "upload_date": "2024-11-01",
+  "duration_seconds": 6.08,
+  "duration": "PT6S"
+ },
+ {
+  "file": "case-priya-arjun-hindi-english",
+  "slug": "priya-arjun-hindi-english-wedding-film",
+  "category": "multilingual",
+  "poster": "/images/case-priya-arjun-hindi-english-poster.webp",
+  "mp4": "/images/case-priya-arjun-hindi-english.mp4?v=4.29",
+  "webm": "/images/case-priya-arjun-hindi-english.webm?v=4.29",
+  "aria": "Priya &amp; Arjun — Italian ceremony with Hindu traditions and English vows, subtitled in Hindi and English so family in Mumbai felt fully included",
+  "width": "1376",
+  "height": "768",
+  "meta_key": "404.a_text.multilingual.74639147",
+  "meta_text": "Multilingual",
+  "h3_key": "gallery.h3_text.priya_arjun_hindi_english_wedding_film.33552505",
+  "h3_text": "Priya & Arjun — Hindi + English Wedding Film",
+  "loc_key": "gallery.p_text.london_uk_may_2024.74589768",
+  "loc_text": "London, UK · May 2024",
+  "desc_key": "gallery.p_text.italian_ceremony_hindu_traditions_and_en.92244614",
+  "desc_text": "Italian ceremony, Hindu traditions, and English vows — we subtitled the entire film in both Hindi and English. Family in India felt fully included for the first time.",
+  "bq_key": "gallery.blockquote_text.my_family_in_mumbai_finally_understood.32095240",
+  "bq_text": "“My family in Mumbai finally understood the ceremony. They cried.”",
+  "cw": {
+   "@type": "CreativeWork",
+   "@id": "https://weddingai.video/gallery/#case-18",
+   "name": "Priya & Arjun — Hindi + English Wedding Film",
+   "description": "Italian ceremony, Hindu traditions, and English vows — we subtitled the entire film in both Hindi and English. Family in India felt fully included for the first time.",
+   "url": "https://weddingai.video/gallery/#case-18",
+   "dateCreated": "2024-05-01",
+   "inLanguage": "en",
+   "isPartOf": {
+    "@type": "CollectionPage",
+    "@id": "https://weddingai.video/gallery/",
+    "name": "WeddingAI.video Gallery"
+   },
+   "about": {
+    "@type": "Service",
+    "@id": "https://weddingai.video/#service-personalization-multilingual",
+    "name": "Multilingual Wedding Video",
+    "url": "https://weddingai.video/services/personalization/multilingual/",
+    "provider": {
+     "@id": "https://weddingai.video/#organization"
+    }
+   },
+   "contentLocation": {
+    "@type": "Place",
+    "name": "London, UK"
+   },
+   "creator": {
+    "@id": "https://weddingai.video/#organization"
+   },
+   "provider": {
+    "@id": "https://weddingai.video/#organization"
+   },
+   "thumbnail": {
+    "@type": "ImageObject",
+    "url": "https://weddingai.video/images/case-priya-arjun-hindi-english-poster.webp",
+    "width": 1376,
+    "height": 768,
+    "contentUrl": "https://weddingai.video/images/case-priya-arjun-hindi-english-poster.webp"
+   },
+   "video": {
+    "@type": "VideoObject",
+    "name": "Priya & Arjun — Hindi + English Wedding Film",
+    "description": "Italian ceremony, Hindu traditions, and English vows — we subtitled the entire film in both Hindi and English. Family in India felt fully included for the first time.",
+    "thumbnailUrl": "https://weddingai.video/images/case-priya-arjun-hindi-english-poster.webp",
+    "contentUrl": "https://weddingai.video/images/case-priya-arjun-hindi-english.mp4?v=4.29",
+    "encodingFormat": "video/mp4",
+    "width": 1376,
+    "height": 768,
+    "uploadDate": "2024-05-01",
+    "inLanguage": "en",
+    "isAccessibleForFree": true
+   }
+  },
+  "name": "Priya & Arjun — Hindi + English Wedding Film",
+  "description": "Italian ceremony, Hindu traditions, and English vows — we subtitled the entire film in both Hindi and English. Family in India felt fully included for the first time.",
+  "place": "London, UK",
+  "service_name": "Multilingual Wedding Video",
+  "service_url": "https://weddingai.video/services/personalization/multilingual/",
+  "service_id": "https://weddingai.video/#service-personalization-multilingual",
+  "upload_date": "2024-05-01",
+  "duration_seconds": 7.072,
+  "duration": "PT7S"
+ },
+ {
+  "file": "case-carlos-sofia-3-language",
+  "slug": "carlos-sofia-three-language-wedding-film",
+  "category": "multilingual",
+  "poster": "/images/case-carlos-sofia-3-language-poster.webp",
+  "mp4": "/images/case-carlos-sofia-3-language.mp4?v=4.29",
+  "webm": "/images/case-carlos-sofia-3-language.webm?v=4.29",
+  "aria": "Carlos &amp; Sofia — Barcelona wedding with Spanish, Catalan, and English speeches, AI voiceover dubbed all three languages with matching accents so the grandma finally heard vows in her native Catalan",
+  "width": "1280",
+  "height": "720",
+  "meta_key": "404.a_text.multilingual.74639147",
+  "meta_text": "Multilingual",
+  "h3_key": "gallery.h3_text.carlos_sofia_3_language_wedding_film.45061198",
+  "h3_text": "Carlos & Sofia — 3-Language Wedding Film",
+  "loc_key": "gallery.p_text.barcelona_spain_july_2024.46325364",
+  "loc_text": "Barcelona, Spain · July 2024",
+  "desc_key": "gallery.p_text.wedding_with_spanish_catalan_and_english.30858126",
+  "desc_text": "Wedding with Spanish, Catalan, and English speeches. AI voiceover dubbed all three languages with matching accents. Grandma finally heard vows in her native Catalan.",
+  "bq_key": "gallery.blockquote_text.abuela_cried_in_catalan_that_s_all_we_n.41275631",
+  "bq_text": "“Abuela cried in Catalan. That's all we needed.”",
+  "cw": {
+   "@type": "CreativeWork",
+   "@id": "https://weddingai.video/gallery/#case-19",
+   "name": "Carlos & Sofia — 3-Language Wedding Film",
+   "description": "Wedding with Spanish, Catalan, and English speeches. AI voiceover dubbed all three languages with matching accents. Grandma finally heard vows in her native Catalan.",
+   "url": "https://weddingai.video/gallery/#case-19",
+   "dateCreated": "2024-07-01",
+   "inLanguage": "en",
+   "isPartOf": {
+    "@type": "CollectionPage",
+    "@id": "https://weddingai.video/gallery/",
+    "name": "WeddingAI.video Gallery"
+   },
+   "about": {
+    "@type": "Service",
+    "@id": "https://weddingai.video/#service-personalization-multilingual",
+    "name": "Multilingual Wedding Video",
+    "url": "https://weddingai.video/services/personalization/multilingual/",
+    "provider": {
+     "@id": "https://weddingai.video/#organization"
+    }
+   },
+   "contentLocation": {
+    "@type": "Place",
+    "name": "Barcelona, Spain"
+   },
+   "creator": {
+    "@id": "https://weddingai.video/#organization"
+   },
+   "provider": {
+    "@id": "https://weddingai.video/#organization"
+   },
+   "thumbnail": {
+    "@type": "ImageObject",
+    "url": "https://weddingai.video/images/case-carlos-sofia-3-language-poster.webp",
+    "width": 1280,
+    "height": 720,
+    "contentUrl": "https://weddingai.video/images/case-carlos-sofia-3-language-poster.webp"
+   },
+   "video": {
+    "@type": "VideoObject",
+    "name": "Carlos & Sofia — 3-Language Wedding Film",
+    "description": "Wedding with Spanish, Catalan, and English speeches. AI voiceover dubbed all three languages with matching accents. Grandma finally heard vows in her native Catalan.",
+    "thumbnailUrl": "https://weddingai.video/images/case-carlos-sofia-3-language-poster.webp",
+    "contentUrl": "https://weddingai.video/images/case-carlos-sofia-3-language.mp4?v=4.29",
+    "encodingFormat": "video/mp4",
+    "width": 1280,
+    "height": 720,
+    "uploadDate": "2024-07-01",
+    "inLanguage": "en",
+    "isAccessibleForFree": true
+   }
+  },
+  "name": "Carlos & Sofia — 3-Language Wedding Film",
+  "description": "Wedding with Spanish, Catalan, and English speeches. AI voiceover dubbed all three languages with matching accents. Grandma finally heard vows in her native Catalan.",
+  "place": "Barcelona, Spain",
+  "service_name": "Multilingual Wedding Video",
+  "service_url": "https://weddingai.video/services/personalization/multilingual/",
+  "service_id": "https://weddingai.video/#service-personalization-multilingual",
+  "upload_date": "2024-07-01",
+  "duration_seconds": 8.064,
+  "duration": "PT8S"
+ },
+ {
+  "file": "case-liu-wang-ghibli-wedding-film",
+  "slug": "liu-wang-ghibli-style-wedding-film",
+  "category": "cartoon-style",
+  "poster": "/images/case-liu-wang-ghibli-wedding-film-poster.webp",
+  "mp4": "/images/case-liu-wang-ghibli-wedding-film.mp4?v=4.29",
+  "webm": "/images/case-liu-wang-ghibli-wedding-film.webm?v=4.29",
+  "aria": "Liu & Wang — Studio Ghibli style watercolor animation of a Chinese couple under a cherry blossom tree with falling petals at sunset",
+  "width": "1376",
+  "height": "768",
+  "meta_key": "404.a_text.cartoon_style.16664616",
+  "meta_text": "Cartoon Style",
+  "h3_key": "gallery.h3_text.liu_wang_studio_ghibli_style_wedding_fil.49163251",
+  "h3_text": "Liu & Wang — Studio Ghibli Style Wedding Film",
+  "loc_key": "gallery.p_text.beijing_china_august_2024.24759758",
+  "loc_text": "Beijing, China · August 2024",
+  "desc_key": "gallery.p_text.real_ceremony_footage_transformed_into_a.11993875",
+  "desc_text": "Real ceremony footage transformed into a Studio Ghibli-style animation. The couple used it as their thank-you card to all 200 guests.",
+  "bq_key": "gallery.blockquote_text.it_looked_like_a_miyazaki_film_we_watch.72679944",
+  "bq_text": "“It looked like a Miyazaki film. We watched it on every anniversary since.”",
+  "cw": {
+   "@type": "CreativeWork",
+   "@id": "https://weddingai.video/gallery/#case-20",
+   "name": "Liu & Wang — Studio Ghibli Style Wedding Film",
+   "description": "Real ceremony footage transformed into a Studio Ghibli-style animation. The couple used it as their thank-you card to all 200 guests.",
+   "url": "https://weddingai.video/gallery/#case-20",
+   "dateCreated": "2024-08-01",
+   "inLanguage": "en",
+   "isPartOf": {
+    "@type": "CollectionPage",
+    "@id": "https://weddingai.video/gallery/",
+    "name": "WeddingAI.video Gallery"
+   },
+   "about": {
+    "@type": "Service",
+    "@id": "https://weddingai.video/#service-personalization-cartoon-style",
+    "name": "Cartoon / Animated Style",
+    "url": "https://weddingai.video/services/personalization/cartoon-style/",
+    "provider": {
+     "@id": "https://weddingai.video/#organization"
+    }
+   },
+   "contentLocation": {
+    "@type": "Place",
+    "name": "Beijing, China"
+   },
+   "creator": {
+    "@id": "https://weddingai.video/#organization"
+   },
+   "provider": {
+    "@id": "https://weddingai.video/#organization"
+   },
+   "thumbnail": {
+    "@type": "ImageObject",
+    "url": "https://weddingai.video/images/case-liu-wang-ghibli-wedding-film-poster.webp",
+    "width": 1376,
+    "height": 768,
+    "contentUrl": "https://weddingai.video/images/case-liu-wang-ghibli-wedding-film-poster.webp"
+   },
+   "video": {
+    "@type": "VideoObject",
+    "name": "Liu & Wang — Studio Ghibli Style Wedding Film",
+    "description": "Real ceremony footage transformed into a Studio Ghibli-style animation. The couple used it as their thank-you card to all 200 guests.",
+    "thumbnailUrl": "https://weddingai.video/images/case-liu-wang-ghibli-wedding-film-poster.webp",
+    "contentUrl": "https://weddingai.video/images/case-liu-wang-ghibli-wedding-film.mp4?v=4.29",
+    "encodingFormat": "video/mp4",
+    "width": 1376,
+    "height": 768,
+    "uploadDate": "2024-08-01",
+    "inLanguage": "en",
+    "isAccessibleForFree": true
+   }
+  },
+  "name": "Liu & Wang — Studio Ghibli Style Wedding Film",
+  "description": "Real ceremony footage transformed into a Studio Ghibli-style animation. The couple used it as their thank-you card to all 200 guests.",
+  "place": "Beijing, China",
+  "service_name": "Cartoon / Animated Style",
+  "service_url": "https://weddingai.video/services/personalization/cartoon-style/",
+  "service_id": "https://weddingai.video/#service-personalization-cartoon-style",
+  "upload_date": "2024-08-01",
+  "duration_seconds": 6.08,
+  "duration": "PT6S"
+ },
+ {
+  "file": "case-patel-pixar-first-look",
+  "slug": "patel-family-pixar-first-look",
+  "category": "cartoon-style",
+  "poster": "/images/case-patel-pixar-first-look-poster.webp",
+  "mp4": "/images/case-patel-pixar-first-look.mp4?v=4.29",
+  "webm": "/images/case-patel-pixar-first-look.webm?v=4.29",
+  "aria": "The Patel Family — Pixar 3D animated first-look reveal in a lantern-lit forest, bride in floral crown and groom in blue suit under paper lanterns",
+  "width": "1376",
+  "height": "768",
+  "meta_key": "404.a_text.cartoon_style.16664616",
+  "meta_text": "Cartoon Style",
+  "h3_key": "gallery.h3_text.the_patel_family_pixar_3d_animation.92989382",
+  "h3_text": "The Patel Family — Pixar 3D Animation",
+  "loc_key": "gallery.p_text.mumbai_india_december_2024.17016717",
+  "loc_text": "Mumbai, India · December 2024",
+  "desc_key": "gallery.p_text.first_look_reveal_moment_rendered_in_pix.34327095",
+  "desc_text": "First-look reveal moment rendered in Pixar 3D style with expressive characters. The couple's kids later adopted the animated versions as their phone wallpapers.",
+  "bq_key": "gallery.blockquote_text.the_kids_say_the_animated_versions_are.62344914",
+  "bq_text": "“The kids say the animated versions are their 'real' aunt and uncle now.”",
+  "cw": {
+   "@type": "CreativeWork",
+   "@id": "https://weddingai.video/gallery/#case-21",
+   "name": "The Patel Family — Pixar 3D Animation",
+   "description": "First-look reveal moment rendered in Pixar 3D style with expressive characters. The couple's kids later adopted the animated versions as their phone wallpapers.",
+   "url": "https://weddingai.video/gallery/#case-21",
+   "dateCreated": "2024-12-01",
+   "inLanguage": "en",
+   "isPartOf": {
+    "@type": "CollectionPage",
+    "@id": "https://weddingai.video/gallery/",
+    "name": "WeddingAI.video Gallery"
+   },
+   "about": {
+    "@type": "Service",
+    "@id": "https://weddingai.video/#service-personalization-cartoon-style",
+    "name": "Cartoon / Animated Style",
+    "url": "https://weddingai.video/services/personalization/cartoon-style/",
+    "provider": {
+     "@id": "https://weddingai.video/#organization"
+    }
+   },
+   "contentLocation": {
+    "@type": "Place",
+    "name": "Mumbai, India"
+   },
+   "creator": {
+    "@id": "https://weddingai.video/#organization"
+   },
+   "provider": {
+    "@id": "https://weddingai.video/#organization"
+   },
+   "thumbnail": {
+    "@type": "ImageObject",
+    "url": "https://weddingai.video/images/case-patel-pixar-first-look-poster.webp",
+    "width": 1376,
+    "height": 768,
+    "contentUrl": "https://weddingai.video/images/case-patel-pixar-first-look-poster.webp"
+   },
+   "video": {
+    "@type": "VideoObject",
+    "name": "The Patel Family — Pixar 3D Animation",
+    "description": "First-look reveal moment rendered in Pixar 3D style with expressive characters. The couple's kids later adopted the animated versions as their phone wallpapers.",
+    "thumbnailUrl": "https://weddingai.video/images/case-patel-pixar-first-look-poster.webp",
+    "contentUrl": "https://weddingai.video/images/case-patel-pixar-first-look.mp4?v=4.29",
+    "encodingFormat": "video/mp4",
+    "width": 1376,
+    "height": 768,
+    "uploadDate": "2024-12-01",
+    "inLanguage": "en",
+    "isAccessibleForFree": true
+   }
+  },
+  "name": "The Patel Family — Pixar 3D Animation",
+  "description": "First-look reveal moment rendered in Pixar 3D style with expressive characters. The couple's kids later adopted the animated versions as their phone wallpapers.",
+  "place": "Mumbai, India",
+  "service_name": "Cartoon / Animated Style",
+  "service_url": "https://weddingai.video/services/personalization/cartoon-style/",
+  "service_id": "https://weddingai.video/#service-personalization-cartoon-style",
+  "upload_date": "2024-12-01",
+  "duration_seconds": 6.08,
+  "duration": "PT6S"
+ },
+ {
+  "file": "case-williams-family-30-gifs-aunt-linda",
+  "slug": "williams-family-wedding-gif-pack",
+  "category": "meme-generator",
+  "poster": "/images/case-williams-family-30-gifs-aunt-linda-poster.webp",
+  "mp4": "/images/case-williams-family-30-gifs-aunt-linda.mp4?v=4.29",
+  "webm": "/images/case-williams-family-30-gifs-aunt-linda.webm?v=4.29",
+  "aria": "The Williams Family — Aunt Linda's shocked cake-cutting face became the family's universal response GIF, reused 50+ times in the group chat",
+  "width": "1376",
+  "height": "768",
+  "meta_key": "gallery.button_text.memes_gifs.63540829",
+  "meta_text": "Memes & GIFs",
+  "h3_key": "gallery.h3_text.the_williams_family_30_gifs_for_group_ch.22514444",
+  "h3_text": "The Williams Family — 30 GIFs for Group Chat",
+  "loc_key": "gallery.p_text.columbus_oh_september_2024.54308434",
+  "loc_text": "Columbus, OH · September 2024",
+  "desc_key": "gallery.p_text.30_wedding_gifs_5_sec_loops_and_10_short.78145376",
+  "desc_text": "30 wedding GIFs (5-sec loops) and 10 short clips for the family group chat. Aunt Linda's shocked cake-cutting face has been reused 50+ times since.",
+  "bq_key": "gallery.blockquote_text.aunt_linda_s_cake_reaction_is_now_our_f.17184386",
+  "bq_text": "“Aunt Linda's cake reaction is now our family's universal response GIF.”",
+  "cw": {
+   "@type": "CreativeWork",
+   "@id": "https://weddingai.video/gallery/#case-22",
+   "name": "The Williams Family — 30 GIFs for Group Chat",
+   "description": "30 wedding GIFs (5-sec loops) and 10 short clips for the family group chat. Aunt Linda's shocked cake-cutting face has been reused 50+ times since.",
+   "url": "https://weddingai.video/gallery/#case-22",
+   "dateCreated": "2024-09-01",
+   "inLanguage": "en",
+   "isPartOf": {
+    "@type": "CollectionPage",
+    "@id": "https://weddingai.video/gallery/",
+    "name": "WeddingAI.video Gallery"
+   },
+   "about": {
+    "@type": "Service",
+    "@id": "https://weddingai.video/#service-personalization-meme-generator",
+    "name": "Wedding GIFs & Memes",
+    "url": "https://weddingai.video/services/personalization/meme-generator/",
+    "provider": {
+     "@id": "https://weddingai.video/#organization"
+    }
+   },
+   "contentLocation": {
+    "@type": "Place",
+    "name": "Columbus, OH"
+   },
+   "creator": {
+    "@id": "https://weddingai.video/#organization"
+   },
+   "provider": {
+    "@id": "https://weddingai.video/#organization"
+   },
+   "thumbnail": {
+    "@type": "ImageObject",
+    "url": "https://weddingai.video/images/case-williams-family-30-gifs-aunt-linda-poster.webp",
+    "width": 1376,
+    "height": 768,
+    "contentUrl": "https://weddingai.video/images/case-williams-family-30-gifs-aunt-linda-poster.webp"
+   },
+   "video": {
+    "@type": "VideoObject",
+    "name": "The Williams Family — 30 GIFs for Group Chat",
+    "description": "30 wedding GIFs (5-sec loops) and 10 short clips for the family group chat. Aunt Linda's shocked cake-cutting face has been reused 50+ times since.",
+    "thumbnailUrl": "https://weddingai.video/images/case-williams-family-30-gifs-aunt-linda-poster.webp",
+    "contentUrl": "https://weddingai.video/images/case-williams-family-30-gifs-aunt-linda.mp4?v=4.29",
+    "encodingFormat": "video/mp4",
+    "width": 1376,
+    "height": 768,
+    "uploadDate": "2024-09-01",
+    "inLanguage": "en",
+    "isAccessibleForFree": true
+   }
+  },
+  "name": "The Williams Family — 30 GIFs for Group Chat",
+  "description": "30 wedding GIFs (5-sec loops) and 10 short clips for the family group chat. Aunt Linda's shocked cake-cutting face has been reused 50+ times since.",
+  "place": "Columbus, OH",
+  "service_name": "Wedding GIFs & Memes",
+  "service_url": "https://weddingai.video/services/personalization/meme-generator/",
+  "service_id": "https://weddingai.video/#service-personalization-meme-generator",
+  "upload_date": "2024-09-01",
+  "duration_seconds": 6.048,
+  "duration": "PT6S"
+ },
+ {
+  "file": "case-jenna-marcus-best-man-speech",
+  "slug": "jenna-marcus-best-man-speech-reel",
+  "category": "meme-generator",
+  "poster": "/images/case-jenna-marcus-best-man-speech-poster.webp",
+  "mp4": "/images/case-jenna-marcus-best-man-speech.mp4?v=4.29",
+  "webm": "/images/case-jenna-marcus-best-man-speech.webm?v=4.29",
+  "aria": "Jenna &amp; Marcus — 15 vertical TikToks from the wedding, best man speech reaction became a group chat meme",
+  "width": "1280",
+  "height": "720",
+  "meta_key": "gallery.button_text.memes_gifs.63540829",
+  "meta_text": "Memes & GIFs",
+  "h3_key": "gallery.h3_text.jenna_marcus_15_tiktoks_from_wedding.71820534",
+  "h3_text": "Jenna & Marcus — 15 TikToks from Wedding",
+  "loc_key": "gallery.p_text.brooklyn_ny_june_2024.77914126",
+  "loc_text": "Brooklyn, NY · June 2024",
+  "desc_key": "gallery.p_text.15_vertical_tiktoks_9_16_30_60_sec_each.19668865",
+  "desc_text": "15 vertical TikToks (9:16, 30-60 sec each) covering the best man speech, first dance, cake cutting, and party moments. One TikTok hit 200K views.",
+  "bq_key": "gallery.blockquote_text.my_brother_in_law_s_speech_reaction_bec.94043176",
+  "bq_text": "“My brother-in-law's speech reaction became a meme in our group chat for a year.”",
+  "cw": {
+   "@type": "CreativeWork",
+   "@id": "https://weddingai.video/gallery/#case-23",
+   "name": "Jenna & Marcus — 15 TikToks from Wedding",
+   "description": "15 vertical TikToks (9:16, 30-60 sec each) covering the best man speech, first dance, cake cutting, and party moments. One TikTok hit 200K views.",
+   "url": "https://weddingai.video/gallery/#case-23",
+   "dateCreated": "2024-06-01",
+   "inLanguage": "en",
+   "isPartOf": {
+    "@type": "CollectionPage",
+    "@id": "https://weddingai.video/gallery/",
+    "name": "WeddingAI.video Gallery"
+   },
+   "about": {
+    "@type": "Service",
+    "@id": "https://weddingai.video/#service-personalization-meme-generator",
+    "name": "Wedding GIFs & Memes",
+    "url": "https://weddingai.video/services/personalization/meme-generator/",
+    "provider": {
+     "@id": "https://weddingai.video/#organization"
+    }
+   },
+   "contentLocation": {
+    "@type": "Place",
+    "name": "Brooklyn, NY"
+   },
+   "creator": {
+    "@id": "https://weddingai.video/#organization"
+   },
+   "provider": {
+    "@id": "https://weddingai.video/#organization"
+   },
+   "thumbnail": {
+    "@type": "ImageObject",
+    "url": "https://weddingai.video/images/case-jenna-marcus-best-man-speech-poster.webp",
+    "width": 1280,
+    "height": 720,
+    "contentUrl": "https://weddingai.video/images/case-jenna-marcus-best-man-speech-poster.webp"
+   },
+   "video": {
+    "@type": "VideoObject",
+    "name": "Jenna & Marcus — 15 TikToks from Wedding",
+    "description": "15 vertical TikToks (9:16, 30-60 sec each) covering the best man speech, first dance, cake cutting, and party moments. One TikTok hit 200K views.",
+    "thumbnailUrl": "https://weddingai.video/images/case-jenna-marcus-best-man-speech-poster.webp",
+    "contentUrl": "https://weddingai.video/images/case-jenna-marcus-best-man-speech.mp4?v=4.29",
+    "encodingFormat": "video/mp4",
+    "width": 1280,
+    "height": 720,
+    "uploadDate": "2024-06-01",
+    "inLanguage": "en",
+    "isAccessibleForFree": true
+   }
+  },
+  "name": "Jenna & Marcus — 15 TikToks from Wedding",
+  "description": "15 vertical TikToks (9:16, 30-60 sec each) covering the best man speech, first dance, cake cutting, and party moments. One TikTok hit 200K views.",
+  "place": "Brooklyn, NY",
+  "service_name": "Wedding GIFs & Memes",
+  "service_url": "https://weddingai.video/services/personalization/meme-generator/",
+  "service_id": "https://weddingai.video/#service-personalization-meme-generator",
+  "upload_date": "2024-06-01",
+  "duration_seconds": 10.08,
+  "duration": "PT10S"
+ }
+]

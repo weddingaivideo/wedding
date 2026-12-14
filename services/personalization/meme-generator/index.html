@@ -125,6 +125,12 @@ if ('serviceWorker' in navigator) {
         y=l.getElementsByTagName(r)[0];y.parentNode.insertBefore(t,y);
     })(window, document, "clarity", "script", "ywxiu97hg8");
     </script>
+<style>
+        .wa-video-link { display: block; position: relative; line-height: 0; }
+        .wa-video-link video { width: 100%; height: auto; display: block; }
+        .wa-video-link::after { content: "\25B6"; position: absolute; left: 50%; top: 50%; transform: translate(-50%, -50%); width: 48px; height: 48px; border-radius: 50%; background: rgba(0,0,0,0.55); color: #fff; display: flex; align-items: center; justify-content: center; font-size: 1rem; padding-left: 4px; }
+        .wa-video-link:hover::after { background: rgba(0,0,0,0.75); }
+    </style>
 </head>
 <body>
 
@@ -250,10 +256,7 @@ if ('serviceWorker' in navigator) {
                         <cite style="color: var(--color-text-light); font-size: 0.875rem; font-style: normal;" data-i18n="services.personalization.meme-generator.cite_text.testimonial_cite.e5f6a7b8">— The Williams Family, Columbus OH</cite>
                     </div>
                     <div style="flex:1 1 320px;min-width:0;order:1;">
-                        <video controls autoplay muted loop playsinline preload="none" width="1376" height="768" style="width:100%;height:auto;display:block;aspect-ratio:16/9;object-fit:cover;border-radius:var(--radius-md);" poster="/images/case-williams-family-30-gifs-aunt-linda-poster.webp" aria-label="The Williams Family — Aunt Linda's shocked cake-cutting face became the family's universal response GIF" data-lazy-video>
-                            <source src="/images/case-williams-family-30-gifs-aunt-linda.webm?v=4.29" type="video/webm">
-                            <source src="/images/case-williams-family-30-gifs-aunt-linda.mp4?v=4.29" type="video/mp4">
-                        </video>
+                        <a class="wa-video-link" href="/gallery/williams-family-wedding-gif-pack/" aria-label="The Williams Family — Aunt Linda's shocked cake-cutting face became the family's universal response GIF"><video poster="/images/case-williams-family-30-gifs-aunt-linda-poster.webp" preload="none" playsinline width="1376" height="768" aria-label="The Williams Family — Aunt Linda's shocked cake-cutting face became the family's universal response GIF"></video></a>
                     </div>
                 </div>
             </div>
@@ -469,28 +472,19 @@ if ('serviceWorker' in navigator) {
                 </header>
                 <div class="service-sub-list" style="display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:var(--spacing-md);">
                     <a href="/services/personalization/pet-wedding/" class="service-sub-card" style="display:block;background:var(--color-white);border:1px solid var(--color-border);border-radius:var(--radius-lg);padding:var(--spacing-lg);text-decoration:none;color:inherit;transition:var(--transition);">
-                        <video controls autoplay muted loop playsinline preload="none" width="1280" height="720" poster="/images/case-pet-wedding-poster-640.webp" aria-label="Bella and Max — golden retriever pet wedding ceremony" data-lazy-video>
-                            <source src="/images/case-pet-wedding.webm" type="video/webm">
-                            <source src="/images/case-pet-wedding.mp4" type="video/mp4">
-                        </video>
+                        <a class="wa-video-link" href="/gallery/bella-max-pet-wedding-film/" aria-label="Bella and Max — golden retriever pet wedding ceremony"><video poster="/images/case-pet-wedding-poster-640.webp" preload="none" playsinline width="1280" height="720" aria-label="Bella and Max — golden retriever pet wedding ceremony"></video></a>
                         <h3 style="margin-top:var(--spacing-sm);" data-i18n="services.personalization.meme-generator.h4_text.card1_title.e5f6a7b8">Pet Wedding Video</h3>
                         <p data-i18n="services.personalization.meme-generator.p_text.card1_desc.e5f6a7b8">Mix in pet-reaction GIFs for the family group chat gold.</p>
                         <span class="price-hint" data-i18n="services.span_text.from_149.82399004">From $149</span>
                     </a>
                     <a href="/services/personalization/wedding-trailer/" class="service-sub-card" style="display:block;background:var(--color-white);border:1px solid var(--color-border);border-radius:var(--radius-lg);padding:var(--spacing-lg);text-decoration:none;color:inherit;transition:var(--transition);">
-                        <video controls autoplay muted loop playsinline preload="none" width="1376" height="768" poster="/images/case-isabella-marcus-tuscan-4k-trailer-poster.webp" aria-label="Isabella & Marcus — Tuscan countryside 4K cinematic wedding trailer" data-lazy-video>
-                            <source src="/images/case-isabella-marcus-tuscan-4k-trailer.webm?v=4.29" type="video/webm">
-                            <source src="/images/case-isabella-marcus-tuscan-4k-trailer.mp4?v=4.29" type="video/mp4">
-                        </video>
+                        <a class="wa-video-link" href="/gallery/isabella-marcus-tuscan-4k-trailer/" aria-label="Isabella &amp; Marcus — Tuscan countryside 4K cinematic wedding trailer"><video poster="/images/case-isabella-marcus-tuscan-4k-trailer-poster.webp" preload="none" playsinline width="1376" height="768" aria-label="Isabella &amp; Marcus — Tuscan countryside 4K cinematic wedding trailer"></video></a>
                         <h3 style="margin-top:var(--spacing-sm);" data-i18n="services.personalization.meme-generator.h4_text.card2_title.e5f6a7b8">Cinematic Wedding Trailer</h3>
                         <p data-i18n="services.personalization.meme-generator.p_text.card2_desc.e5f6a7b8">Have a serious cinematic trailer plus a fun memes pack — covers every audience.</p>
                         <span class="price-hint" data-i18n="services.span_text.from_399.31596268">From $399</span>
                     </a>
                     <a href="/services/personalization/ai-video-generator/" class="service-sub-card" style="display:block;background:var(--color-white);border:1px solid var(--color-border);border-radius:var(--radius-lg);padding:var(--spacing-lg);text-decoration:none;color:inherit;transition:var(--transition);">
-                        <video controls autoplay muted loop playsinline preload="none" width="1376" height="768" poster="/images/case-sarah-james-super8-poster.webp" aria-label="Sarah & James — 47 hero photos animated into a 4-minute cinematic film" data-lazy-video>
-                            <source src="/images/case-sarah-james-super8.webm?v=4.29" type="video/webm">
-                            <source src="/images/case-sarah-james-super8.mp4?v=4.29" type="video/mp4">
-                        </video>
+                        <a class="wa-video-link" href="/gallery/sarah-james-super8-wedding-film/" aria-label="Sarah &amp; James — 47 hero photos animated into a 4-minute cinematic film"><video poster="/images/case-sarah-james-super8-poster.webp" preload="none" playsinline width="1376" height="768" aria-label="Sarah &amp; James — 47 hero photos animated into a 4-minute cinematic film"></video></a>
                         <h3 style="margin-top:var(--spacing-sm);" data-i18n="services.meme-generator.h4_text.related_ai_video_generator_title.0f3cbcf0">AI Video Generator</h3>
                         <p data-i18n="services.meme-generator.p_text.related_ai_video_generator_desc.77117a83">Build a real film from photos, then carve it into a meme pack for group chats.</p>
                         <span class="price-hint" data-i18n="services.span_text.from_199.94483485">From $199</span>
