@@ -610,9 +610,12 @@ new_gallery = re.sub(
     lambda m: m.group(1) + new_ld + m.group(2),
     new_gallery, count=1, flags=re.S)
 
-# 3d. styles for the new card media link
-new_gallery = re.sub(r"<style>.*?</style>", lambda _m: "<style>" + GALLERY_LINK_STYLE + "    </style>",
-                     new_gallery, count=1, flags=re.S)
+# 3d. styles for the new card media link — APPEND a second <style> block,
+# the gallery's own rules (.filter-bar, .gallery-grid, .gallery-card ...)
+# must survive.
+new_gallery = new_gallery.replace(
+    "</head>",
+    "<style>" + GALLERY_LINK_STYLE + "    </style>\n</head>", 1)
 
 GALLERY.write_text(new_gallery, encoding="utf-8", newline="")
 print("gallery rewritten:",
