@@ -4811,11 +4811,11 @@ works like this:
 Two consequences:
 
 * **The first rule with a `*` or `:name` in its SOURCE flips the whole rest
-  of the file into the 100-rule dynamic budget.** In this repo that rule is
-  `/*.html -> /:splat/ 308` (rule #632). Everything after it competes for
-  100 slots, so **731 of the 857 rules are applied and 126 are silently
+  of the file into the 100-rule dynamic budget.** In this repo that rule was
+  `/*.html -> /:splat/ 308` (rule #632). Everything after it competed for
+  100 slots, so **731 of the 857 rules were applied and 126 were silently
   dropped** - including every `/<lang>/...` 301 variant, the `*.md` 301s
-  and the i18n 200-rewrite globs.
+  and the i18n 200-rewrite globs. FIXED on 2026-12-14, see below.
 * **The counter is incremented BEFORE the status code is validated**, so a
   rule with an illegal status still burns a slot. Removing the 35 `404`
   rules therefore also moved the cut (line 963 -> 967).
@@ -4837,8 +4837,44 @@ dev server alone.
 does not exist as a file, the result is 404 - not a second redirect.
 
 `scripts/check-seo-integrity.py` now prints the applied/dropped counts and
-FAILS if the applied count falls below the recorded baseline (731), so a
-future edit that moves the first dynamic rule earlier cannot pass silently.
+FAILS if ANY rule is dropped again ("no rule may be dropped" - not a
+baseline, because a baseline only notices the damage after the fact).
+
+### The fix: delete the dead globs, then move `/*.html` to the end (2026-12-14)
+
+Cloudflare Pages applies at most 100 rules after the first dynamic one, and
+the counter flips at the FIRST rule whose source contains a splat or a
+placeholder. `/*.html` sat in the middle of the file, so everything after it
+competed for 100 slots and 126 rules were dropped.
+
+The repair has two halves, and the order matters:
+
+1. **Delete the i18n 200-rewrite globs** (10 x `/<lang>/tools/* 200` and
+   10 x `/<lang>/* 200`). They were dead code - the edge never applied
+   them - and a LIVE `/<lang>/* 200` glob would be harmful: it rewrites
+   every localized URL to its English source, which masks the
+   pre-translated twins (`zh/blog/<slug>/index.html` and the other 63 pages
+   per language) that the middleware deliberately serves through its
+   prefixed-then-English probe (added 2026-09-24). Proof that they were
+   dead: `https://weddingai.video/zh/robots.txt` answered 404 - a live
+   glob would have rewritten it to `/robots.txt` and answered 200.
+
+2. **Move `/*.html` to the very end of the file.** It is then the only
+   dynamic rule: 836 static rules (limit 2000) + 1 dynamic rule (limit
+   100), so EVERY rule is applied. Nothing else in the file matches a
+   ".html" path, so its position cannot change which rule answers any
+   other URL.
+
+Result: 837 rules, 837 applied, 0 dropped. 106 rules that the edge had
+never applied are now live - every `/<lang>/...` 301 variant - and the
+redirect matrix went from **2 of 19 answering** to **19 of 19**. All 106
+newly-live rules were checked against the gate's resolver first: every
+target resolves, so no rule was turned into a "301 -> 404" chain.
+
+**THE RULE: a dynamic rule (a source with `*` or `:name`) must always be
+the LAST rule in `_redirects`.** The gate enforces it, and the negative
+control is in `.tmp/gsc-audit/control-capacity.py`: inserting one dynamic
+rule in the middle must make the gate report the dropped count.
 
 ### TRAP: the middleware's nonce changes the attribute ORDER
 
@@ -4857,19 +4893,41 @@ This is the same trap as the FAQPage `DETAILS_RE` incident, one layer down:
 the gate reads the SOURCE files (no nonce there, so it always worked), but
 any check that runs against a RENDERED page must survive the nonce.
 
-### What the i18n 200-rewrite globs are worth today
+### What the i18n 200-rewrite globs were worth, and why they were deleted
 
 The globs at the end of `_redirects` (`/<lang>/*  /:splat 200` and the
-`/<lang>/tools/*` identity rewrites) are DROPPED by the edge, so they do
-nothing. Measured: `https://weddingai.video/zh/robots.txt` answers 404 -
+`/<lang>/tools/*` identity rewrites) were DROPPED by the edge, so they did
+nothing. Measured: `https://weddingai.video/zh/robots.txt` answered 404 -
 if the glob were live it would have rewritten to `/robots.txt` and answered
 200. That also means the localized twins (`zh/blog/<slug>/index.html`) are
-what the middleware serves today, via its prefixed-then-English probe.
+what the middleware serves, via its prefixed-then-English probe.
 
-So the safe repair for the 126 dropped rules is NOT "move `/*.html` to the
-end": that would make the globs live, and they would rewrite every
-localized URL to its English source - masking the 63 pre-translated pages
-per language. The safe repair is to DELETE the dead globs and move
-`/*.html` to the end, which restores the 126 literal 301 rules without
-changing which file any localized URL serves.
+They were deleted on 2026-12-14 rather than moved, because a live glob is
+harmful: `/<lang>/* 200` rewrites every localized URL to its English
+source and would mask the 63 pre-translated pages per language. Deleting
+them is also what made the capacity repair possible - see "The fix: delete
+the dead globs, then move `/*.html` to the end" above.
+
+### Still open: one `_headers` rule uses unsupported syntax
+
+`_headers:110` is `/blog/*/*.html`, and Cloudflare Pages allows only ONE
+splat per rule ("Only one wildcard is allowed per rule. Use a named
+placeholder instead"), so the rule is skipped on every deploy - it is the
+last warning in the build log. The documented form would be
+`/blog/:slug/index.html` (a placeholder matches one path segment).
+
+**Do not fix it as a plain rewrite.** A request that matches two rules
+inherits BOTH of their headers, so a second `Cache-Control` would be
+JOINED (`public, max-age=60, public, max-age=300`), and the docs warn that
+a repeated `max-age` makes caches use the first value or treat the response
+as stale. The correct form is the detach-and-reset pair, which only works
+because rules are applied in file order:
+
+    /blog/:slug/index.html
+      ! Cache-Control
+      Cache-Control: public, max-age=300
+
+That changes the browser cache of the article pages from 60 s to 300 s, so
+it needs its own measurement before it lands.
+
 

@@ -726,7 +726,18 @@
 # Both top-level (<page>.html → <page>/) and service pages (/services/*.html
 # → /services/<slug>/) flow through this single rule — line 24 of the
 # previous revision was redundant (this wildcard already covers it).
-/*.html                          /:splat/                 308
+#
+# MOVED TO THE END OF THIS FILE on 2026-12-14. This is the FIRST dynamic
+# rule in the file, and Cloudflare Pages only applies 100 rules after the
+# first dynamic one — every rule below it competes for those 100 slots, and
+# the ones that lose are dropped at build time. With this rule in the
+# middle, 126 of the 857 rules were silently discarded (including every
+# /<lang>/... 301 variant). As the only dynamic rule left, it can sit at
+# the very end: 836 static rules (limit 2000) + 1 dynamic rule (limit 100)
+# means EVERY rule in this file is applied.
+#
+# Nothing else in this file matches a ".html" path, so moving it cannot
+# change which rule answers any other URL.
 
 # Short URL aliases (v3.9.0) — for marketing / social / easy sharing.
 # Each short slug 308s to its canonical /services/<category>/<service>/ URL.
@@ -1110,52 +1121,74 @@
 
 
 
-# === i18n 200 rewrite globs — moved to END of file 2026-08-10 ===
-# 2026-08-10 diagnostic: with these globs between explicit 301 rules
-# and the rest of the file, HEAD requests to /<lang>/services/.../
-# celebrity-message/ saw the explicit 301 (good), but GET requests
-# saw 404 (bad). The /<lang>/* glob matched BEFORE the explicit 301
-# was evaluated for GET requests. CF Pages 4.x 解析顺序 has glob
-# match win over earlier explicit rules for GET. Moving the globs to
-# the END of the file is the only known fix; explicit 301 rules must
-# come AFTER all earlier globs to win first-match for GET.
+# === i18n 200 rewrite globs — DELETED 2026-12-14 ===
+#
+# These 20 rules (10 x "/<lang>/tools/* 200" + 10 x "/<lang>/* 200") were
+# never applied by the edge. They sat behind the first dynamic rule
+# ("/*.html"), and Cloudflare Pages only applies 100 rules after the first
+# dynamic one -- so they were dropped at build time and did nothing.
+#
+# Proof that they were dead: https://weddingai.video/zh/robots.txt answers
+# 404. If the "/<lang>/* 200" glob were live it would have rewritten the
+# request to /robots.txt and answered 200.
+#
+# They are DELETED rather than moved, because a live glob would be harmful:
+# "/<lang>/* 200" rewrites every localized URL to its English source, which
+# would mask the pre-translated twins (zh/blog/<slug>/index.html and the
+# other 63 pages per language) that functions/_middleware.js deliberately
+# serves via its prefixed-then-English probe (added 2026-09-24).
+#
+# The middleware already does the whole job:
+#   /<lang>/<rest>  ->  fetch /<lang><rest> first (the localized twin),
+#                       fall back to /<rest> (the English source) on 404,
+#                       then apply the i18n dictionary at runtime.
+#
+# Deleting the dead globs is what makes the repair possible: with them
+# gone, "/*.html" is the only dynamic rule, and moving it to the very end
+# of the file leaves 836 static rules (limit 2000) and 1 dynamic rule
+# (limit 100) -- so EVERY rule in this file is applied by the edge.
+#
+# Historical note (2026-08-10 diagnostic, kept because it explains why the
+# globs were at the END in the first place): with the globs between the
+# explicit 301 rules and the rest of the file, HEAD requests to
+# /<lang>/services/.../celebrity-message/ saw the explicit 301 (good) but
+# GET requests saw 404 -- the "/<lang>/*" glob matched BEFORE the explicit
+# 301 was evaluated. "CF Pages 4.x 解析顺序 has glob match win over earlier
+# explicit rules for GET." The explicit per-language 301 rules for those
+# paths (above, /<lang>/services/absence-compensation/celebrity-message/)
+# are what actually handles them.
+#
+# (Old i18n 200 rewrite globs removed 2026-08-08: now placed at L548-556, AFTER
+#  the 500 localized 301 block, so the explicit /<lang>/blog/<num>-<slug>/ 301
+#  entries win first-match. The old position at the END of the file (after all
+#  dynamic globs) silently failed to fire for the user-reported localized URLs
+#  — see commit 102ca1e for the diagnostic.)
 
-# === 2026-10-12 — exclude tool paths from the catch-all /<lang>/* rewrite ===
-# Without these specific exclusions, /zh/tools/<slug>/ would be 200-rewritten
-# to /tools/<slug>/ by the catch-alls BELOW, and the middleware would then
-# fetch the EN source. We want /zh/tools/<slug>/ to reach the prefixed
-# /zh/tools/<slug>/index.html file so the middleware can serve the
-# pre-translated body and apply only metadata rewrites (<html lang>,
-# canonical, hreflang, og:locale). Identity-path 200 rewrites are the
-# lightest way to "consume" the rule so the broader catch-all does not
-# apply — CF Pages 4.x globs match in file order on GET, so these
-# more-specific globs above win first-match.
-# Pre-deploy check should still validate total rule count is under cap.
-# These 10 rules replace the need for any later code change in
-# functions/_middleware.js — the existing prefixedProbe logic in
-# _middleware.js (added 2026-09-24 to prefer /<lang><rest> over /rest)
-# correctly serves the Chinese/Japanese/etc body when it actually
-# reaches the prefixed file.
-/zh/tools/*    /zh/tools/:splat 200
-/es/tools/*    /es/tools/:splat 200
-/fr/tools/*    /fr/tools/:splat 200
-/de/tools/*    /de/tools/:splat 200
-/pt/tools/*    /pt/tools/:splat 200
-/ja/tools/*    /ja/tools/:splat 200
-/ru/tools/*    /ru/tools/:splat 200
-/ar/tools/*    /ar/tools/:splat 200
-/th/tools/*    /th/tools/:splat 200
-/hi/tools/*    /hi/tools/:splat 200
+# ============================================================================
+# THE LAST RULE OF THIS FILE — keep it last.
+# ============================================================================
+# .html back-compat: 308 redirect to the directory form for any depth.
+# Both top-level (<page>.html → <page>/) and service pages (/services/*.html
+# → /services/<slug>/) flow through this single rule — line 24 of the
+# previous revision was redundant (this wildcard already covers it).
+#
+# It is the ONLY dynamic rule left in this file (the i18n 200-rewrite globs
+# were deleted on 2026-12-14), and it MUST stay at the end:
+#
+#   Cloudflare Pages applies at most 100 rules after the first dynamic one.
+#   The parser flips into "everything from here on is dynamic" mode at the
+#   first rule whose source contains a splat or a placeholder, and the 101st
+#   such rule ends the file. With this rule in the middle, 126 of the 857
+#   rules were dropped at build time — every /<lang>/... 301 variant, the
+#   *.md 301s and the i18n globs. Measured before the move: 19 probed
+#   redirects, 2 answered, 17 answered 404.
+#
+# As the last rule: 836 static rules (limit 2000) + 1 dynamic rule
+# (limit 100) -> every rule in this file is applied by the edge.
+# scripts/check-seo-integrity.py fails the deploy if that stops being true.
+#
+# Nothing else in this file matches a ".html" path, so its position cannot
+# change which rule answers any other URL.
+# ============================================================================
+/*.html                          /:splat/                 308
 
-/zh/*    /:splat 200
-/es/*    /:splat 200
-/fr/*    /:splat 200
-/de/*    /:splat 200
-/pt/*    /:splat 200
-/ja/*    /:splat 200
-/ru/*    /:splat 200
-/ar/*    /:splat 200
-/th/*    /:splat 200
-/hi/*    /:splat 200
-
-# rebuild trigger 2026-10-12 05:11:20

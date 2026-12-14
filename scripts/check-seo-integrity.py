@@ -182,15 +182,20 @@ CF_REDIRECT_STATUS = {"200", "301", "302", "303", "307", "308"}
 #     }
 #
 # The counter is incremented BEFORE the status code is validated, so a rule
-# with an illegal status still burns a slot. That is why removing the 35
-# `404` rules did not only silence the warning.
+# with an illegal status still burns a slot.
 #
-# Today 731 of 857 rules are applied; the other 126 (the /<lang>/ 301
-# variants, the *.md 301s and the i18n 200-rewrite globs) are silently
-# dropped by the edge. If a future edit moves the first dynamic rule
-# earlier, the applied count falls and the deploy must stop.
-MIN_APPLIED_REDIRECT_RULES = 731
-
+# The first dynamic rule used to be "/*.html" in the middle of the file, so
+# 126 of the 857 rules were silently dropped by the edge: every /<lang>/...
+# 301 variant, the *.md 301s and the i18n 200-rewrite globs. Measured then:
+# 19 probed redirects, 2 answered, 17 answered 404.
+#
+# 2026-12-14: the dead i18n globs were deleted and "/*.html" was moved to the
+# very end of the file, so it is the ONLY dynamic rule and EVERY rule is
+# applied. The gate now holds that invariant: if any rule is dropped again,
+# the deploy fails.
+#
+# A dynamic rule must therefore always be the LAST rule in the file. When
+# one is added, move "/*.html" back to the end in the same edit.
 problems = []
 
 
@@ -549,10 +554,14 @@ def check_redirect_status():
 def redirect_capacity():
     """How many rules Cloudflare Pages actually applies.
 
-    Mirrors miniflare's parser exactly (see MIN_APPLIED_REDIRECT_RULES above):
-    the first rule whose source contains a splat or a placeholder flips the
-    parser into "everything from here on is dynamic" mode, and only 100 such
-    rules survive. Everything after that is dropped by the edge.
+    Mirrors miniflare's parser exactly: the first rule whose source contains a
+    splat or a placeholder flips the parser into "everything from here on is
+    dynamic" mode, and only 100 such rules survive. Everything after that is
+    dropped by the edge - silently, with a warning in the build log only.
+
+    The invariant is "no rule may be dropped", not "the count must stay above
+    a baseline": a new dynamic rule in the middle of the file would drop
+    everything after it, and a baseline would only notice the damage.
     """
     section = "redirects"
     path = os.path.join(ROOT, "_redirects")
@@ -579,10 +588,12 @@ def redirect_capacity():
                 dropped += 1
                 continue
         applied += 1
-    if applied < MIN_APPLIED_REDIRECT_RULES:
-        fail(section, "only %d of %d rules are applied by Cloudflare Pages "
-                      "(baseline %d) - the first dynamic rule moved too early"
-             % (applied, total, MIN_APPLIED_REDIRECT_RULES))
+    if dropped:
+        fail(section, "%d of %d rules are DROPPED by Cloudflare Pages - a dynamic "
+                      "rule (source with a splat or a placeholder) is not the LAST rule "
+                      "in _redirects, so everything after it is discarded. Move the "
+                      "dynamic rule to the end of the file."
+             % (dropped, total))
     return total, applied, dropped
 
 
