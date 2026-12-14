@@ -4840,3 +4840,36 @@ does not exist as a file, the result is 404 - not a second redirect.
 FAILS if the applied count falls below the recorded baseline (731), so a
 future edit that moves the first dynamic rule earlier cannot pass silently.
 
+### TRAP: the middleware's nonce changes the attribute ORDER
+
+`injectScriptNonce()` adds `nonce="..."` to every inline `<script>`, and it
+adds it BEFORE the other attributes. A RENDERED page therefore carries
+
+    <script nonce="0uTSIPbYCIHkjp3hG5yrPQ==" type="application/ld+json">
+
+and a checker written as `<script type="application/ld\+json"` matches
+**nothing** - without an error. The same applies to the social-card meta
+tags. The gate's `JSONLD_RE` and `OG_IMAGE_RE` now tolerate any attribute
+order and any quoting, and both checks FAIL when they parse zero items, so
+"nothing was found" can no longer be mistaken for "nothing is wrong".
+
+This is the same trap as the FAQPage `DETAILS_RE` incident, one layer down:
+the gate reads the SOURCE files (no nonce there, so it always worked), but
+any check that runs against a RENDERED page must survive the nonce.
+
+### What the i18n 200-rewrite globs are worth today
+
+The globs at the end of `_redirects` (`/<lang>/*  /:splat 200` and the
+`/<lang>/tools/*` identity rewrites) are DROPPED by the edge, so they do
+nothing. Measured: `https://weddingai.video/zh/robots.txt` answers 404 -
+if the glob were live it would have rewritten to `/robots.txt` and answered
+200. That also means the localized twins (`zh/blog/<slug>/index.html`) are
+what the middleware serves today, via its prefixed-then-English probe.
+
+So the safe repair for the 126 dropped rules is NOT "move `/*.html` to the
+end": that would make the globs live, and they would rewrite every
+localized URL to its English source - masking the 63 pre-translated pages
+per language. The safe repair is to DELETE the dead globs and move
+`/*.html` to the end, which restores the 126 literal 301 rules without
+changing which file any localized URL serves.
+

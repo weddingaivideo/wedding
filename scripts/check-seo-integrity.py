@@ -83,8 +83,18 @@ ASSET_EXT = (".css", ".js", ".jpg", ".jpeg", ".png", ".webp", ".svg", ".gif", ".
              ".txt", ".json", ".xml", ".ico", ".woff2", ".woff", ".pdf", ".webm", ".avif", ".mp3")
 
 HREF_RE = re.compile(r'(?:href|src)\s*=\s*["\']([^"\']+)["\']', re.I)
-JSONLD_RE = re.compile(r'<script type="application/ld\+json"[^>]*>(.*?)</script>', re.S)
-OG_IMAGE_RE = re.compile(r'<meta (?:property="og:image"|name="twitter:image") content="([^"]+)"', re.I)
+
+# Attribute order MUST NOT matter. The middleware's injectScriptNonce() adds
+# `nonce="..."` BEFORE the type attribute, so a rendered page carries
+#     <script nonce="..." type="application/ld+json">
+# and a regex that insists on `type=` coming first silently matches NOTHING.
+# The same applies to the social-card meta tags.
+JSONLD_RE = re.compile(
+    r'<script[^>]*\btype\s*=\s*["\']application/ld\+json["\'][^>]*>(.*?)</script>',
+    re.S)
+OG_IMAGE_RE = re.compile(
+    r'<meta\b[^>]*\b(?:property|name)\s*=\s*["\'](?:og:image|twitter:image)["\'][^>]*'
+    r'\bcontent\s*=\s*["\']([^"\']+)["\']', re.I)
 
 # schema.org types Google accepts for reviews (developers.google.com/search/docs/
 # appearance/structured-data/review-snippet). "Service" is deliberately absent.
@@ -336,6 +346,12 @@ def check_social_cards():
             count += 1
             if not is_file(path):
                 fail(section, "%s: social-card image does not exist -> %s" % (rel, url))
+    # A checker that reports "0 found" must be re-proven before its zero is
+    # believed: a regex that silently matches nothing looks exactly like
+    # "nothing is wrong". (Same rule as the FAQPage DETAILS_RE trap.)
+    if count == 0:
+        fail(section, "no social-card image was parsed at all - OG_IMAGE_RE "
+                      "matches nothing and this check is blind")
     return count
 
 
@@ -385,6 +401,11 @@ def check_review_schema():
                         stack.append(value)
                 elif isinstance(cur, list):
                     stack.extend(cur)
+    # Same rule as the social-card check: a regex that matches nothing must
+    # not be able to report a clean result.
+    if blocks == 0:
+        fail(section, "no JSON-LD block was parsed at all - JSONLD_RE matches "
+                      "nothing and this check is blind")
     return blocks
 
 
