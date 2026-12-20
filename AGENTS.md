@@ -224,6 +224,107 @@ client code was `gtag('event','generate_lead', …)` plus a
 nothing. If a conversion signal is ever needed again, put it in
 `functions/api/quote.js` (server-side), not in a third-party tag.
 
+## Google Tag Manager replaced the dead GA4 (2026-12-20)
+
+The GA4 property `G-4FE7KSJDNB` was deactivated by the account owner, so
+the direct `gtag/js` loader was already gone from every page (see the
+"Analytics stack" section above). Analytics now rides inside **Google Tag
+Manager, container `GTM-NB69HDF3`**, injected by the middleware.
+
+### The injection point is the middleware, NOT the static HTML
+
+`functions/_middleware.js` → `injectGtm(html)` inserts the official snippet:
+
+- the `gtm.js` loader + the `dataLayer` bootstrap, immediately after `<head>`
+- the `<noscript>` fallback iframe, immediately after `<body>`
+
+It is called from `withCspHeaders()`, which rebuilds **every** HTML response
+— the static-asset path (`nextWithNonce`) and the three middleware paths.
+That covers the 1337 tracked `.html` files **and** every page the
+middleware renders at runtime.
+
+**Do not sweep the static HTML instead.** A 1337-file diff would still
+miss the runtime-rendered pages (the `/<lang>/` tree is translated from the
+English source, and several URL patterns have no localized `.html` twin
+at all). One injection point covers all of them.
+
+### TRAP: the inline bootstrap needs a nonce, and the order matters
+
+`script-src` lost `'unsafe-inline'` on 2026-11-12, so an inline script
+without a nonce is simply blocked. The call order in `withCspHeaders()`
+is therefore load-bearing:
+
+```js
+newText = injectCookieConsent(text);
+newText = injectUmamiTracker(newText, requestUserAgent(context));
+newText = injectGtm(newText);                                   // <- new
+newText = injectScriptNonce(newText, nonce).split(CSP_PLACEHOLDER).join(nonce);
+newText = injectMetaCsp(newText, buildCsp(nonce));
+```
+
+`injectGtm()` must run **before** `injectScriptNonce()`, so the inline
+`dataLayer` bootstrap receives the per-request nonce. `injectMetaCsp()`
+also inserts right after `<head>`, and it runs last, so the CSP meta ends
+up **before** the loader in the served document — the policy is
+established before the container is fetched.
+
+The `<noscript>` iframe needs `frame-src`, not `script-src`.
+
+### The CSP whitelist, in BOTH places
+
+`buildCsp()` in `functions/_middleware.js` (the live per-request policy)
+and the `/*` block in `_headers` (the static fallback) must stay identical:
+
+| directive | origin |
+|---|---|
+| `script-src` | `https://www.googletagmanager.com` |
+| `img-src` | `https://www.googletagmanager.com`, `https://www.google-analytics.com`, `https://region1.google-analytics.com` |
+| `connect-src` | `https://www.googletagmanager.com`, `https://www.google-analytics.com`, `https://analytics.google.com`, `https://region1.google-analytics.com`, `https://stats.g.doubleclick.net` |
+| `frame-src` | `https://www.googletagmanager.com` |
+
+The GA4 collection origins are whitelisted **because the Google Analytics
+tag lives inside the container** and beacons from there — the container is
+the only loader, but the traffic still goes to `google-analytics.com`.
+
+A whitelist entry left behind in one place and removed from the other
+breaks the container on exactly one path, so the two must move together.
+
+### The gate's check #6 no longer forbids `googletagmanager.com`
+
+`internal-tools/pre-deploy-check.ps1` check #6 used to FAIL if the CSP
+mentioned `googletagmanager.com` at all. That was correct while GA4 was
+retired and nothing needed it; it is wrong now. It now:
+
+- still FAILS on the **direct** GA4 loader (`googletagmanager.com/gtag/js`)
+  and on Baidu Tongji — the container has to stay the only path;
+- FAILS on any analytics-ish origin in the CSP that is **not** on an
+  explicit allowlist. "Not on the forbidden list" is not "allowed" — an
+  origin that is neither would be a silent hole in the check;
+- positively asserts that `GTM-NB69HDF3` and `injectGtm` are present in
+  `functions/_middleware.js`, and that **both** CSP copies whitelist
+  `https://www.googletagmanager.com`.
+
+`https://googleads.g.doubleclick.net` is on the allowlist: it is AdSense's
+ad iframe, and the scanner's "doubleclick" keyword would otherwise report
+it as an unlisted analytics origin.
+
+### Still open: the privacy policy does not mention GTM
+
+`privacy/index.html` §1.3 names Cloudflare Web Analytics, Microsoft
+Clarity and Google AdSense — **not** Google Tag Manager, and not Google
+Analytics. The key is `privacy.p_text.we_use_cookies_and_similar_tracking_tech.21144169`,
+present in 10 dictionaries. It needs the new stack named once the
+container's actual tag list is known (the GTM console decides whether GA4
+is inside it, and whether a consent-mode tag is configured).
+
+### TRAP: a GTM Custom HTML tag cannot run under this CSP
+
+`script-src` has a nonce and no `'unsafe-inline'`, and `strict-dynamic` was
+removed on 2026-10-16. A GTM **Custom HTML** tag injects an inline
+`<script>` with no nonce, so the browser blocks it. Configure the container
+with tag types that do not need inline script, or the tag will look
+configured in the GTM UI and do nothing on the page.
+
 ### Still open: the cookie banner gates nothing
 
 `js/cookie-consent.js` writes the choice to localStorage but **no code

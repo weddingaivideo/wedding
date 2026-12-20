@@ -31,7 +31,7 @@
   # HTML_SECURITY_HEADERS object in functions/_middleware.js — keep the two
   # in sync when changing HSTS / XFO / XCTO / Referrer / Permissions / COOP /
   # COEP / Reporting-Endpoints.
-  Content-Security-Policy: default-src 'self'; script-src 'self' 'wasm-unsafe-eval' https://pagead2.googlesyndication.com https://cloudflareinsights.com https://*.cloudflareinsights.com https://www.clarity.ms https://f.clarity.ms https://scripts.clarity.ms; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob: https://www.clarity.ms https://c.clarity.ms https://c.bing.com https://pagead2.googlesyndication.com https://www.google.com; media-src 'self' data: blob:; font-src 'self' data:; worker-src 'self' blob:; connect-src 'self' https://cloudflareinsights.com https://*.cloudflareinsights.com https://www.clarity.ms https://c.clarity.ms https://f.clarity.ms https://u.clarity.ms https://e.clarity.ms https://t.clarity.ms https://*.clarity.ms https://pagead2.googlesyndication.com https://*.googlesyndication.com https://*.googleadservices.com https://ep1.adtrafficquality.google; frame-src https://*.googlesyndication.com https://googleads.g.doubleclick.net; form-action 'self'
+  Content-Security-Policy: default-src 'self'; script-src 'self' 'wasm-unsafe-eval' https://pagead2.googlesyndication.com https://cloudflareinsights.com https://*.cloudflareinsights.com https://www.clarity.ms https://f.clarity.ms https://scripts.clarity.ms https://www.googletagmanager.com; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob: https://www.clarity.ms https://c.clarity.ms https://c.bing.com https://pagead2.googlesyndication.com https://www.google.com https://www.googletagmanager.com https://www.google-analytics.com https://region1.google-analytics.com; media-src 'self' data: blob:; font-src 'self' data:; worker-src 'self' blob:; connect-src 'self' https://cloudflareinsights.com https://*.cloudflareinsights.com https://www.clarity.ms https://c.clarity.ms https://f.clarity.ms https://u.clarity.ms https://e.clarity.ms https://t.clarity.ms https://*.clarity.ms https://pagead2.googlesyndication.com https://*.googlesyndication.com https://*.googleadservices.com https://ep1.adtrafficquality.google https://www.googletagmanager.com https://www.google-analytics.com https://analytics.google.com https://region1.google-analytics.com https://stats.g.doubleclick.net; frame-src https://*.googlesyndication.com https://googleads.g.doubleclick.net https://www.googletagmanager.com; form-action 'self'
   #
   # 'wasm-unsafe-eval' (added 2026-11-09) must stay in BOTH this static
   # fallback and the per-request meta policy in functions/_middleware.js
@@ -75,11 +75,13 @@
   # Referrer policy for outbound links and resource requests.
   Referrer-Policy: strict-origin-when-cross-origin
   # Preconnect to known third-party origins (DNS + TCP + TLS warmup).
-  # Speeds up the AdSense and Cloudflare Web Analytics beacons — the only two
-  # third-party origins a page loads. GA4 and Baidu Tongji were removed
-  # (2026-10-28), so no analytics origin needs warming. Only two origins are
-  # warmed, well under the 4-preconnect Chrome warning.
-  Link: <https://pagead2.googlesyndication.com>; rel=preconnect; crossorigin, <https://static.cloudflareinsights.com>; rel=preconnect; crossorigin
+  # Speeds up the AdSense, Cloudflare Web Analytics and Google Tag Manager
+  # beacons. The direct GA4 loader and Baidu Tongji were removed
+  # (2026-10-28); the analytics now rides inside the GTM container
+  # (2026-12-20), so www.googletagmanager.com is the origin that needs
+  # warming. Three origins are warmed, still under the 4-preconnect Chrome
+  # warning.
+  Link: <https://pagead2.googlesyndication.com>; rel=preconnect; crossorigin, <https://static.cloudflareinsights.com>; rel=preconnect; crossorigin, <https://www.googletagmanager.com>; rel=preconnect
 
 
 # ---------- Fine-grained per-type caching -------------------------------

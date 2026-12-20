@@ -1,4 +1,4 @@
-﻿# WeddingAI.video — Pre-Deploy Check
+# WeddingAI.video — Pre-Deploy Check
 # Run this BEFORE deploying to catch common bugs.
 # Exits with non-zero if any check fails.
 #
@@ -424,18 +424,74 @@ if ($baiduHits -eq 0) {
 
 # The CSP must not whitelist the retired origins either — a stale
 # script-src entry leaves the door open for a re-injected loader.
+#
+# 2026-12-20: GTM is now the analytics path (container GTM-NB69HDF3), so
+# www.googletagmanager.com AND the GA4 collection origins are ALLOWED in
+# the CSP — the Google Analytics tag runs inside the container and beacons
+# from there. What must stay forbidden is the DIRECT GA4 loader
+# (googletagmanager.com/gtag/js) and Baidu Tongji: the container has to be
+# the only path, so the retired property cannot be quietly re-introduced
+# behind our back.
+#
+# The allowlist is explicit on purpose. "Not on the forbidden list" is not
+# the same as "allowed" — an origin that is neither would be a silent hole
+# in this check, so every analytics-ish host the policy names must appear
+# in $cspAllowed.
+$cspAllowed = @(
+    'https://www.googletagmanager.com',
+    'https://www.google-analytics.com',
+    'https://region1.google-analytics.com',
+    'https://analytics.google.com',
+    'https://stats.g.doubleclick.net',
+    # AdSense's ad iframe. Not an analytics origin — it is matched by the
+    # "doubleclick" keyword in the scanner below, so it has to be listed
+    # explicitly or the scanner reports it as an unlisted origin.
+    'https://googleads.g.doubleclick.net'
+)
+$cspForbidden = @(
+    'googletagmanager\.com/gtag/js',
+    'hm\.baidu\.com'
+)
 $cspStale = 0
 foreach ($cf in @("$root\_headers", "$root\functions\_middleware.js")) {
     $cc = Get-RawSafe $cf
-    foreach ($pat in @('googletagmanager\.com', 'google-analytics\.com', 'analytics\.google\.com', 'hm\.baidu\.com')) {
+    foreach ($pat in $cspForbidden) {
         if ($cc -match $pat) {
             Fail "CSP still whitelists '$pat' in $cf"
+            $cspStale++
+        }
+    }
+    $hostMatches = [regex]::Matches($cc, 'https://[a-z0-9.\-]*(?:googletagmanager|google-analytics|analytics\.google|doubleclick)[a-z0-9.\-]*', 'IgnoreCase')
+    foreach ($hm2 in $hostMatches) {
+        $hostName = $hm2.Value.ToLower()
+        if ($cspAllowed -notcontains $hostName) {
+            Fail "CSP whitelists unlisted analytics origin '$hostName' in $cf"
             $cspStale++
         }
     }
 }
 if ($cspStale -eq 0) {
     Pass "CSP whitelists no retired analytics origin"
+}
+
+# The GTM container must actually be wired in, and both CSP copies must
+# whitelist its origin. Without this, a dropped injection point or a
+# half-edited policy would still pass the gate and ship a silently broken
+# container (no analytics, no error).
+$mwText = Get-RawSafe "$root\functions\_middleware.js"
+if (($mwText -match 'GTM-NB69HDF3') -and ($mwText -match 'injectGtm')) {
+    Pass "GTM container GTM-NB69HDF3 is wired into functions/_middleware.js"
+} else {
+    Fail "GTM container GTM-NB69HDF3 is NOT wired into functions/_middleware.js"
+}
+$cspGtmOk = 0
+foreach ($cf in @("$root\_headers", "$root\functions\_middleware.js")) {
+    if ((Get-RawSafe $cf) -match 'https://www\.googletagmanager\.com') { $cspGtmOk++ }
+}
+if ($cspGtmOk -eq 2) {
+    Pass "Both CSP copies whitelist https://www.googletagmanager.com"
+} else {
+    Fail "Only $cspGtmOk of 2 CSP copies whitelist https://www.googletagmanager.com"
 }
 
 # The vendors that ARE still allowed must stay allowed — dropping these

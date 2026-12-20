@@ -86,10 +86,16 @@ function buildCsp(nonce) {
         //   - js/vendor/onnxruntime/   (ONNX Runtime Web, used by the
         //     on-device background-removal model)
         // It does NOT allow eval() - 'unsafe-eval' is still absent.
-        `script-src 'self' 'nonce-${nonce}' 'wasm-unsafe-eval' https://pagead2.googlesyndication.com https://cloudflareinsights.com https://*.cloudflareinsights.com https://www.clarity.ms https://f.clarity.ms https://scripts.clarity.ms`,
+        // GTM (2026-12-20): www.googletagmanager.com is the container that
+        // now carries the analytics — the direct GA4 loader was removed on
+        // 2026-10-28 when property G-4FE7KSJDNB was deactivated. The GA4
+        // collection origins are whitelisted as well, because the Google
+        // Analytics tag lives INSIDE the container and beacons from there.
+        // Keep this list identical to the _headers fallback policy.
+        `script-src 'self' 'nonce-${nonce}' 'wasm-unsafe-eval' https://pagead2.googlesyndication.com https://cloudflareinsights.com https://*.cloudflareinsights.com https://www.clarity.ms https://f.clarity.ms https://scripts.clarity.ms https://www.googletagmanager.com`,
         `script-src-attr 'self' 'nonce-${nonce}'`,
         "style-src 'self' 'unsafe-inline'",
-        "img-src 'self' data: blob: https://www.clarity.ms https://c.clarity.ms https://c.bing.com https://pagead2.googlesyndication.com https://www.google.com",
+        "img-src 'self' data: blob: https://www.clarity.ms https://c.clarity.ms https://c.bing.com https://pagead2.googlesyndication.com https://www.google.com https://www.googletagmanager.com https://www.google-analytics.com https://region1.google-analytics.com",
         "media-src 'self' data: blob:",
         "font-src 'self' data:",
         // worker-src (added 2026-11-09): the vendored libraries build their
@@ -103,8 +109,8 @@ function buildCsp(nonce) {
         // blob: is same-origin-only: the page can only spawn a worker from a
         // blob it created itself.
         "worker-src 'self' blob:",
-        "connect-src 'self' https://cloudflareinsights.com https://*.cloudflareinsights.com https://www.clarity.ms https://c.clarity.ms https://f.clarity.ms https://u.clarity.ms https://e.clarity.ms https://t.clarity.ms https://*.clarity.ms https://pagead2.googlesyndication.com https://*.googlesyndication.com https://*.googleadservices.com https://ep1.adtrafficquality.google",
-        "frame-src https://*.googlesyndication.com https://googleads.g.doubleclick.net",
+        "connect-src 'self' https://cloudflareinsights.com https://*.cloudflareinsights.com https://www.clarity.ms https://c.clarity.ms https://f.clarity.ms https://u.clarity.ms https://e.clarity.ms https://t.clarity.ms https://*.clarity.ms https://pagead2.googlesyndication.com https://*.googlesyndication.com https://*.googleadservices.com https://ep1.adtrafficquality.google https://www.googletagmanager.com https://www.google-analytics.com https://analytics.google.com https://region1.google-analytics.com https://stats.g.doubleclick.net",
+        "frame-src https://*.googlesyndication.com https://googleads.g.doubleclick.net https://www.googletagmanager.com",
         "form-action 'self'",
         "report-to csp-endpoint",
     ].join("; ");
@@ -250,6 +256,71 @@ function injectUmamiTracker(html, ua) {
         return html.replace(/(<head[^>]*>)/i, `$1\n    ${tag}`);
     }
     return tag + html;
+}
+
+// --- Google Tag Manager container (GTM-NB69HDF3) ---------------------------
+// Added 2026-12-20. Replaces the retired GA4 loader: property G-4FE7KSJDNB
+// was deactivated by the account owner on 2026-10-28, the direct loader was
+// stripped from every page, and the container below is the new path.
+//
+// WHY THE MIDDLEWARE AND NOT A STATIC SWEEP:
+// Editing the 1338 tracked .html files would be a 1338-file diff AND would
+// still miss every page the middleware renders at runtime (the /<lang>/ tree
+// is translated from the English source, and several URL patterns have no
+// localized .html twin at all). One injection point covers all of them:
+// withCspHeaders() rebuilds EVERY html response — the static-asset path
+// (nextWithNonce) and the three middleware paths.
+//
+// ORDER MATTERS: injectGtm() must run BEFORE injectScriptNonce(), so the
+// inline dataLayer bootstrap receives the per-request nonce. Without a nonce
+// the meta CSP's script-src blocks it — 'unsafe-inline' was removed from
+// script-src on 2026-11-12, so an un-nonced inline script does not load and
+// the container never initialises.
+//
+// The <noscript> iframe is the second half of the official snippet: without
+// it, visitors with JavaScript disabled are not tracked at all.
+//
+// CSP requirements this creates (buildCsp + the _headers fallback):
+//   script-src  https://www.googletagmanager.com        (gtm.js)
+//   img-src     https://www.googletagmanager.com        (fallback pixel)
+//   frame-src   https://www.googletagmanager.com        (the ns.html iframe)
+//   connect-src https://www.googletagmanager.com        (container beacons)
+//               + the GA4 collection origins, because the container is where
+//                 the Google Analytics tag now lives — see AGENTS.md.
+const GTM_CONTAINER_ID = "GTM-NB69HDF3";
+
+function injectGtm(html) {
+    // Idempotency: the container id appears in both halves of the snippet,
+    // so one check covers both.
+    if (html.includes(GTM_CONTAINER_ID)) return html;
+    const head = `<script async src="https://www.googletagmanager.com/gtm.js?id=${GTM_CONTAINER_ID}"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+</script>`;
+    const body = `<noscript><iframe src="https://www.googletagmanager.com/ns.html?id=${GTM_CONTAINER_ID}" height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>`;
+    let out = html;
+    // The <noscript> iframe goes immediately after the opening <body>, so
+    // the fallback pixel fires before any content renders.
+    if (/<body[^>]*>/i.test(out)) {
+        out = out.replace(/(<body[^>]*>)/i, `$1\n${body}`);
+    } else if (/<html[^>]*>/i.test(out)) {
+        out = out.replace(/(<html[^>]*>)/i, `$1\n<body>\n${body}\n</body>`);
+    }
+    // The loader goes immediately after the opening <head>, as the Google
+    // snippet requires. injectMetaCsp() runs after this function and also
+    // inserts right after <head>, so the CSP meta ends up BEFORE the loader
+    // in the final document — the policy is established before the container
+    // is fetched.
+    if (/<head[^>]*>/i.test(out)) {
+        out = out.replace(/(<head[^>]*>)/i, `$1\n${head}`);
+    } else if (/<html[^>]*>/i.test(out)) {
+        out = out.replace(/(<html[^>]*>)/i, `$1\n<head>\n${head}\n</head>`);
+    } else {
+        out = head + out;
+    }
+    return out;
 }
 
 // Client-side automation fingerprint, injected ahead of the tracker.
@@ -417,6 +488,7 @@ function withCspHeaders(response, text, nonce, context) {
     //    browsers honor meta-delivered CSP identically to header CSP.
     let newText = injectCookieConsent(text);
     newText = injectUmamiTracker(newText, requestUserAgent(context));
+    newText = injectGtm(newText);
     newText = injectScriptNonce(newText, nonce).split(CSP_PLACEHOLDER).join(nonce);
     newText = injectMetaCsp(newText, buildCsp(nonce));
     // Rebuild the body with the same status and the full header set.
