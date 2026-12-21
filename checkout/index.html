@@ -185,7 +185,7 @@ button{font-family:inherit}
 .section.alt{background:var(--bg-alt)}
 
 /* ---------- tier cards ---------- */
-.tiers{display:grid;grid-template-columns:repeat(3,1fr);gap:22px;align-items:start}
+.tiers{display:grid;grid-template-columns:repeat(3,1fr);gap:22px;align-items:stretch}
 .tiers.need-pick .tier{border-color:var(--gold-dim);animation:nudge .3s ease 3}
 @keyframes nudge{0%,100%{transform:none}50%{transform:translateY(-4px)}}
 .tier{
@@ -229,7 +229,7 @@ button{font-family:inherit}
   position:relative;overflow:hidden;border:1px solid var(--line);background:var(--bg-alt);
   aspect-ratio:16/9;display:grid;place-items:center;border-radius:var(--radius-md);
 }
-.player[data-ratio="9/16"] .player-frame{aspect-ratio:9/16;max-width:190px;margin:0 auto}
+.player[data-ratio="9/16"] .player-frame{aspect-ratio:9/16;max-width:190px;max-height:300px;margin:0 auto}
 .player[data-ratio="21/9"] .player-frame{aspect-ratio:21/9}
 .player-video{width:100%;height:100%;object-fit:cover;display:block;background:#111}
 .player.is-live .player-placeholder{display:none}
