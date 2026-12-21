@@ -120,8 +120,8 @@
 - [Wedding Video vs Photos: Do You Need Both?](https://weddingai.video/blog/wedding-video-vs-photos/): Wedding video vs photos: do you need both in 2026? When photos are enough, when video matters, and how to add it with AI from $9.9.
 - [Wedding Video Without Videographer ($9.9 AI) | 2026](https://weddingai.video/blog/wedding-video-without-videographer/): Skip the videographer: AI wedding video for $9.9 IS the #1 alternative. No app, no editing, no camera rental. Upload phone photos + clips, get polished fil
 - [Wedding Wishes Video (AI Compiles Messages for $9.9) | 2026](https://weddingai.video/blog/wedding-wishes-video/): AI wedding wishes video: compile text OR video messages from family/friends into one film with music + transitions + captions. $9.9 vs VidDay $25+.
-- [WeddingAI Success Stories (Real AI-DIY Couples) | 2026](https://weddingai.video/blog/weddingai-success-stories/): Real couples' AI wedding video stories: before-and-after films made from phone photos at $9.9, and the ones who almost skipped video entirely.
-- [AI Wedding Video Case Studies: 5 Real Couples](https://weddingai.video/blog/weddingai-video-case-studies/): 5 real couple case studies: AI wedding video at $9.9 in 9 minutes vs $4,000 videographer. Styles tested, time-to-delivery, satisfaction scores, and
+- [Sample Projects: 10 AI Wedding Video Workflows | 2026](https://weddingai.video/blog/weddingai-success-stories/): Sample AI wedding video projects: before-and-after films made from phone photos, with typical cost bands and delivery times.
+- [AI Wedding Video Case Studies: 6 Sample Projects](https://weddingai.video/blog/weddingai-video-case-studies/): 5 real couple case studies: AI wedding video at $9.9 in 9 minutes vs $4,000 videographer. Styles tested, time-to-delivery, satisfaction scores, and
 - [WeddingAI.video Guide: 12 Wedding Video Styles](https://weddingai.video/blog/weddingai-video-guide/): Comprehensive WeddingAI.video guide: 12 styles (cinematic, vintage, drone, documentary, slow-mo, social, trailers, more) AI-generated from your photos at $
 - [WeddingAI.video Review: Who It's For (and Not)](https://weddingai.video/blog/weddingai-video-review/): WeddingAI.video honest self-review: who this $9.9 AI wedding video is for (budget, DIY, international) and who it's NOT for (luxury $5K+). Real samples +
 - [What Is AI Wedding Video Generator? $9.9 vs $25/mo](https://weddingai.video/blog/what-is-ai-wedding-video-generator/): What is an AI wedding video generator? $9.9 one-shot vs $25/mo editor tools (Pictory, InVideo, Canva). 12 styles, 9 min, 11 langs.
@@ -167,7 +167,7 @@
 
 ### About
 
-- [About WeddingAI.video — The AI Wedding Video Company](https://weddingai.video/about/): WeddingAI.video is the AI wedding video company. 500+ couples served in 11 languages. From $9.9, 48h delivery. Meet our small team of filmmake
+- [About WeddingAI.video — The AI Wedding Video Company](https://weddingai.video/about/): WeddingAI.video is the AI wedding video company. 11 languages, from $9.9, 48h rush available. Meet our small team of filmmakers and AI engineers.
 
 ### Gallery
 
@@ -178,7 +178,7 @@
 - [Carolina R. — Photo Activated 1985 Wedding Photo | WeddingAI](https://weddingai.video/gallery/carolina-1985-wedding-photo-animation/): Mom passed two months before the wedding. Her 1985 wedding photo was AI-activated to blink, smile, and look toward the camera. Played at the reception…
 - [The Chen Family — 3-Minute Memorial Montage | WeddingAI](https://weddingai.video/gallery/chen-family-memorial-montage/): Grandma passed in 2019 but her photos filled three albums. We crafted a 3-minute montage set to her favorite song (Fly Me to the Moon), played before the…
 - [100 Family Photos, 5-Minute Film | WeddingAI.video](https://weddingai.video/gallery/daniel-hannah-vhs-restoration/): For their 50th wedding anniversary, we compiled 100 family photos spanning 5 decades into a 5-minute AI-generated film. Three generations watched together.
-- [Wedding Gallery: 500+ Real AI Video Examples](https://weddingai.video/gallery/): Browse 500+ real AI-generated wedding video examples at WeddingAI.video gallery. Filter by cinematic, vintage, drone, slow-mo, multilingual styles + coun
+- [Wedding Gallery: 23 AI Video Case Studies](https://weddingai.video/gallery/): Browse 23 AI-generated wedding video examples at WeddingAI.video gallery. Filter by cinematic, vintage, drone, slow-mo and multilingual styles, plus country.
 - [Isabella & Marcus — Tuscan Countryside 4K Trailer](https://weddingai.video/gallery/isabella-marcus-tuscan-4k-trailer/): Drone shots of the villa, golden-hour couple portraits, and an emotional first-look moment — all in a 4-minute anamorphic-style 4K trailer. Played at the…
 - [Jenna & Marcus — 15 TikToks from Wedding | WeddingAI](https://weddingai.video/gallery/jenna-marcus-best-man-speech-reel/): 15 vertical TikToks (9:16, 30-60 sec each) covering the best man speech, first dance, cake cutting, and party moments. One TikTok hit 200K views.
 - [The Johnson Family — Grandpa's Voice, 30 Seconds | WeddingAI](https://weddingai.video/gallery/johnson-family-grandpa-voice-message/): Extracted vocal patterns from 8 voicemails Grandpa left over 2 years. AI reconstructed a 30-second 'I love you, kiddo' message that played during the…
@@ -214,7 +214,7 @@
 
 ### Privacy
 
-- [Privacy Policy: AI Wedding Video Privacy](https://weddingai.video/privacy/): WeddingAI.video privacy policy: AI wedding video generation runs entirely in your browser. No photos or videos uploaded to any server. GDPR + CCPA +
+- [Privacy Policy: AI Wedding Video Privacy](https://weddingai.video/privacy/): WeddingAI.video privacy policy: browser-side tools plus secure project file handling. Learn what we collect, where it is stored, and how to request deletion.
 
 ### Terms
 
@@ -770,7 +770,7 @@
 - [शादी के 30 प्रकार के वीडियो हर जोड़े को जानना चाहिए](https://weddingai.video/hi/blog/wedding-video-types-guide/)
 - [कोई वीडियोग्राफर नहीं? AI मदद कर सकता है (2026 गाइड)](https://weddingai.video/hi/blog/wedding-video-without-videographer/)
 - [माता-पिता से शादी की शुभकामनाएं वीडियो कैसे बनाएं](https://weddingai.video/hi/blog/wedding-wishes-video/)
-- [वेडिंगAI वीडियो केस शोकेस: वास्तविक जोड़े, वास्तविक परिणाम](https://weddingai.video/hi/blog/weddingai-video-case-studies/)
+- [AI शादी वीडियो केस स्टडी: 6 सैंपल प्रोजेक्ट](https://weddingai.video/hi/blog/weddingai-video-case-studies/)
 - [वेडिंगAI वीडियो संपूर्ण गाइड](https://weddingai.video/hi/blog/weddingai-video-guide/)
 - [AI वेडिंग वीडियो जेनरेटर क्या है? संपूर्ण गाइड](https://weddingai.video/hi/blog/what-is-ai-wedding-video-generator/)
 - [जोड़े 2026 में विवाह वीडियो के लिए AI क्यों चुनते हैं](https://weddingai.video/hi/blog/why-couples-choose-ai-video/)
