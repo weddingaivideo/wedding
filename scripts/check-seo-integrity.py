@@ -109,7 +109,8 @@ REVIEW_SUPPORTED = {
 # Top-level directories that ARE part of the public site. A tracked file
 # inside one of these is published on purpose.
 PUBLIC_DIRS = {
-    "about", "ai-wedding-video-generator", "ar", "blog", "captions", "de", "es",
+    "about", "ai-wedding-video-generator", "ar", "blog", "captions", "checkout",
+    "de", "es",
     "fonts", "fr", "gallery", "guides", "hi", "i18n", "images", "ja", "js",
     "order", "planning-tools", "pricing", "privacy", "pt", "resources", "ru",
     "search", "services", "styles", "success", "terms", "th", "tools", "zh",

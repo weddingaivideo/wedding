@@ -139,6 +139,17 @@ if ('serviceWorker' in navigator) {
         .wa-video-link::after { content: "\25B6"; position: absolute; left: 50%; top: 50%; transform: translate(-50%, -50%); width: 48px; height: 48px; border-radius: 50%; background: rgba(0,0,0,0.55); color: #fff; display: flex; align-items: center; justify-content: center; font-size: 1rem; padding-left: 4px; }
         .wa-video-link:hover::after { background: rgba(0,0,0,0.75); }
     </style>
+<style>
+
+    /* 2026-12-21 — nested <a> repair (see internal-tools/fix-nested-anchors.py).
+       The outer card link became a <div> plus a stretched overlay link; the
+       inner poster link stays on top of it. Without this the browser parser
+       split every card in two and the grid lost a column to an empty white
+       card. */
+    .service-sub-card { position: relative; }
+    .service-sub-card .wa-video-link { position: relative; z-index: 2; }
+    .service-sub-card-overlay { position: absolute; inset: 0; z-index: 1; border-radius: inherit; text-decoration: none; }
+    </style>
 </head>
 <body>
 
@@ -459,24 +470,27 @@ if ('serviceWorker' in navigator) {
                     <p class="section-intro" style="text-align:left;margin:0;" data-i18n="services.personalization.multilingual.p_text.pair_it_with_intro.c3d4e5f6">These services combine well with what you&rsquo;re looking at. 2+ services get a 10&ndash;20% bundle discount.</p>
                 </header>
                 <div class="service-sub-list" style="display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:var(--spacing-md);">
-                    <a href="/services/absence-compensation/family-message/" class="service-sub-card" style="display:block;background:var(--color-white);border:1px solid var(--color-border);border-radius:var(--radius-lg);padding:var(--spacing-lg);text-decoration:none;color:inherit;transition:var(--transition);">
+                    <div class="service-sub-card" style="display:block;background:var(--color-white);border:1px solid var(--color-border);border-radius:var(--radius-lg);padding:var(--spacing-lg);text-decoration:none;color:inherit;transition:var(--transition);">
                         <a class="wa-video-link" href="/gallery/sophie-david-family-messages/" aria-label="Sophie &amp; David — wedding couple watching family video call grid from around the world"><video poster="/images/case-sophie-david-family-messages-poster.webp" preload="none" playsinline width="1280" height="720" aria-label="Sophie &amp; David — wedding couple watching family video call grid from around the world"></video></a>
                         <h3 style="margin-top:var(--spacing-sm);" data-i18n="services.personalization.multilingual.h4_text.card1_title.c3d4e5f6">Remote Family Video Message</h3>
                         <p data-i18n="services.personalization.multilingual.p_text.card1_desc.c3d4e5f6">Record messages from international relatives and integrate them into the multilingual film.</p>
                         <span class="price-hint" data-i18n="services.span_text.from_149.82399004">From $149</span>
-                    </a>
-                    <a href="/services/absence-compensation/family-tribute/" class="service-sub-card" style="display:block;background:var(--color-white);border:1px solid var(--color-border);border-radius:var(--radius-lg);padding:var(--spacing-lg);text-decoration:none;color:inherit;transition:var(--transition);">
+                    </div>
+                    <a class="service-sub-card-overlay" href="/services/absence-compensation/family-message/"><span class="sr-only">Learn more</span></a>
+                    <div class="service-sub-card" style="display:block;background:var(--color-white);border:1px solid var(--color-border);border-radius:var(--radius-lg);padding:var(--spacing-lg);text-decoration:none;color:inherit;transition:var(--transition);">
                         <a class="wa-video-link" href="/gallery/johnson-family-grandpa-voice-message/" aria-label="The Johnson Family — bride listening to grandfather's reconstructed voice message"><video poster="/images/case-johnson-grandpa-voice-poster.webp" preload="none" playsinline width="1280" height="720" aria-label="The Johnson Family — bride listening to grandfather's reconstructed voice message"></video></a>
                         <h3 style="margin-top:var(--spacing-sm);" data-i18n="services.multilingual.h4_text.related_family_tribute_title.bc6a2e6a">Family Tribute</h3>
                         <p data-i18n="services.multilingual.p_text.related_family_tribute_desc.f1180de9">Honor a deceased loved one with a tribute — then translate it for family in different countries.</p>
                         <span class="price-hint" data-i18n="services.span_text.from_149.82399004">From $149</span>
-                    </a>
-                    <a href="/services/personalization/ai-video-generator/" class="service-sub-card" style="display:block;background:var(--color-white);border:1px solid var(--color-border);border-radius:var(--radius-lg);padding:var(--spacing-lg);text-decoration:none;color:inherit;transition:var(--transition);">
+                    </div>
+                    <a class="service-sub-card-overlay" href="/services/absence-compensation/family-tribute/"><span class="sr-only">Learn more</span></a>
+                    <div class="service-sub-card" style="display:block;background:var(--color-white);border:1px solid var(--color-border);border-radius:var(--radius-lg);padding:var(--spacing-lg);text-decoration:none;color:inherit;transition:var(--transition);">
                         <a class="wa-video-link" href="/gallery/sarah-james-super8-wedding-film/" aria-label="Sarah &amp; James — 47 hero photos animated into a 4-minute cinematic film"><video poster="/images/case-sarah-james-super8-poster.webp" preload="none" playsinline width="1376" height="768" aria-label="Sarah &amp; James — 47 hero photos animated into a 4-minute cinematic film"></video></a>
                         <h3 style="margin-top:var(--spacing-sm);" data-i18n="services.personalization.multilingual.h4_text.card2_title.c3d4e5f6">AI Wedding Video Generator</h3>
                         <p data-i18n="services.personalization.multilingual.p_text.card2_desc.c3d4e5f6">Build the main film first, then create multilingual versions for each branch of the family.</p>
                         <span class="price-hint" data-i18n="services.span_text.from_199.94483485">From $199</span>
-                    </a>
+                    </div>
+                    <a class="service-sub-card-overlay" href="/services/personalization/ai-video-generator/"><span class="sr-only">Learn more</span></a>
                 </div>
             </div>
         

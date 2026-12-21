@@ -126,6 +126,17 @@ if ('serviceWorker' in navigator) {
         .wa-video-link::after { content: "\25B6"; position: absolute; left: 50%; top: 50%; transform: translate(-50%, -50%); width: 48px; height: 48px; border-radius: 50%; background: rgba(0,0,0,0.55); color: #fff; display: flex; align-items: center; justify-content: center; font-size: 1rem; padding-left: 4px; }
         .wa-video-link:hover::after { background: rgba(0,0,0,0.75); }
     </style>
+<style>
+
+    /* 2026-12-21 — nested <a> repair (see internal-tools/fix-nested-anchors.py).
+       The outer card link became a <div> plus a stretched overlay link; the
+       inner poster link stays on top of it. Without this the browser parser
+       split every card in two and the grid lost a column to an empty white
+       card. */
+    .service-sub-card { position: relative; }
+    .service-sub-card .wa-video-link { position: relative; z-index: 2; }
+    .service-sub-card-overlay { position: absolute; inset: 0; z-index: 1; border-radius: inherit; text-decoration: none; }
+    </style>
 </head>
 <body>
 
@@ -423,24 +434,27 @@ if ('serviceWorker' in navigator) {
                     <p class="section-intro" style="text-align:left;margin:0;" data-i18n="services.absence-compensation.family-message.p_text.pair_it_with_intro.a7b8c9d0">These services combine well with what you&rsquo;re looking at. 2+ services get a 10&ndash;20% bundle discount.</p>
                 </header>
                 <div class="service-sub-list" style="display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:var(--spacing-md);">
-                    <a href="/services/absence-compensation/family-tribute/" class="service-sub-card" style="display:block;background:var(--color-white);border:1px solid var(--color-border);border-radius:var(--radius-lg);padding:var(--spacing-lg);text-decoration:none;color:inherit;transition:var(--transition);">
+                    <div class="service-sub-card" style="display:block;background:var(--color-white);border:1px solid var(--color-border);border-radius:var(--radius-lg);padding:var(--spacing-lg);text-decoration:none;color:inherit;transition:var(--transition);">
                         <a class="wa-video-link" href="/gallery/johnson-family-grandpa-voice-message/" aria-label="The Johnson Family — bride listening to grandfather's reconstructed voice message"><video poster="/images/case-johnson-grandpa-voice-poster.webp" preload="none" playsinline width="1280" height="720" aria-label="The Johnson Family — bride listening to grandfather's reconstructed voice message"></video></a>
                         <h3 style="margin-top:var(--spacing-sm);" data-i18n="services.absence-compensation.family-message.h4_text.card1_title.a7b8c9d0">Tribute to Loved Ones</h3>
                         <p data-i18n="services.absence-compensation.family-message.p_text.card1_desc.a7b8c9d0">For a loved one who has passed, combine remote messages with a photo-activation tribute.</p>
                         <span class="price-hint" data-i18n="services.span_text.from_149.82399004">From $149</span>
-                    </a>
-                    <a href="/services/personalization/multilingual/" class="service-sub-card" style="display:block;background:var(--color-white);border:1px solid var(--color-border);border-radius:var(--radius-lg);padding:var(--spacing-lg);text-decoration:none;color:inherit;transition:var(--transition);">
+                    </div>
+                    <a class="service-sub-card-overlay" href="/services/absence-compensation/family-tribute/"><span class="sr-only">Learn more</span></a>
+                    <div class="service-sub-card" style="display:block;background:var(--color-white);border:1px solid var(--color-border);border-radius:var(--radius-lg);padding:var(--spacing-lg);text-decoration:none;color:inherit;transition:var(--transition);">
                         <a class="wa-video-link" href="/gallery/carlos-sofia-three-language-wedding-film/" aria-label="Carlos &amp; Sofia — Barcelona wedding with Spanish, Catalan, and English speeches"><video poster="/images/case-carlos-sofia-3-language-poster.webp" preload="none" playsinline width="1280" height="720" aria-label="Carlos &amp; Sofia — Barcelona wedding with Spanish, Catalan, and English speeches"></video></a>
                         <h3 style="margin-top:var(--spacing-sm);" data-i18n="services.absence-compensation.family-message.h4_text.card2_title.a7b8c9d0">Multilingual Wedding Video</h3>
                         <p data-i18n="services.absence-compensation.family-message.p_text.card2_desc.a7b8c9d0">Translate and dub your full film for international family.</p>
                         <span class="price-hint" data-i18n="services.span_text.from_99.96638139">From $99</span>
-                    </a>
-                    <a href="/services/video-enhancement/vintage-restoration/" class="service-sub-card" style="display:block;background:var(--color-white);border:1px solid var(--color-border);border-radius:var(--radius-lg);padding:var(--spacing-lg);text-decoration:none;color:inherit;transition:var(--transition);">
+                    </div>
+                    <a class="service-sub-card-overlay" href="/services/personalization/multilingual/"><span class="sr-only">Learn more</span></a>
+                    <div class="service-sub-card" style="display:block;background:var(--color-white);border:1px solid var(--color-border);border-radius:var(--radius-lg);padding:var(--spacing-lg);text-decoration:none;color:inherit;transition:var(--transition);">
                         <a class="wa-video-link" href="/gallery/daniel-hannah-vhs-restoration/" aria-label="1987 wedding — VHS to 4K restoration, before and after"><video poster="/images/case-1987-vhs-restoration-poster.webp" preload="none" playsinline width="1280" height="720" aria-label="1987 wedding — VHS to 4K restoration, before and after"></video></a>
                         <h3 style="margin-top:var(--spacing-sm);" data-i18n="services.family-message.h4_text.related_vintage_restoration_title.f2fa5b14">Vintage Restoration</h3>
                         <p data-i18n="services.family-message.p_text.related_vintage_restoration_desc.4e0efcc3">Mix restored family archive footage into the message video — past and present side-by-side.</p>
                         <span class="price-hint" data-i18n="services.span_text.from_149.82399004">From $149</span>
-                    </a>
+                    </div>
+                    <a class="service-sub-card-overlay" href="/services/video-enhancement/vintage-restoration/"><span class="sr-only">Learn more</span></a>
                 </div>
             </div>
         

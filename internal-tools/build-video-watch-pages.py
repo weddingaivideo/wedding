@@ -687,6 +687,44 @@ for rel in changed:
     print("   ", rel)
 
 # --------------------------------------------------------------------------
+# 4b. Repair nested <a> (invalid HTML) on the pages this script just wrote
+# --------------------------------------------------------------------------
+# Step 4 above wraps every marketing-page <video> in <a class="wa-video-link">.
+# Where that <video> already sits inside another <a> -- the homepage Featured
+# Stories cards and the service pages' related-service cards -- the result is
+# an <a> inside an <a>. That is invalid HTML: the browser's parser closes the
+# OUTER anchor and re-parents the content, so the outer card ends up EMPTY.
+# Measured on production (2026-12-21) the homepage Featured Stories grid
+# rendered 18 items instead of 6, with an empty white card in column 1.
+#
+# fix-nested-anchors.py turns the outer <a> into a <div> plus a stretched
+# overlay link, and leaves the inner poster link on top of it.
+import importlib.util as _ilu
+
+_fix_spec = _ilu.spec_from_file_location(
+    "fix_nested_anchors",
+    os.path.join(os.path.dirname(os.path.abspath(__file__)), "fix-nested-anchors.py"),
+)
+_fna = _ilu.module_from_spec(_fix_spec)
+_fix_spec.loader.exec_module(_fna)
+
+_fixed = 0
+for _rel in changed:
+    _p = os.path.join(ROOT, _rel)
+    if not os.path.exists(_p):
+        continue
+    with open(_p, encoding="utf-8") as _fh:
+        _txt = _fh.read()
+    _new, _classes = _fna.fix_text(_txt)
+    if _new == _txt:
+        continue
+    _new = _fna.inject_css(_new, _fna.css_for(_classes))
+    with open(_p, "w", encoding="utf-8", newline="") as _fh:
+        _fh.write(_new)
+    _fixed += 1
+print(f"nested-anchor repair: {_fixed} of {len(changed)} changed page(s) rewritten")
+
+# --------------------------------------------------------------------------
 # 5. sitemap-video.xml + sitemap index + language sitemaps + robots.txt
 # --------------------------------------------------------------------------
 video_sitemap = ['<?xml version="1.0" encoding="UTF-8"?>',

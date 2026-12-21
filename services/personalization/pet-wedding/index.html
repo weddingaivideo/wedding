@@ -137,6 +137,17 @@ if ('serviceWorker' in navigator) {
         .wa-video-link::after { content: "\25B6"; position: absolute; left: 50%; top: 50%; transform: translate(-50%, -50%); width: 48px; height: 48px; border-radius: 50%; background: rgba(0,0,0,0.55); color: #fff; display: flex; align-items: center; justify-content: center; font-size: 1rem; padding-left: 4px; }
         .wa-video-link:hover::after { background: rgba(0,0,0,0.75); }
     </style>
+<style>
+
+    /* 2026-12-21 — nested <a> repair (see internal-tools/fix-nested-anchors.py).
+       The outer card link became a <div> plus a stretched overlay link; the
+       inner poster link stays on top of it. Without this the browser parser
+       split every card in two and the grid lost a column to an empty white
+       card. */
+    .service-sub-card { position: relative; }
+    .service-sub-card .wa-video-link { position: relative; z-index: 2; }
+    .service-sub-card-overlay { position: absolute; inset: 0; z-index: 1; border-radius: inherit; text-decoration: none; }
+    </style>
 </head>
 <body>
 
@@ -484,24 +495,27 @@ if ('serviceWorker' in navigator) {
                     <p class="section-intro" style="text-align:left;margin:0;" data-i18n="services.personalization.pet-wedding.p_text.pair_it_with_intro.b2c3d4e5">These services combine well with what you&rsquo;re looking at. 2+ services get a 10&ndash;20% bundle discount.</p>
                 </header>
                 <div class="service-sub-list" style="display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:var(--spacing-md);">
-                    <a href="/services/personalization/meme-generator/" class="service-sub-card" style="display:block;background:var(--color-white);border:1px solid var(--color-border);border-radius:var(--radius-lg);padding:var(--spacing-lg);text-decoration:none;color:inherit;transition:var(--transition);">
+                    <div class="service-sub-card" style="display:block;background:var(--color-white);border:1px solid var(--color-border);border-radius:var(--radius-lg);padding:var(--spacing-lg);text-decoration:none;color:inherit;transition:var(--transition);">
                         <a class="wa-video-link" href="/gallery/williams-family-wedding-gif-pack/" aria-label="The Williams Family — Aunt Linda's shocked cake-cutting face became the family's universal response GIF"><video poster="/images/case-williams-family-30-gifs-aunt-linda-poster.webp" preload="none" playsinline width="1376" height="768" aria-label="The Williams Family — Aunt Linda's shocked cake-cutting face became the family's universal response GIF"></video></a>
                         <h3 style="margin-top:var(--spacing-sm);" data-i18n="services.personalization.pet-wedding.h4_text.card1_title.b2c3d4e5">Wedding GIFs &amp; Memes</h3>
                         <p data-i18n="services.personalization.pet-wedding.p_text.card1_desc.b2c3d4e5">Pull shareable pet-reaction clips from the same footage for the family group chat.</p>
                         <span class="price-hint" data-i18n="services.span_text.from_79.00659996">From $79</span>
-                    </a>
-                    <a href="/services/personalization/wedding-trailer/" class="service-sub-card" style="display:block;background:var(--color-white);border:1px solid var(--color-border);border-radius:var(--radius-lg);padding:var(--spacing-lg);text-decoration:none;color:inherit;transition:var(--transition);">
+                    </div>
+                    <a class="service-sub-card-overlay" href="/services/personalization/meme-generator/"><span class="sr-only">Learn more</span></a>
+                    <div class="service-sub-card" style="display:block;background:var(--color-white);border:1px solid var(--color-border);border-radius:var(--radius-lg);padding:var(--spacing-lg);text-decoration:none;color:inherit;transition:var(--transition);">
                         <a class="wa-video-link" href="/gallery/isabella-marcus-tuscan-4k-trailer/" aria-label="Isabella &amp; Marcus — Tuscan countryside 4K cinematic wedding trailer"><video poster="/images/case-isabella-marcus-tuscan-4k-trailer-poster.webp" preload="none" playsinline width="1376" height="768" aria-label="Isabella &amp; Marcus — Tuscan countryside 4K cinematic wedding trailer"></video></a>
                         <h3 style="margin-top:var(--spacing-sm);" data-i18n="services.pet-wedding.h4_text.related_wedding_trailer_title.0b2445ca">Wedding Trailer</h3>
                         <p data-i18n="services.pet-wedding.p_text.related_wedding_trailer_desc.50d07851">Open your real trailer with a 5-second pet cameo — the best hook on social.</p>
                         <span class="price-hint" data-i18n="services.span_text.from_399.31596268">From $399</span>
-                    </a>
-                    <a href="/services/personalization/cartoon-style/" class="service-sub-card" style="display:block;background:var(--color-white);border:1px solid var(--color-border);border-radius:var(--radius-lg);padding:var(--spacing-lg);text-decoration:none;color:inherit;transition:var(--transition);">
+                    </div>
+                    <a class="service-sub-card-overlay" href="/services/personalization/wedding-trailer/"><span class="sr-only">Learn more</span></a>
+                    <div class="service-sub-card" style="display:block;background:var(--color-white);border:1px solid var(--color-border);border-radius:var(--radius-lg);padding:var(--spacing-lg);text-decoration:none;color:inherit;transition:var(--transition);">
                         <a class="wa-video-link" href="/gallery/liu-wang-ghibli-style-wedding-film/" aria-label="Liu &amp; Wang — Studio Ghibli style watercolor animation of a wedding"><video poster="/images/case-liu-wang-ghibli-wedding-film-poster.webp" preload="none" playsinline width="1376" height="768" aria-label="Liu &amp; Wang — Studio Ghibli style watercolor animation of a wedding"></video></a>
                         <h3 style="margin-top:var(--spacing-sm);" data-i18n="services.pet-wedding.h4_text.related_cartoon_style_title.bcbaeb08">Cartoon Style</h3>
                         <p data-i18n="services.pet-wedding.p_text.related_cartoon_style_desc.61e02410">Animate your pet wedding into a 30-second Pixar-style short — perfect for the couple's thank-you video.</p>
                         <span class="price-hint" data-i18n="services.span_text.from_149.82399004">From $149</span>
-                    </a>
+                    </div>
+                    <a class="service-sub-card-overlay" href="/services/personalization/cartoon-style/"><span class="sr-only">Learn more</span></a>
                 </div>
             </div>
         

@@ -131,6 +131,17 @@ if ('serviceWorker' in navigator) {
         .wa-video-link::after { content: "\25B6"; position: absolute; left: 50%; top: 50%; transform: translate(-50%, -50%); width: 48px; height: 48px; border-radius: 50%; background: rgba(0,0,0,0.55); color: #fff; display: flex; align-items: center; justify-content: center; font-size: 1rem; padding-left: 4px; }
         .wa-video-link:hover::after { background: rgba(0,0,0,0.75); }
     </style>
+<style>
+
+    /* 2026-12-21 — nested <a> repair (see internal-tools/fix-nested-anchors.py).
+       The outer card link became a <div> plus a stretched overlay link; the
+       inner poster link stays on top of it. Without this the browser parser
+       split every card in two and the grid lost a column to an empty white
+       card. */
+    .service-sub-card { position: relative; }
+    .service-sub-card .wa-video-link { position: relative; z-index: 2; }
+    .service-sub-card-overlay { position: absolute; inset: 0; z-index: 1; border-radius: inherit; text-decoration: none; }
+    </style>
 </head>
 <body>
 
@@ -473,24 +484,27 @@ if ('serviceWorker' in navigator) {
                     <p class="section-intro" style="text-align:left;margin:0;" data-i18n="services.vintage_restoration.p_text.pair_it_with_intro.e8f9a0b1">These services combine well with what you&rsquo;re looking at. 2+ services get a 10&ndash;20% bundle discount.</p>
                 </header>
                 <div class="service-sub-list" style="display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:var(--spacing-md);">
-                    <a href="/services/video-enhancement/slow-motion/" class="service-sub-card" style="display:block;background:var(--color-white);border:1px solid var(--color-border);border-radius:var(--radius-lg);padding:var(--spacing-lg);text-decoration:none;color:inherit;transition:var(--transition);">
+                    <div class="service-sub-card" style="display:block;background:var(--color-white);border:1px solid var(--color-border);border-radius:var(--radius-lg);padding:var(--spacing-lg);text-decoration:none;color:inherit;transition:var(--transition);">
                         <a class="wa-video-link" href="/gallery/maria-david-first-dance-slow-motion/" aria-label="Mike &amp; Rachel — first dance at 120fps slow motion"><video poster="/images/case-slow-motion-dance-poster.webp" preload="none" playsinline width="1376" height="768" aria-label="Mike &amp; Rachel — first dance at 120fps slow motion"></video></a>
                         <h3 style="margin-top:var(--spacing-sm);" data-i18n="services.vintage_restoration.h4_text.card1_title.e8f9a0b1">Slow Motion</h3>
                         <p data-i18n="services.vintage_restoration.p_text.card1_desc.e8f9a0b1">After restoration, add cinematic slow-mo to your parents' first dance.</p>
                         <span class="price-hint" data-i18n="services.span_text.from_99.96638139">From $99</span>
-                    </a>
-                    <a href="/services/personalization/ai-video-generator/" class="service-sub-card" style="display:block;background:var(--color-white);border:1px solid var(--color-border);border-radius:var(--radius-lg);padding:var(--spacing-lg);text-decoration:none;color:inherit;transition:var(--transition);">
+                    </div>
+                    <a class="service-sub-card-overlay" href="/services/video-enhancement/slow-motion/"><span class="sr-only">Learn more</span></a>
+                    <div class="service-sub-card" style="display:block;background:var(--color-white);border:1px solid var(--color-border);border-radius:var(--radius-lg);padding:var(--spacing-lg);text-decoration:none;color:inherit;transition:var(--transition);">
                         <a class="wa-video-link" href="/gallery/sarah-james-super8-wedding-film/" aria-label="Sarah &amp; James — 47 hero photos animated into a 4-minute cinematic film"><video poster="/images/case-sarah-james-super8-poster.webp" preload="none" playsinline width="1376" height="768" aria-label="Sarah &amp; James — 47 hero photos animated into a 4-minute cinematic film"></video></a>
                         <h3 style="margin-top:var(--spacing-sm);" data-i18n="services.vintage_restoration.h4_text.card2_title.e8f9a0b1">AI Wedding Video Generator</h3>
                         <p data-i18n="services.vintage_restoration.p_text.card2_desc.e8f9a0b1">Build new B-roll in matching style to splice in alongside your restored footage.</p>
                         <span class="price-hint" data-i18n="services.span_text.from_199.94483485">From $199</span>
-                    </a>
-                    <a href="/services/absence-compensation/family-tribute/" class="service-sub-card" style="display:block;background:var(--color-white);border:1px solid var(--color-border);border-radius:var(--radius-lg);padding:var(--spacing-lg);text-decoration:none;color:inherit;transition:var(--transition);">
+                    </div>
+                    <a class="service-sub-card-overlay" href="/services/personalization/ai-video-generator/"><span class="sr-only">Learn more</span></a>
+                    <div class="service-sub-card" style="display:block;background:var(--color-white);border:1px solid var(--color-border);border-radius:var(--radius-lg);padding:var(--spacing-lg);text-decoration:none;color:inherit;transition:var(--transition);">
                         <a class="wa-video-link" href="/gallery/johnson-family-grandpa-voice-message/" aria-label="The Johnson Family — bride listening to grandfather's reconstructed voice message"><video poster="/images/case-johnson-grandpa-voice-poster.webp" preload="none" playsinline width="1280" height="720" aria-label="The Johnson Family — bride listening to grandfather's reconstructed voice message"></video></a>
                         <h3 style="margin-top:var(--spacing-sm);" data-i18n="services.vintage-restoration.h4_text.related_family_tribute_title.2642cb53">Family Tribute</h3>
                         <p data-i18n="services.vintage-restoration.p_text.related_family_tribute_desc.3f149339">Restored footage pairs beautifully with a tribute for a 30th/40th/50th anniversary video.</p>
                         <span class="price-hint" data-i18n="services.span_text.from_149.82399004">From $149</span>
-                    </a>
+                    </div>
+                    <a class="service-sub-card-overlay" href="/services/absence-compensation/family-tribute/"><span class="sr-only">Learn more</span></a>
                 </div>
             </div>
         </section>

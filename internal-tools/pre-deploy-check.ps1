@@ -1355,6 +1355,35 @@ try {
     Write-Host "  www.$prodDomain -> lookup unavailable" -ForegroundColor DarkGray
 }
 
+# ---------- 10. Nested <a> (invalid HTML) ----------
+Write-Host "[10] Nested <a> elements (invalid HTML)"
+# An <a> inside an <a> makes the browser's parser close the OUTER anchor and
+# re-parent the content, leaving the outer card empty. On production
+# (2026-12-21) that turned the homepage Featured Stories grid into 18 grid
+# items instead of 6, with an empty white card in column 1.
+$anchorScript = "$root\internal-tools\fix-nested-anchors.py"
+if (Test-Path $anchorScript) {
+    $py = $null
+    foreach ($candidate in @("python", "python3", "py")) {
+        $cmd = Get-Command $candidate -ErrorAction SilentlyContinue
+        if ($cmd) { $py = $candidate; break }
+    }
+    if ($py) {
+        $anchorOutput = & $py $anchorScript --check --root $root 2>&1
+        $anchorExit = $LASTEXITCODE
+        if ($anchorExit -eq 0) {
+            Pass "No nested <a> in any HTML page"
+        } else {
+            Fail "Nested <a> found - the browser will split these cards and leave an empty white block. Run 'python internal-tools/fix-nested-anchors.py' to repair."
+            $anchorOutput | Select-Object -Last 15 | ForEach-Object { Write-Host "        $_" -ForegroundColor Red }
+        }
+    } else {
+        Warn "Python not found in PATH; skipping nested-anchor check."
+    }
+} else {
+    Warn "internal-tools\fix-nested-anchors.py not found; skipping nested-anchor check"
+}
+
 # ---------- Summary ----------
 Write-Host ""
 Write-Host "=== Summary ===" -ForegroundColor Cyan

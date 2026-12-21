@@ -136,6 +136,17 @@ if ('serviceWorker' in navigator) {
         .wa-video-link::after { content: "\25B6"; position: absolute; left: 50%; top: 50%; transform: translate(-50%, -50%); width: 48px; height: 48px; border-radius: 50%; background: rgba(0,0,0,0.55); color: #fff; display: flex; align-items: center; justify-content: center; font-size: 1rem; padding-left: 4px; }
         .wa-video-link:hover::after { background: rgba(0,0,0,0.75); }
     </style>
+<style>
+
+    /* 2026-12-21 — nested <a> repair (see internal-tools/fix-nested-anchors.py).
+       The outer card link became a <div> plus a stretched overlay link; the
+       inner poster link stays on top of it. Without this the browser parser
+       split every card in two and the grid lost a column to an empty white
+       card. */
+    .case-card { position: relative; }
+    .case-card .wa-video-link { position: relative; z-index: 2; }
+    .case-card-overlay { position: absolute; inset: 0; z-index: 1; border-radius: inherit; text-decoration: none; }
+    </style>
 </head>
 <body>
 
@@ -281,7 +292,7 @@ if ('serviceWorker' in navigator) {
             </header>
 
             <div class="cases-grid">
-                <a class="case-card" href="/gallery/" style="display:block;text-decoration:none;color:inherit;cursor:pointer;" aria-label="1987 Wedding — Restored from VHS">
+                <div class="case-card" style="display:block;text-decoration:none;color:inherit;cursor:pointer;">
                     <div class="case-img">
                         <a class="wa-video-link" href="/gallery/daniel-hannah-vhs-restoration/" aria-label="1987 wedding video — VHS to 4K restoration, before and after"><video poster="/images/case-1987-vhs-restoration-poster-640.webp" preload="none" playsinline width="1280" height="720" aria-label="1987 wedding video — VHS to 4K restoration, before and after"></video></a>
   </div>
@@ -291,9 +302,10 @@ if ('serviceWorker' in navigator) {
                             <p data-i18n="index.p_text.the_original_tape_was_so_damaged_we_cou.70952932">"The original tape was so damaged we couldn't even make out faces. WeddingAI.video restored it to something we can actually watch and share with our kids."</p>
                             <cite>— The Williams Family, Ohio, USA</cite>
                         </div>
-                </a>
+                </div>
+                <a class="case-card-overlay" href="/gallery/" aria-label="1987 Wedding — Restored from VHS"><span class="sr-only">View the full case study</span></a>
 
-                <a class="case-card" href="/gallery/" style="display:block;text-decoration:none;color:inherit;cursor:pointer;" aria-label="Sarah & James — Cinematic Wedding Trailer">
+                <div class="case-card" style="display:block;text-decoration:none;color:inherit;cursor:pointer;">
                     <div class="case-img">
                         <a class="wa-video-link" href="/gallery/sarah-james-super8-wedding-film/" aria-label="Sarah &amp;amp; James — 47 hero photos animated into a 4-minute Super 8mm-style cinematic film, Brooklyn rooftop at golden hour"><video poster="/images/case-sarah-james-super8-poster.webp" preload="none" playsinline width="1376" height="768" aria-label="Sarah &amp;amp; James — 47 hero photos animated into a 4-minute Super 8mm-style cinematic film, Brooklyn rooftop at golden hour"></video></a>
                     </div>
@@ -303,9 +315,10 @@ if ('serviceWorker' in navigator) {
                             <p data-i18n="index.p_text.we_wanted_something_beyond_the_traditio.92702439">"We wanted something beyond the traditional slideshow. They created a Hollywood-style trailer that made our wedding look like a movie premiere."</p>
                             <cite>— Sarah M., New York, USA</cite>
                         </div>
-                </a>
+                </div>
+                <a class="case-card-overlay" href="/gallery/" aria-label="Sarah & James — Cinematic Wedding Trailer"><span class="sr-only">View the full case study</span></a>
 
-                <a class="case-card" href="/gallery/" style="display:block;text-decoration:none;color:inherit;cursor:pointer;" aria-label="Bella & Max — Pet Wedding Special">
+                <div class="case-card" style="display:block;text-decoration:none;color:inherit;cursor:pointer;">
                     <div class="case-img">
                         <a class="wa-video-link" href="/gallery/bella-max-pet-wedding-film/" aria-label="Bella and Max — golden retriever pet wedding ceremony"><video poster="/images/case-pet-wedding-poster-640.webp" preload="none" playsinline width="1280" height="720" aria-label="Bella and Max — golden retriever pet wedding ceremony"></video></a>
   </div>
@@ -315,9 +328,10 @@ if ('serviceWorker' in navigator) {
                             <p data-i18n="index.p_text.our_dog_is_our_family_the_pet_wedding_v.95851002">"Our dog is our family. The pet wedding video was the highlight of our anniversary party — everyone was in tears laughing and crying at the same time."</p>
                             <cite>— James & Emily R., London, UK</cite>
                         </div>
-                </a>
+                </div>
+                <a class="case-card-overlay" href="/gallery/" aria-label="Bella & Max — Pet Wedding Special"><span class="sr-only">View the full case study</span></a>
 
-                <a class="case-card" href="/gallery/" style="display:block;text-decoration:none;color:inherit;cursor:pointer;" aria-label="The Kim Family — 5 Formats, 2M TikTok Views">
+                <div class="case-card" style="display:block;text-decoration:none;color:inherit;cursor:pointer;">
                     <div class="case-img">
                         <a class="wa-video-link" href="/gallery/kim-family-social-media-pack/" aria-label="The Kim Family — Seoul wedding trailer that was reformatted into 5 social media cuts (16:9 YouTube, 9:16 TikTok, 1:1 Instagram, 9:16 Stories, 4:5 Feed)"><video poster="/images/case-kim-family-5-format-social-poster-640.webp" preload="none" playsinline width="1376" height="768" aria-label="The Kim Family — Seoul wedding trailer that was reformatted into 5 social media cuts (16:9 YouTube, 9:16 TikTok, 1:1 Instagram, 9:16 Stories, 4:5 Feed)"></video></a>
                     </div>
@@ -327,9 +341,10 @@ if ('serviceWorker' in navigator) {
                             <p class="case-meta" data-i18n="gallery.p_text.seoul_south_korea_october_2024.71464147">Seoul, South Korea · October 2024</p>
                             <p data-i18n="index.p_text.one_source_video_5_formats_all_100k_view.70532618">One source video → 5 formats → all 100K+ views across platforms. The vertical TikTok got picked up by a wedding influencer.</p>
                         </div>
-                </a>
+                </div>
+                <a class="case-card-overlay" href="/gallery/" aria-label="The Kim Family — 5 Formats, 2M TikTok Views"><span class="sr-only">View the full case study</span></a>
 
-                <a class="case-card" href="/services/absence-compensation/family-tribute/" style="display:block;text-decoration:none;color:inherit;cursor:pointer;" aria-label="Carolina R. — Mom's 1985 Photo Came Alive">
+                <div class="case-card" style="display:block;text-decoration:none;color:inherit;cursor:pointer;">
                     <div class="case-img">
                         <a class="wa-video-link" href="/gallery/carolina-1985-wedding-photo-animation/" aria-label="Carolina R. — 1985 wedding photo AI-activated to blink, smile, and look toward the camera, played at the reception during a quiet moment"><video poster="/images/case-carolina-r-photo-activated-1985-poster.webp" preload="none" playsinline width="1280" height="720" aria-label="Carolina R. — 1985 wedding photo AI-activated to blink, smile, and look toward the camera, played at the reception during a quiet moment"></video></a>
   </div>
@@ -339,9 +354,10 @@ if ('serviceWorker' in navigator) {
                             <p class="case-meta" data-i18n="gallery.p_text.austin_tx_march_2024.60472644">Austin, TX · March 2024</p>
                             <p data-i18n="index.p_text.mam_passed_two_months_before_the_wedding.98008791">Mamá passed two months before the wedding. Her 1985 wedding photo was gently brought to life — and the whole table cried. <span class="case-body-link">Read the full story →</span></p>
                         </div>
-                </a>
+                </div>
+                <a class="case-card-overlay" href="/services/absence-compensation/family-tribute/" aria-label="Carolina R. — Mom's 1985 Photo Came Alive"><span class="sr-only">View the full case study</span></a>
 
-                <a class="case-card" href="/gallery/" style="display:block;text-decoration:none;color:inherit;cursor:pointer;" aria-label="The Williams Family — 30 GIFs, Family Icon">
+                <div class="case-card" style="display:block;text-decoration:none;color:inherit;cursor:pointer;">
                     <div class="case-img">
                         <a class="wa-video-link" href="/gallery/williams-family-wedding-gif-pack/" aria-label="The Williams Family — Aunt Linda's shocked cake-cutting face became the family's universal response GIF, reused 50+ times in the group chat"><video poster="/images/case-williams-family-30-gifs-aunt-linda-poster-640.webp" preload="none" playsinline width="1376" height="768" aria-label="The Williams Family — Aunt Linda's shocked cake-cutting face became the family's universal response GIF, reused 50+ times in the group chat"></video></a>
                     </div>
@@ -351,7 +367,8 @@ if ('serviceWorker' in navigator) {
                             <p class="case-meta" data-i18n="gallery.p_text.columbus_oh_september_2024.54308434">Columbus, OH · September 2024</p>
                             <p data-i18n="index.p_text.30_wedding_gifs_for_the_family_group_cha.85040609">30 wedding GIFs for the family group chat. Aunt Linda's cake-cutting face became the family's universal response GIF — reused 50+ times.</p>
                         </div>
-                </a>
+                </div>
+                <a class="case-card-overlay" href="/gallery/" aria-label="The Williams Family — 30 GIFs, Family Icon"><span class="sr-only">View the full case study</span></a>
             </div>
 
             <div class="section-cta" style="text-align: center; margin-top: var(--spacing-xl);">
