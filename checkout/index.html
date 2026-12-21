@@ -1242,8 +1242,14 @@ function validate(){
   return problems;
 }
 
-/* ---------- submit → PayPal (no network request from this page) ---------- */
-orderForm.addEventListener('submit', function(ev){
+/* ---------- submit → create the order, then hand off to PayPal ---------- */
+/* Backend contract (Cloudflare Pages file-based routing, hyphenated):
+     POST /api/order-create   -> { ok, order_id, pay_url, status_url, provider }
+   The order record is written to KV before the redirect, so the pipeline can
+   pick the order up even when PayPal has no webhook yet. */
+const ORDER_API = '/api/order-create';
+
+orderForm.addEventListener('submit', async function(ev){
   ev.preventDefault();
   clearErrors();
 
@@ -1269,7 +1275,42 @@ orderForm.addEventListener('submit', function(ev){
     return;
   }
 
-  window.location.href = link;
+  /* 1) create the order (same-origin POST) */
+  const fd = new FormData(orderForm);
+  fd.set('sku', state.sku);
+  fd.set('agree_terms', termsPolicy.checked ? 'true' : 'false');
+  fd.set('agree_refund', termsSample.checked ? 'true' : 'false');
+
+  payBtn.disabled = true;
+  const originalLabel = payBtn.textContent;
+  payBtn.textContent = 'Creating your order…';
+
+  let created = null;
+  try{
+    const res = await fetch(ORDER_API, { method:'POST', body: fd });
+    const body = await res.json().catch(() => ({}));
+    if(!res.ok || !body.ok){
+      payBtn.disabled = false;
+      payBtn.textContent = originalLabel;
+      showErrors(['We could not start your order (' + ((body && body.error) || res.status) + '). Please try again, or email us at order@weddingai.video.']);
+      return;
+    }
+    created = body;
+  }catch(err){
+    payBtn.disabled = false;
+    payBtn.textContent = originalLabel;
+    showErrors(['Network problem while starting your order. Please try again, or email us at order@weddingai.video.']);
+    return;
+  }
+
+  /* 2) hand off to PayPal (the order id rides along in the return URL) */
+  const target = created.pay_url || link;
+  if(created.order_id){
+    const joiner = target.indexOf('?') === -1 ? '?' : '&';
+    window.location.href = target + joiner + 'order_id=' + encodeURIComponent(created.order_id);
+  } else {
+    window.location.href = target;
+  }
 });
 
 /* keep the demo honest: the button label and the link preview always follow the selection */

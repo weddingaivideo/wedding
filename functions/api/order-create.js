@@ -132,7 +132,7 @@ export async function onRequestPost({ request, env }) {
     provider: checkout.provider,
     mode: checkout.mode,
     pay_url: checkout.pay_url,
-    status_url: `https://weddingai.video/order/status/?id=${id}`,
+    status_url: `https://weddingai.video/api/order-status?id=${id}`,
     note: checkout.note || null,
   });
 }

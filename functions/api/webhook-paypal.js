@@ -46,8 +46,17 @@ export async function onRequestPost({ request, env }) {
   }
 
   const key = `ord:${ev.order_id}`;
-  const cur = await kv.get(key, { type: "json" });
-  if (!cur) return json({ ok: true, ignored: "order_not_found" });
+  // NOTE: never kv.get(key, { type: "json" }) — on a missing key the runtime
+  // throws while parsing the empty body, which turns the response into the
+  // site's HTML 404 page instead of a JSON error.
+  const curRaw = await kv.get(key);
+  if (!curRaw) return json({ ok: true, ignored: "order_not_found" });
+  let cur = null;
+  try {
+    cur = JSON.parse(curRaw);
+  } catch {
+    return json({ ok: false, error: "corrupt_record" }, 500);
+  }
 
   const rec = { ...cur };
   rec.provider_event_id = ev.event_id;
@@ -86,11 +95,19 @@ export async function onRequestPost({ request, env }) {
     await kv.put(key, JSON.stringify(rec), { expirationTtl: ORDER_TTL_SECONDS });
     // 取消未开始的任务
     const jobKey = `job:${rec.order_id}`;
-    const job = await kv.get(jobKey, { type: "json" });
-    if (job && job.status === "queued") {
-      await kv.put(jobKey, JSON.stringify({ ...job, status: "cancelled" }), {
-        expirationTtl: 60 * 60 * 24 * 30,
-      });
+    const jobRaw = await kv.get(jobKey);
+    if (jobRaw) {
+      let job = null;
+      try {
+        job = JSON.parse(jobRaw);
+      } catch {
+        job = null;
+      }
+      if (job && job.status === "queued") {
+        await kv.put(jobKey, JSON.stringify({ ...job, status: "cancelled" }), {
+          expirationTtl: 60 * 60 * 24 * 30,
+        });
+      }
     }
     return json({ ok: true, order_id: rec.order_id, status: "refunded" });
   }

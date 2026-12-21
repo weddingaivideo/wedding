@@ -43,8 +43,17 @@ export async function onRequestGet({ request, env }) {
   const id = new URL(request.url).searchParams.get("id") || "";
   if (!/^WS-\d{8}-[A-Z0-9]{4}$/.test(id)) return json({ ok: false, error: "bad_id" }, 400);
 
-  const rec = await kv.get(`ord:${id}`, { type: "json" });
-  if (!rec) return json({ ok: false, error: "not_found" }, 404);
+  // NOTE: do NOT use kv.get(key, { type: "json" }) here — on a missing key the
+  // runtime tries to JSON.parse an empty body and throws, which turns the
+  // response into the site's HTML 404 page instead of our JSON error.
+  const raw = await kv.get(`ord:${id}`);
+  if (!raw) return json({ ok: false, error: "not_found" }, 404);
+  let rec = null;
+  try {
+    rec = JSON.parse(raw);
+  } catch {
+    return json({ ok: false, error: "corrupt_record" }, 500);
+  }
 
   const sku = SKUS[rec.sku] || {};
   return json({

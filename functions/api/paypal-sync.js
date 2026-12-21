@@ -43,8 +43,14 @@ export async function onRequestGet({ request, env }) {
   const mark = url.searchParams.get("mark");
   if (mark) {
     if (!/^WS-\d{8}-[A-Z0-9]{4}$/.test(mark)) return json({ ok: false, error: "bad_id" }, 400);
-    const rec = await kv.get(`ord:${mark}`, { type: "json" });
-    if (!rec) return json({ ok: false, error: "not_found" }, 404);
+    const rawMark = await kv.get(`ord:${mark}`);
+    if (!rawMark) return json({ ok: false, error: "not_found" }, 404);
+    let rec = null;
+    try {
+      rec = JSON.parse(rawMark);
+    } catch {
+      return json({ ok: false, error: "corrupt_record" }, 500);
+    }
     if (rec.status === "paid" || rec.status === "delivered") {
       return json({ ok: true, order_id: mark, status: rec.status, already: true });
     }
@@ -80,14 +86,28 @@ export async function onRequestGet({ request, env }) {
   const manual = [];
 
   for (const k of list.keys) {
-    const rec = await kv.get(k.name, { type: "json" });
-    if (!rec) continue;
+    const rawRec = await kv.get(k.name);
+    if (!rawRec) continue;
+    let rec = null;
+    try {
+      rec = JSON.parse(rawRec);
+    } catch {
+      continue;
+    }
     checked++;
 
     if (rec.status === "paid" || rec.status === "queued" || rec.status === "generating") {
       // 任务丢了就补回来（渲染 worker 可能已消费并删除）
       const jobKey = `job:${rec.order_id}`;
-      const job = await kv.get(jobKey, { type: "json" });
+      const rawJob = await kv.get(jobKey);
+      let job = null;
+      if (rawJob) {
+        try {
+          job = JSON.parse(rawJob);
+        } catch {
+          job = null;
+        }
+      }
       if (!job && rec.status === "paid") {
         await kv.put(
           jobKey,
