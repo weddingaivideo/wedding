@@ -148,7 +148,11 @@ def fix_text(text: str):
                (' aria-label="%s"' % aria.replace('"', "&quot;")) if aria else "",
                label)
         )
-        out = out[:open_s] + div_tag + out[open_e:close_s] + "</div>" + overlay + out[close_e:]
+        # The overlay goes INSIDE the card, as its last child: it is
+        # position:absolute;inset:0, so it needs the card to be its
+        # containing block. Emitted after the card it would become a
+        # separate grid item and re-break the grid.
+        out = out[:open_s] + div_tag + out[open_e:close_s] + overlay + "</div>" + out[close_e:]
         if cls.strip():
             classes.append(cls.strip())
 
