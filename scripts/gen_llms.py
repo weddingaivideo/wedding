@@ -12,74 +12,16 @@ referenced by AI crawlers (GPTBot, ClaudeBot, etc.) for index discovery.
 """
 import os
 import re
+import json
+import sys
 from pathlib import Path
 from datetime import date
 
-ROOT = Path(os.environ.get("WEDDINGAI_ROOT") or Path(__file__).resolve().parent.parent)
-SITE = "https://weddingai.video"
-EXCLUDE_DIRS = {"admin", "functions", "tmp", "__pycache__", "qa", "i18n",
-                "js", "styles", "scripts", "docs", "search", "internal-docs",
-                "internal-admin", "google-site-verification.html"}
-# The scratch directory in this repo is ".tmp/" (leading dot) — a DIFFERENT
-# path from "tmp/", so the rule above never covered it. It holds ~1,448
-# one-off translation scratch copies of real pages (e.g. .tmp/ar_home_post.html)
-# which are git-ignored and never deployed. Without this exclusion the
-# generator indexed them as real pages under bogus URLs like
-# "https://weddingai.video/.tmp/ar_home_post.html".
-#
-# Verified 2026-12-12: with .tmp/ excluded the generator sees 1,312 real
-# pages; with it included, 2,760 — and 0 of the .tmp URLs collided with a
-# real page, so they would all have been published as duplicates.
-EXCLUDE_DIRS.add(".tmp")
-
-def all_html():
-    out = []
-    for p in ROOT.rglob("*.html"):
-        parts = {str(x) for x in p.parts}
-        if parts & EXCLUDE_DIRS:
-            continue
-        if p.name in {"google-site-verification.html", "offline.html", "404.html"}:
-            continue
-        out.append(p)
-    return sorted(out)
-
-def extract_meta(text: str) -> tuple[str, str]:
-    """Return (title, description) from HTML <head>.
-
-    Handles both bare <title>TEXT</title> and attribute-laden
-    <title data-i18n="...">TEXT</title> (the pattern used throughout the
-    site — most pages wrap the title in a data-i18n attribute so the
-    i18n pipeline can replace it on non-English pages).
-    """
-    title = ""
-    m = re.search(r"<title(?:\s[^>]*)?>([^<]+)</title>", text, re.IGNORECASE)
-    if m:
-        title = m.group(1).strip()
-        # Decode any HTML entities the title may contain
-        title = (title
-                 .replace("&amp;", "&").replace("&lt;", "<").replace("&gt;", ">")
-                 .replace("&quot;", '"').replace("&#39;", "'").replace("&nbsp;", " ")
-                 .replace("&mdash;", "—").replace("&ndash;", "–"))
-    desc = ""
-    # data-i18n-attr="content:..." is the i18n-aware pattern; fall back to
-    # the static <meta name="description" content="..."> form for the few
-    # pages that don't have i18n attr wrapping.
-    m = re.search(r'<meta\s+name="description"(?:\s+data-i18n-attr="[^"]*")?\s+content="([^"]+)"', text, re.IGNORECASE)
-    if m:
-        desc = m.group(1).strip()
-        desc = (desc
-                .replace("&amp;", "&").replace("&lt;", "<").replace("&gt;", ">")
-                .replace("&quot;", '"').replace("&#39;", "'").replace("&nbsp;", " ")
-                .replace("&mdash;", "—").replace("&ndash;", "–"))
-    return title, desc
-
-def path_to_url(p: Path) -> str:
-    rel = p.relative_to(ROOT).as_posix()
-    if rel == "index.html":
-        return SITE + "/"
-    if rel.endswith("/index.html"):
-        return SITE + "/" + rel[:-len("index.html")]
-    return SITE + "/" + rel
+sys.path.insert(0, str(Path(__file__).resolve().parent))
+from llms_extract import (  # noqa: E402
+    ROOT, SITE, all_html, path_to_url, strip_noise, html_to_text,
+    extract_meta, page_body_text, page_fingerprint,
+)
 
 def section_for(p: Path) -> str:
     rel = p.relative_to(ROOT).as_posix()
@@ -146,23 +88,8 @@ print(f"llms.txt: {len(llms_lines)} lines, {sum(1 for L in llms_lines if L.start
 # --- llms-full.txt (full text) ---
 def strip_nav(text: str) -> str:
     """Best-effort: drop <nav>, <header>, <footer> blocks for denser content."""
-    text = re.sub(r"<nav[\s\S]*?</nav>", "", text, flags=re.IGNORECASE)
-    text = re.sub(r"<header[\s\S]*?</header>", "", text, flags=re.IGNORECASE)
-    text = re.sub(r"<footer[\s\S]*?</footer>", "", text, flags=re.IGNORECASE)
-    text = re.sub(r"<script[\s\S]*?</script>", "", text, flags=re.IGNORECASE)
-    text = re.sub(r"<style[\s\S]*?</style>", "", text, flags=re.IGNORECASE)
-    return text
+    return strip_noise(text)
 
-def html_to_text(html: str) -> str:
-    """Crude HTML → text. Good enough for LLM ingestion."""
-    # Remove tags
-    text = re.sub(r"<[^>]+>", " ", html)
-    # Decode common entities
-    text = (text.replace("&amp;", "&").replace("&lt;", "<").replace("&gt;", ">")
-                .replace("&quot;", '"').replace("&#39;", "'").replace("&nbsp;", " "))
-    # Collapse whitespace
-    text = re.sub(r"\s+", " ", text)
-    return text.strip()
 
 full_chunks = [
     f"# WeddingAI.video — full text index for LLM ingestion",
@@ -171,6 +98,7 @@ full_chunks = [
     "",
 ]
 
+fingerprints = {}
 for p in all_html():
     title, desc = extract_meta(p.read_text(encoding="utf-8", errors="ignore"))
     url = path_to_url(p)
@@ -185,6 +113,16 @@ for p in all_html():
     full_chunks.append("")
     full_chunks.append("---")
     full_chunks.append("")
+    fingerprints[url] = page_fingerprint(p)
 
 (ROOT / "llms-full.txt").write_text("\n".join(full_chunks), encoding="utf-8")
 print(f"llms-full.txt: {len(full_chunks)} sections, {(ROOT / 'llms-full.txt').stat().st_size:,} bytes")
+
+# Fingerprint file: the staleness oracle for scripts/check-llms-fresh.py.
+# It records the hash of the exact text written for each page, so a later
+# edit to any page is detected without comparing prose.
+(ROOT / "llms-full.fingerprints.json").write_text(
+    json.dumps(fingerprints, ensure_ascii=False, indent=1, sort_keys=True),
+    encoding="utf-8",
+)
+print(f"llms-full.fingerprints.json: {len(fingerprints)} page fingerprints")

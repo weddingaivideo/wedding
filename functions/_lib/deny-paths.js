@@ -67,6 +67,7 @@ export const DENY_EXACT = [
     "/_redirects",
     "/_headers",
     "/_headers.bak",
+    "/_routes.json",
     // Repository metadata — publishes the deploy's ignore rules and the
     // line-ending policy. Harmless alone, but it maps the whole layout.
     "/.gitignore",

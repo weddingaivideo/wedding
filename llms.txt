@@ -207,6 +207,7 @@
 ### Order
 
 - [Free Wedding Video Quote in 24h at $9.9](https://weddingai.video/order/): Free AI wedding video quote in 24 hours, free preview sample, no-obligation flow at $9.9. 500+ couples, 11 languages.
+- [Track Your Order | WeddingAI.video](https://weddingai.video/order/status/): Check the status of your WeddingAI.video order — payment, production, rendering and delivery — and download your finished MP4.
 
 ### Success
 
@@ -340,6 +341,7 @@
 - [محرر فيديو الزفاف: قص وتحويل الفيديو مجانًا](https://weddingai.video/ar/tools/wedding-video-editor/): قصّ فيديو الزفاف، غيّر حجمه وصدّره بصيغة MP4 أو WebM أو MKV من متصفحك. بلا رفع أو تسجيل حساب أو علامة مائية. مجاني
 - [صانع فيديو دعوة زفاف مجاني — بطاقة متحركة | WeddingAI.video](https://weddingai.video/ar/tools/wedding-video-invitation-maker/): صانع دعوات فيديو لحفل الزفاف مجانًا - بطاقة متحركة مقاس 9:16 تحتوي على الأسماء والتاريخ والصور واقتراحات الموسيقى و5 قوالب. مصمم خصيصًا لـ Instagram Reels.
 - [كاتب نذر الزفاف: بناء النذور الشخصية في أربعة أجزاء (مجانًا)](https://weddingai.video/ar/tools/wedding-vow-writer/): أداة إنشاء نذور الزفاف المجانية باستخدام البنية المكونة من أربعة أجزاء التي يستخدمها الأزواج الأمريكيون.
+- [Order Your Wedding Video | WeddingAI.video](https://weddingai.video/checkout/): One-time payment, no subscription. Sample Clip $9.9, Vertical Reel $29.9, Wedding Trailer $79. Secure checkout via PayPal.
 - [Günstiges Hochzeitsvideo mit KI: Traumvideo ohne Traumpreis](https://weddingai.video/de/blog/affordable-wedding-video-ai/): Kein Budget für einen Hochzeitsvideofilmer? So erstellen KI-Tools aus Fotos und Handyvideos atemberaubende Hochzeitsvideos – ganz ohne Profi.
 - [Traditioneller vs. KI-Schnitt: Was passt für euch?](https://weddingai.video/de/blog/ai-editor-vs-traditional-editing/): Vergleichen Sie traditionelle und KI-automatische Bearbeitung für Hochzeitsvideos. Was spart Zeit und Geld und liefert beeindruckende Ergebnisse?
 - [Fotos zu Video mit KI: Eure Hochzeitsfotos werden zum Film](https://weddingai.video/de/blog/ai-photos-to-wedding-video/): Entdecken Sie die KI-Technologie, die statische Hochzeitsfotos in Kinovideos mit realistischen Bewegungen und emotionalem Storytelling verwandelt.
