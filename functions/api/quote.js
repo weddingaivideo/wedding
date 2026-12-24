@@ -1,4 +1,4 @@
-/**
+﻿/**
  * Cloudflare Pages Function — /api/quote
  * Receives the order form POST, sends the inquiry to order@weddingai.video via Resend,
  * and redirects the user to the thank-you page.
@@ -261,7 +261,7 @@ async function updateLeadStatus(env, key, emailStatus, resendStatus, resendError
 // 所有失败仍然写进 KV（lead 状态字段 resend_status / resend_error / email_status=failed），
 // 巡检靠：(1) daily cron 重试；(2) 操作员手动 GET /api/dead-letters?token=&status=failed。
 
-export async function onRequestPost({ request, env, ctx }) {
+export async function onRequestPost({ request, env, waitUntil }) {
     const reqUrl = new URL(request.url);
     const origin_base = `${reqUrl.protocol}//${reqUrl.host}`;
 
@@ -365,7 +365,7 @@ export async function onRequestPost({ request, env, ctx }) {
             name: formData.get("name"), email, country: formData.get("country"),
             service: formData.get("service"), serviceLabel: label(SERVICE_LABELS, formData.get("service")),
             budget: formData.get("budget"), details: formData.get("details"), refId, status: "failed",
-        }, ctx);
+        }, waitUntil);
         // UX test 2026-10-20 (UX-004): this branch used to return a raw 500
         // text/plain page, so the browser sat on /api/quote and the customer
         // never saw their reference number — even though the lead was safely
@@ -424,7 +424,7 @@ export async function onRequestPost({ request, env, ctx }) {
                 name: formData.get("name"), email, country: formData.get("country"),
                 service: formData.get("service"), serviceLabel: label(SERVICE_LABELS, formData.get("service")),
                 budget: formData.get("budget"), details: formData.get("details"), refId, status: "failed",
-            }, ctx);
+            }, waitUntil);
             // 告警已移除 — 失败信息留在 KV + console，巡检靠 cron + 操作员查 /api/dead-letters
             // Redirect with status=pending so the success page can warn the user
             return redirect303(origin_base, successUrl("pending"));
@@ -442,7 +442,7 @@ export async function onRequestPost({ request, env, ctx }) {
             name: formData.get("name"), email, country: formData.get("country"),
             service: formData.get("service"), serviceLabel: label(SERVICE_LABELS, formData.get("service")),
             budget: formData.get("budget"), details: formData.get("details"), refId, status: "ok",
-        }, ctx);
+        }, waitUntil);
         return redirect303(origin_base, successUrl(null));
     } catch (e) {
         // 网络层失败（fetch throw）——告诉用户 + 保留 lead
@@ -485,7 +485,7 @@ function alertMessage(d) {
     return lines.join("\n");
 }
 
-async function sendLeadAlert(env, d, ctx) {
+async function sendLeadAlert(env, d, waitUntil) {
     const message = alertMessage(d);
     const webhook = (env.ALERT_WEBHOOK_URL || "").trim();
     const tasks = [];
@@ -539,7 +539,7 @@ async function sendLeadAlert(env, d, ctx) {
         return;
     }
     const p = Promise.allSettled(tasks).then(() => undefined);
-    if (ctx && typeof ctx.waitUntil === "function") ctx.waitUntil(p);
+    if (typeof waitUntil === "function") waitUntil(p);
     else await p;
 }
 

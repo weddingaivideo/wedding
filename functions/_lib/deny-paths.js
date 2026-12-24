@@ -68,6 +68,7 @@ export const DENY_EXACT = [
     "/_headers",
     "/_headers.bak",
     "/_routes.json",
+    "/llms-full.fingerprints.json",
     // Repository metadata — publishes the deploy's ignore rules and the
     // line-ending policy. Harmless alone, but it maps the whole layout.
     "/.gitignore",
