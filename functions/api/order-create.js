@@ -97,8 +97,8 @@ export async function onRequestPost({ request, env }) {
   const checkout = await createCheckout(env, {
     order_id: id,
     sku,
-    return_url: `https://weddingai.video/order/?paid=1&id=${id}`,
-    cancel_url: `https://weddingai.video/order/?cancel=1&id=${id}`,
+    return_url: `https://weddingai.video/order/status/?id=${id}&paid=1`,
+    cancel_url: `https://weddingai.video/order/status/?id=${id}&cancel=1`,
   });
 
   const record = {
@@ -132,7 +132,7 @@ export async function onRequestPost({ request, env }) {
     provider: checkout.provider,
     mode: checkout.mode,
     pay_url: checkout.pay_url,
-    status_url: `https://weddingai.video/api/order-status?id=${id}`,
+    status_url: `https://weddingai.video/order/status/?id=${id}`,
     note: checkout.note || null,
   });
 }

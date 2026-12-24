@@ -1,0 +1,24 @@
+{
+  "version": 1,
+  "include": ["/*"],
+  "exclude": [
+    "/images/*",
+    "/fonts/*",
+    "/js/*",
+    "/styles/*",
+    "/i18n/*",
+    "/styles.css",
+    "/styles.min.css",
+    "/jsbundle.js",
+    "/favicon.ico",
+    "/favicon.svg",
+    "/icon-*.png",
+    "/icon-*.webp",
+    "/apple-touch-icon.png",
+    "/manifest.json",
+    "/ads.txt",
+    "/robots.txt",
+    "/5067b1e4382cb39d55b68727db7c4011.txt",
+    "/.well-known/*"
+  ]
+}

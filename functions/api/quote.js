@@ -261,7 +261,7 @@ async function updateLeadStatus(env, key, emailStatus, resendStatus, resendError
 // 所有失败仍然写进 KV（lead 状态字段 resend_status / resend_error / email_status=failed），
 // 巡检靠：(1) daily cron 重试；(2) 操作员手动 GET /api/dead-letters?token=&status=failed。
 
-export async function onRequestPost({ request, env }) {
+export async function onRequestPost({ request, env, ctx }) {
     const reqUrl = new URL(request.url);
     const origin_base = `${reqUrl.protocol}//${reqUrl.host}`;
 
@@ -361,6 +361,11 @@ export async function onRequestPost({ request, env }) {
             "Configure RESEND_API_KEY in Cloudflare Pages → Settings → Environment variables.";
         console.error(failLog);
         await updateLeadStatus(env, leadKey, "failed", 0, "missing_api_key");
+        await sendLeadAlert(env, {
+            name: formData.get("name"), email, country: formData.get("country"),
+            service: formData.get("service"), serviceLabel: label(SERVICE_LABELS, formData.get("service")),
+            budget: formData.get("budget"), details: formData.get("details"), refId, status: "failed",
+        }, ctx);
         // UX test 2026-10-20 (UX-004): this branch used to return a raw 500
         // text/plain page, so the browser sat on /api/quote and the customer
         // never saw their reference number — even though the lead was safely
@@ -415,6 +420,11 @@ export async function onRequestPost({ request, env }) {
             // 这里把状态翻成 "failed" 并记录 Resend 错误码 + 错误体。
             await updateLeadStatus(env, leadKey, "failed", res.status, errBody);
             console.log(`[LEAD STATUS] ref=${refId || "—"} key=${leadKey || "—"} → failed (resend_status=${res.status})`);
+            await sendLeadAlert(env, {
+                name: formData.get("name"), email, country: formData.get("country"),
+                service: formData.get("service"), serviceLabel: label(SERVICE_LABELS, formData.get("service")),
+                budget: formData.get("budget"), details: formData.get("details"), refId, status: "failed",
+            }, ctx);
             // 告警已移除 — 失败信息留在 KV + console，巡检靠 cron + 操作员查 /api/dead-letters
             // Redirect with status=pending so the success page can warn the user
             return redirect303(origin_base, successUrl("pending"));
@@ -428,6 +438,11 @@ export async function onRequestPost({ request, env }) {
         const resendId = resJson && resJson.id ? resJson.id : null;
         await updateLeadStatus(env, leadKey, "sent", res.status, null, resendId);
         console.log(`[QUOTE OK] ref=${refId || "—"} name=${formData.get("name")} email=${formData.get("email")} country=${formData.get("country")} service=${formData.get("service")} to=${to.address} resend_id=${resendId || "—"} lead=${leadKey || "—"} (status=sent, delivery pending read-back)`);
+        await sendLeadAlert(env, {
+            name: formData.get("name"), email, country: formData.get("country"),
+            service: formData.get("service"), serviceLabel: label(SERVICE_LABELS, formData.get("service")),
+            budget: formData.get("budget"), details: formData.get("details"), refId, status: "ok",
+        }, ctx);
         return redirect303(origin_base, successUrl(null));
     } catch (e) {
         // 网络层失败（fetch throw）——告诉用户 + 保留 lead
@@ -438,6 +453,94 @@ export async function onRequestPost({ request, env }) {
         console.log(`[LEAD STATUS] ref=${refId || "—"} key=${leadKey || "—"} → failed (resend_status=0 / network)`);
         return redirect303(origin_base, successUrl("pending"));
     }
+}
+
+// ---------------------------------------------------------------------------
+// 询价落地告警（阶段 0，2026-12-24）
+// ---------------------------------------------------------------------------
+// 目标：新线索提交后 5 分钟内老板能在手机上看到，而不是"第二天开邮箱才发现"。
+// 1) env.ALERT_WEBHOOK_URL 存在 → POST 一条 JSON 通知
+//      · 微信 / 企业微信机器人（qyapi.weixin.qq.com）用 msgtype=text 结构
+//      · 其他（Slack / Discord / 通用 webhook）用 { text, content }
+// 2) 无论有没有 webhook，都再发一封 Resend 邮件到 env.ALERT_EMAIL（默认 = 收件邮箱）
+//    —— 手机上的企业邮 App 开着推送时，这条邮件就是手机通知
+// 3) 告警失败只写日志，绝不影响客户提交（线索本体在第 348 行就已经进 KV 了）
+const ALERT_FROM = "WeddingAI Alert <noreply@weddingai.video>";
+
+function alertMessage(d) {
+    const lines = [
+        `🔔 新询价 · ${d.serviceLabel || d.service || "wedding video"}`,
+        `姓名: ${d.name || "—"}`,
+        `邮箱: ${d.email || "—"}`,
+        `国家: ${d.country || "—"}`,
+        `预算: ${d.budget || "—"}`,
+        `参考号: ${d.refId || "—"}`,
+    ];
+    if (d.status === "failed") {
+        lines.push("⚠️ 询价邮件投递失败，线索已存 KV，请到 /api/dead-letters 查看并重投。");
+    }
+    if (d.details) {
+        lines.push(`备注: ${String(d.details).replace(/\s+/g, " ").slice(0, 240)}`);
+    }
+    return lines.join("\n");
+}
+
+async function sendLeadAlert(env, d, ctx) {
+    const message = alertMessage(d);
+    const webhook = (env.ALERT_WEBHOOK_URL || "").trim();
+    const tasks = [];
+
+    if (webhook) {
+        tasks.push((async () => {
+            try {
+                const isWeCom = /qyapi\.weixin\.qq\.com/i.test(webhook);
+                const body = isWeCom
+                    ? { msgtype: "text", text: { content: message } }
+                    : { text: message, content: message };
+                const r = await fetch(webhook, {
+                    method: "POST",
+                    headers: { "Content-Type": "application/json" },
+                    body: JSON.stringify(body),
+                });
+                console.log(`[ALERT WEBHOOK] status=${r.status}`);
+            } catch (e) {
+                console.warn(`[ALERT WEBHOOK FAIL] ${String(e && e.message ? e.message : e)}`);
+            }
+        })());
+    }
+
+    const apiKey = (env.RESEND_API_KEY || "").replace(/^\ufeff+/, "").trim();
+    const to = (env.ALERT_EMAIL || env.TO_EMAIL || "").trim();
+    if (apiKey && to) {
+        tasks.push((async () => {
+            try {
+                const r = await fetch("https://api.resend.com/emails", {
+                    method: "POST",
+                    headers: {
+                        "Authorization": `Bearer ${apiKey}`,
+                        "Content-Type": "application/json",
+                    },
+                    body: JSON.stringify({
+                        from: ALERT_FROM,
+                        to: [to],
+                        subject: `🔔 新询价 · ${d.serviceLabel || d.service || "wedding video"} · ${d.name || "—"}`,
+                        text: message,
+                    }),
+                });
+                console.log(`[ALERT EMAIL] to=${to} status=${r.status}`);
+            } catch (e) {
+                console.warn(`[ALERT EMAIL FAIL] ${String(e && e.message ? e.message : e)}`);
+            }
+        })());
+    }
+
+    if (!tasks.length) {
+        console.log("[ALERT SKIP] no ALERT_WEBHOOK_URL and no alert email configured");
+        return;
+    }
+    const p = Promise.allSettled(tasks).then(() => undefined);
+    if (ctx && typeof ctx.waitUntil === "function") ctx.waitUntil(p);
+    else await p;
 }
 
 function redirect303(origin_base, location) {
