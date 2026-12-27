@@ -1314,10 +1314,16 @@ function localizeHubPageHead(html, dict, lang, restNorm) {
 //   homepage_faq.q1.{name,text} ... homepage_faq.q10.{name,text}   (home page)
 //   pricing_faq.q1.{name,text} ... pricing_faq.q6.{name,text}      (pricing page)
 //
-// Scope detection: each FAQPage block in the HTML carries either 10
-// Question nodes (home page) or 6 (pricing page). We pick the prefix
-// whose q1 key exists in the dict AND whose entry count matches the
-// Question count we see in the block.
+// Scope detection: BY PAGE PATH, not by the number of Question nodes.
+//
+// The old rule ("10 questions -> homepage_faq, 6 -> pricing_faq, anything
+// else -> homepage_faq") rewrote EVERY FAQPage block on every non-English
+// page: a 6-question service page was given the PRICING questions, and
+// every 3/4/5-question page (the guides, the tool pages, the service pages)
+// was given the HOMEPAGE questions - so the structured data never matched
+// the visible FAQ. Only the home page and the pricing page own a dedicated
+// FAQ namespace, so only those two are rewritten; every other page keeps its
+// own static FAQPage block.
 //
 // Within the matched scope, we walk mainEntity in source order and
 // rewrite the i-th Question's `name` and `acceptedAnswer.text` from
@@ -1328,45 +1334,26 @@ function localizeHubPageHead(html, dict, lang, restNorm) {
 // escaped to `<\u002fscript>` (and `<` to `\u003c`) so the embedded JSON
 // cannot break out of the <script> tag (defensive — original HTML doesn't
 // escape either, but this future-proofs the content).
-function replaceFaqJsonLd(html, dict, lang) {
+function replaceFaqJsonLd(html, dict, lang, rest) {
     if (!dict || lang === DEFAULT_LANG) return html;
+
+    // rest = the path without the language prefix ("/pricing/",
+    // "/services/...", "/" for the home page).
+    const scopePath = (rest || "/").replace(/\/+$/, "") || "/";
+    let prefix = null;
+    if (scopePath === "/") prefix = "homepage_faq";
+    else if (scopePath === "/pricing") prefix = "pricing_faq";
+    // Every other page keeps its own static FAQPage block: correct content,
+    // not localised (the follow-up is to localise it from the visible
+    // FAQ's own data-i18n bindings).
+    if (!prefix) return html;
+    if (!dict[`${prefix}.q1.name`] || !dict[`${prefix}.q1.text`]) return html;
 
     return html.replace(
         /<script\s+type="application\/ld\+json"[^>]*>([\s\S]*?)<\/script>/gi,
         (m, body) => {
             // Bail if this isn't a FAQPage block.
             if (!/"@type"\s*:\s*"FAQPage"/.test(body)) return m;
-
-            // Count Question nodes in this block to pick the right scope.
-            const qCount = (body.match(/"@type"\s*:\s*"Question"/g) || []).length;
-            if (qCount === 0) return m;
-
-            // Pick the i18n scope whose q1 keys exist AND whose canonical
-            // count matches qCount. Canonical counts: homepage_faq=10,
-            // pricing_faq=6. If neither matches exactly, fall back to the
-            // prefix whose q1 key exists.
-            const scopes = [
-                { name: "homepage_faq", expected: 10 },
-                { name: "pricing_faq",  expected: 6  },
-            ];
-            let prefix = null;
-            for (const s of scopes) {
-                if (qCount === s.expected
-                    && dict[`${s.name}.q1.name`]
-                    && dict[`${s.name}.q1.text`]) {
-                    prefix = s.name;
-                    break;
-                }
-            }
-            if (!prefix) {
-                for (const s of scopes) {
-                    if (dict[`${s.name}.q1.name`] && dict[`${s.name}.q1.text`]) {
-                        prefix = s.name;
-                        break;
-                    }
-                }
-            }
-            if (!prefix) return m;
 
             // localizeCurrencyForLang runs BEFORE this function and may have
             // injected inline HTML markup like
@@ -3111,7 +3098,7 @@ export const onRequest = async (context) => {
                         //   each Question in mainEntity gets its name + acceptedAnswer.text
                         //   rewritten from <scope>.q<i+1>.{name,text}. Missing keys
                         //   pass through unchanged.
-                        text = replaceFaqJsonLd(text, dict, lang);
+                        text = replaceFaqJsonLd(text, dict, lang, rest);
                     }
                 } catch (e) {
                     // If i18n fails for any reason, fall through and serve the
