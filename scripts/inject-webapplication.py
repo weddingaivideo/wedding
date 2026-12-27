@@ -35,7 +35,7 @@ def build_block() -> str:
         "name": "WeddingAI.video \u2014 AI Wedding Video Service",
         "alternateName": "WeddingAI",
         "url": SITE,
-        "description": "Browser-based AI service that restores, generates, and personalizes wedding videos. Upload photos or footage, get a cinematic film back in 3-7 business days.",
+        "description": "Browser-based AI service that restores, generates, and personalizes wedding videos. Upload photos or footage, get 24-hour samples, 48-hour trailers, and 5-7 business days for complete films.",
         "applicationCategory": "MultimediaApplication",
         "applicationSubCategory": "Wedding Video Production",
         "operatingSystem": "Any modern browser (Chrome, Safari, Firefox, Edge); mobile iOS 15+ and Android 10+",
